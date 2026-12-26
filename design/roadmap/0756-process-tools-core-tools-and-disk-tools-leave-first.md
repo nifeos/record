@@ -51,21 +51,21 @@ Ruled both questions on 2026-10-04 (UTC), relayed by the maintainer on pull requ
 - Sequenced 2026-10-28 (UTC): the update path goes first, milestones 911 (scripted installs grant
   only what the owner's approval file allows), 909 (basalt composes the bootable image from its
   packages), then milestone 607 item 5. This cut waits for its conditions.
-- Ruled 2026-11-01 (UTC): this cut follows the bottom-up order: nothing that leaves nife
-  may reference back into it. The tools no longer leave first. The leaf pilot `jh7110_entropy` goes
+- Ruled 2026-11-01 (UTC): this cut follows the bottom-up order: nothing that leaves nife may
+  reference back into it. The tools no longer leave first. The leaf pilot `jh7110_entropy` goes
   first, then the contract crates bottom-up, and this cut comes after the shared crates it links
-  have moved and carry versions. §247's other conditions and its destination stand. Its condition 4 (`moho_abi`,
-  `address_space_layout`, `byte_glob` and `machine_statistics_protocol` stable under 610's rule for four
-  weeks) gives way to a new gate (ruled 2026-11-01 (UTC)). No time-based measure remains, and a crate
-  whose interface still breaks may leave, each break a new version and a new tagged release. A
-  crate leaves when it falls under milestone 956, has a tagged release whose commit carries the
-  Cargo version and passes `cargo-semver-checks --baseline-rev` against that tag. nife takes it as
-  a git dependency pinned by its release tag, or by `rev` while it has no release tag, with the
-  version requirement stated. A producer release moves each consumer's pin through Dependabot
-  moving the release tag pin (milestone 1011 (a producer's tagged release moves each consumer's
-  pinned revision)). Last, the architect reads the crate's code by hand
-  at its first publish, for every crate, the first in particular. Feedback from those reviews
-  becomes automated gates over time. §247 states the gate in full.
+  have moved and carry versions. §247's other conditions and its destination stand. Its condition
+  4 (`moho_abi`, `address_space_layout`, `byte_glob` and `machine_statistics_protocol` stable
+  under 610's rule for four weeks) gives way to a new gate (ruled 2026-11-01 (UTC)). No time-based
+  measure remains, and a crate whose interface still breaks may leave, each break a new version
+  and a new tagged release. A crate leaves when it falls under milestone 956, has a tagged release
+  whose commit carries the Cargo version and passes `cargo-semver-checks --baseline-rev` against
+  that tag. nife takes it as a git dependency pinned by its release tag, or by `rev` while it has
+  no release tag, with the version requirement stated (the tag form 2026-12-25). A producer
+  release moves each consumer's pin through Dependabot moving the release tag pin (milestone 1011
+  (a producer's tagged release moves each consumer's pinned revision)). Last, the architect reads
+  the crate's code by hand at its first publish, for every crate, the first in particular.
+  Feedback from those reviews becomes automated gates over time. §247 states the gate in full.
 - Ruled 2026-11-01 (UTC) on pull request #3026's questions: departure package by package replaces
   the single cut. Each package leaves as soon as the shared crates it links have left, in the
   order `disk-tools`, `process-tools`, `core-tools`, and takes the crates only it uses with it. The `INTERFACES` note type moves into a leaf
