@@ -232,7 +232,7 @@ landed commit only after that.
 - P1-6, shipped text keeps three references to nife's tree: Open.
 - P1-7, the fuzz caller does not opt into public crash inputs: Open.
 - P2-8, `scratch_sector_range` treats a zero-length protective record as protective: Open.
-- Decision 1, the public names: Open.
+- Decision 1, the public names: Done, [nifeos/nife#5056](https://github.com/nifeos/nife/pull/5056#issuecomment-7826426917), ruled 2026-12-18 (UTC).
 - The review package is cleared: Open.
 
 ## Done when
