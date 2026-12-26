@@ -66,7 +66,7 @@ The fix is saturating arithmetic in `crates/compositor`, with no wire-format or 
 
 ## What part 3's patches reach
 
-The control-page test is red under a compositor that writes `STATUS` into the last client's control
+The control-page test is red under a compositor that writes the outcome into the last client's control
 page. The compositor can write every client's memory, so the claim is that the address it writes never
 depends on what a client said. The victim's surface digest in that test stays equal under the patch, so
 the surface half is not shown able to fail. The compositor writes only control pages today, and a patch
@@ -81,7 +81,7 @@ finishes, so it has not been shown to fail on its own either.
   allocated: the kernel owns every client frame for the compositor's lifetime and nothing frees one.
   That is a reason the attack cannot work today, read from `compositor_service::start`, and not a
   test. It stops holding once clients can be torn down and their frames reused.
-- **Badges and buffer grants.** The protocol has neither. Its two verbs are content-free, and every
+- **Badges and buffer grants.** The protocol has neither. Its operations are content-free, and every
   per-client fact lives in memory that one client alone maps. The attack surface is the control page.
 - **Slot reuse.** See the limit below.
 

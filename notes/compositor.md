@@ -1,9 +1,9 @@
 # The compositor
 
 Milestone 33, rung two of the display ladder. One screen, several mutually distrusting clients, each
-holding a capability to its own surface. The code halves are `crates/compositor` (the contract and
-the pixel arithmetic), `components/src/compositor.rs` (the compositor), and `fixtures/src/window.rs`
-(a client); this is the prose half, the same split
+holding a capability to its own surface. The code halves are `moho_abi::compositor` (the
+contract), `crates/compositor` (the pixel arithmetic), `components/src/compositor.rs` (the
+compositor), and `fixtures/src/window.rs` (a client); this is the prose half, the same split
 [framebuffer-contract.md](framebuffer-contract.md) makes for rung one and
 [terminal-contract.md](terminal-contract.md) for the terminal.
 
@@ -46,9 +46,10 @@ What each party holds:
 
 ## The idea the whole design rests on: the doorbell carries no authority
 
-Every client rings one shared endpoint, and every request on it is content-free. There are two
-verbs, `HELLO` ("I have started") and `COMMIT` ("look at the surfaces"), and neither takes an
-argument. That is not minimalism for its own sake.
+Every client rings one shared endpoint, and every request on it is content-free. There are three
+operations, `VERSION_QUERY`, `HELLO` ("I have started") and `COMMIT` ("look at the surfaces"), and
+none takes an argument. The compositor refuses an unknown operation with `UnknownOperation` and a
+set reserved bit with `InvalidInput`.
 
 A shared endpoint carries no sender identity. There are no badged capabilities here. Item 5 of
 DECISIONS §26 (the fault endpoint) records that decision and what would bring it back. So a server
@@ -61,8 +62,8 @@ So the design inverts it. The message says nothing; the memory says everything.
 
 - Every per-client fact lives in per-client memory. A client's geometry, its window id, its damage
   rectangle and its sequence counter are fields in a control page that only it and the compositor
-  map (`compositor::proto::ctl`). The only surface a client can describe is its own, because the
-  only control page it can write is its own.
+  map (`moho_abi::compositor::control_page`). The only surface a client can describe is its own,
+  because the only control page it can write is its own.
 - Every privileged answer travels through privileged memory, never through a reply. A screenshot is
   a read-only mapping of the screen. The window list is a read-only page the compositor publishes.
   There is no enumerate verb and no screenshot verb, so there is nothing for a hostile client to
@@ -70,12 +71,12 @@ So the design inverts it. The message says nothing; the memory says everything.
 - Keystrokes arrive in memory too, an input ring the input source shares with the compositor and
   nobody else. A keystroke carried in a message word would let any client inject input into the
   focused client; a keystroke in a page no client maps cannot be forged at all.
-- The reply words carry status only, and the kernel's one-shot Reply capability routes them to
+- Replies carry status or the served versions, and the one-shot Reply capability routes them to
   whoever called (DECISIONS §12). So a request is answered correctly without the compositor ever
   learning who asked.
 
-The result is a compositor with no authorization code in it. It never asks "may you?" about
-anything, because there is no request it could receive that would need the question.
+The result is a compositor with no authorization code in it: no request it could receive needs
+the question "may you?".
 
 That is the difference in kind from Wayland: a Wayland compositor decides in code what each
 identified client may do, and here the authority to read anything is a mapping the kernel
@@ -90,21 +91,24 @@ made at spawn ([compositor/wayland.md](compositor/wayland.md)).
    the screen, and union it into this frame's damage.
 3. Composite the damage: background first, then every window in stacking order, each clipped to the
    damage. Opaque windows, so the last writer wins and the stacking order is visible in the result.
-4. `gfx FLUSH(damage)` to the display, and reply to whoever rang.
+4. `gfx FLUSH(damage)` to the display, record each outcome and acknowledged sequence, and reply
+   to whoever rang.
+
+A flush the display refuses is a refused `COMMIT` (`InputOutputError`). No outcome or acknowledged
+word changes, and the next `COMMIT` shows the frame.
 
 The caller is blocked in `CALL` for the whole of composition, which is what makes reading a client's
 pixels safe with no lock and no double buffering: the client that rang cannot be writing while the
-compositor reads. That is flow control by rendezvous rather than by trust, and it is the same
-argument `nifeos/nife:notes/line-discipline.md` makes for the terminal. A client that rings on
+compositor reads. That is flow control by rendezvous rather than by trust, as
+`nifeos/nife:notes/line-discipline.md` argues for the terminal. A client that rings on
 *another* client's behalf gains nothing, since it is still only its own control page it can write.
 
 A client's rectangle is untrusted input, so it is clipped, not believed. Rung one *refuses* an
-out-of-surface rectangle rather than clamping it, on the grounds that the caller is the only party
-who can tell a coordinate bug from intent. Rung two clips, and the reason is the same identity-free
-doorbell: the compositor scans every surface, so it cannot attribute a bad rectangle to a caller in
-order to refuse *that caller's* request. And the worst a lie can do is make the compositor re-copy
-the liar's own pixels. So it clips and records `STATUS_CLIPPED` in the liar's own control page,
-which is per-client feedback through the only channel that can carry it.
+out-of-surface rectangle, because only the caller can tell a coordinate bug from intent. Rung two
+clips, because the doorbell carries no identity: the compositor scans every surface, so it cannot
+attribute a bad rectangle to a caller to refuse *that caller's* request. The worst a lie can do is
+make the compositor re-copy the liar's own pixels. It clips and records the outcome
+`DAMAGE_CLIPPED` in the liar's own control page.
 
 ## Focus is a capability, not a variable
 
@@ -247,13 +251,14 @@ checked".
   about the code, exactly as `ROLE_CAPTURE`'s read-only screen already is. Recorded by the same
   audit and not taken in it, because flipping a mapping wants a test that proves the fault.
 - No defense against denial of service. A client can spam the doorbell, and the compositor's single
-  thread will slow. A display driver that refuses one flush ends it. Confidentiality and integrity
-  are what this rung proves; availability against a hostile client needs the same missing primitive
-  plus a policy, and Wayland does not solve it either.
+  thread will slow. A display driver that never answers stops it, and so does one refusing the
+  first paint. Confidentiality and integrity are what this rung proves; availability against a
+  hostile client needs the same missing primitive plus a policy, and Wayland does not solve it
+  either.
 - `Rect::intersect` and `Rect::union` overflow, and halt, on rectangles far off the screen. Every
   caller clips first.
 - No vsync, no frame pacing, no cursor. There is no display interrupt to wake on (virtio-gpu's
-  cursor queue is untouched, as rung one left it), so every frame is driven by a client's commit.
+  cursor queue is untouched), so every frame is driven by a client's commit.
 - The window list is the scene, not live state. Enumeration returns the fixed geometry plus the
   live focus. With window management would come a list that changes, and the page layout already has
   room for it.
@@ -262,7 +267,8 @@ checked".
 
 | piece | file |
 |---|---|
-| the contract and the pixel arithmetic, host-tested | `crates/compositor/src/lib.rs` |
+| the contract | `moho_abi::compositor` |
+| the pixel arithmetic, host-tested | `crates/compositor/src/lib.rs` |
 | the compositor | `components/src/compositor.rs` |
 | a client, with its roles and its attacks | `fixtures/src/window.rs` |
 | the wiring (frames, endpoints, grants) | `kernel/src/user/compositor_service.rs` |

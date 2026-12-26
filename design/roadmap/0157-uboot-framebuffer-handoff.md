@@ -54,10 +54,11 @@ is the first board step.
   an assumed one -- this is exactly the kind of premise DECISIONS's own six-questions discipline
   says to check rather than guess.
 - **A driver, not a new protocol.** Rung one already built the framebuffer contract
-  (`crates/gfx_proto`, notes/framebuffer-contract.md, DECISIONS §29): the pixels are proved by two
-  witnesses in two address spaces, and the contract is deliberately transport-agnostic. This
-  milestone's driver should be a new backend behind that same contract -- read a pre-set buffer
-  instead of negotiating virtio queues -- not a reason to design a second contract.
+  (`moho_abi::graphics`, notes/framebuffer-contract.md, DECISIONS §29 (the framebuffer is a bigger
+  grant, not an exemption)): the pixels are proved by two witnesses in two address spaces, and
+  the contract is deliberately transport-agnostic. This milestone's driver should be a new
+  backend behind that same contract -- read a pre-set buffer instead of negotiating virtio queues --
+  not a reason to design a second contract.
 - The DMA trust question, inherited rather than reopened. `notes/verification.md` already found
   this: the JH7110 has no IOMMU, so "a display driver on the VisionFive 2 is therefore either
   *trusted* with all of physical memory, or the transport grows a virtio-gpu-aware check and pays

@@ -74,12 +74,12 @@ panel and photographs it. The boot log with the driver's register reads goes und
 - Linux, as a cross-check only: the vendor kernel's `verisilicon` DRM driver for the DC8200 with the
   Cadence DSI bridge, and panel drivers in `drivers/gpu/drm/panel`. Mainline has the bridge but not
   this board's display controller.
-- Where nife differs: the driver serves rung one's framebuffer contract (`gfx_proto`) at EL0 as a
-  new backend, as milestone 157's does, rather than a second display protocol.
+- Where nife differs: the driver serves rung one's framebuffer contract (`moho_abi::graphics`)
+  at EL0 as a new backend, as milestone 157's does, rather than a second display protocol.
 
-Reuse: the `gfx_proto` framebuffer contract, the DesignWare I2C crate and the JH7110 clock and reset
-crates. A search of the roadmap for `DSI`, `MIPI` and `panel` found no block that drives this
-path.
+Reuse: the `moho_abi::graphics` framebuffer contract, the DesignWare I2C crate and the JH7110 clock
+and reset crates. A search of the roadmap for `DSI`, `MIPI` and `panel` found no block that
+drives this path.
 
 ## Index row
 
