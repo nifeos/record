@@ -130,6 +130,11 @@ Debug build (the test profile), QEMU `virt`, `-smp 4`, full suite (223 tests on 
 | core 3 | 8504 (12%) | 8504 (12%) | 8448 (12%) | 65536 |
 | thread max | 11352 (69%, 420 stacks) | 11352 (69%, 420 stacks) | 11672 (71%, 415 stacks) | 16384 |
 
+The table is milestone 84's measurement. Since
+[nifeos/nife#5414](https://github.com/nifeos/nife/pull/5414), the whole suite reads the boot stack at
+32344 of 65504 bytes (49%) on aarch64, 32208 (49%) on riscv64 and 32240 (49%) on x86_64, in the
+merge queue's run on `4efa1248d1`. The aarch64 base `3c64ac8` read 48360.
+
 Boot paint floor: 640 bytes (aarch64), 1024 bytes (riscv64); every measured boot number is far above
 its floor, so the floor is not what is being read.
 
@@ -143,7 +148,7 @@ under host load averages of 33 and 9 (a concurrent cargo-mutants lane was satura
 during the first). Depth really is a property of the code and the suite, not the runner; the
 interrupt-timing jitter the design worried about does not reach the deepest byte on this suite.
 The two ISAs agree to within about 400 bytes on every stack, which is what "same code, same
-suite, different frame layouts" should produce. And the boot stack is at 82%, much closer to its
+suite, different frame layouts" should produce. And the boot stack read 82% then, much closer to its
 guard page than anything else in the kernel. If the suite's deepest test chain grows, the boot stack
 is where the growth lands (see the gate below for what fails first).
 
@@ -171,7 +176,7 @@ limits on both ISAs, per the parity gate:
 
 | Stack | limit | over observed max | what a trip means |
 |---|---|---|---|
-| boot | 61440 | +7224 (13%) | the suite's deepest chain grew ~7 KiB; one page left before the guard |
+| boot | 61440 | +29096 (90%) over the whole suite | the suite's deepest chain grew ~28 KiB; one page left before the guard |
 | secondary | 16384 | ~2x | something new is running deep on an idle-and-traps stack |
 | thread | 18432 | +6760 over observed; ~+3 KiB over worst-case stacking | some kernel thread is 6 KiB from its (24 KiB stack's) guard |
 
