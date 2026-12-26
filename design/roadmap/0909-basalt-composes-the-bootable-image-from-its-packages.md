@@ -231,8 +231,7 @@ than replaced.
   and no archive carries them. Ruled 2026-11-01 (UTC) on #2981: the base programs carry their real
   manifests in notes, the progenitor endows archive programs from the note, and the compiled table
   retires a few programs at a time. Home: milestone 992 (the base programs carry their manifests in
-  notes), which follows milestone 697 (the trust root leaves the kernel binary) and holds the open
-  question of what stops an ordinary package asking for a base-only authority.
+  notes), which follows milestone 697 (the trust root leaves the kernel binary).
 
 ## Index row
 
