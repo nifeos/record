@@ -11,8 +11,9 @@ The contract case, worked for `block_roster_contract` after step 4: a hypothetic
 with the durations the proposal measured.
 
 1. The contract repository merges version 2: `VERSION = 2`, magic `blkrosv2`, Cargo `0.2.0`, a dated
-   ledger entry. Its release workflow then tags the merged commit. A trial run against nife's and
-   `disk-tools`' current pins shows what breaks. About 7 minutes of the crate's CI.
+   ledger entry. The lane then runs its release workflow with `dry-run` off, which tags the merged
+   commit. A trial run against nife's and `disk-tools`' current pins shows what breaks. About 7
+   minutes of the crate's CI.
 2. nife moves its pin to the new release tag, and the kernel writes version 2. Its pull request
    names the landed commit. About 50 minutes through the merge queue.
 3. `disk-tools` moves its pin to the new release tag, and `disk_surveyor` reads version 2.
