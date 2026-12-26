@@ -22,22 +22,20 @@ to partsfoundry on 2026-12-19 (UTC). The package, the six formats, the 40 Kani h
 falsification patches, the five host-test patches and the names ratified as built on 2026-11-20 (UTC)
 stay closed. The review
 adds no P0 change to the format encodings and reopens one ratified name, `MapError`, under rule 10
-of §329 (one error convention for the library crates). The provisional names added after the
-ratification wait for a names round.
+of §329 (one error convention for the library crates).
 
-Reuse: the prior-art table below and milestone 1104's reading of Linux v6.12 and the BSD `pmap(9)`
+Reuse: the prior-art table and milestone 1104's reading of Linux v6.12 and BSD `pmap(9)`
 interfaces.
 
 ## The combine question
 
-The verdict of the combine question is that the crate stays standalone. A stranger building page
+The combine question's verdict is that the crate stays standalone. A stranger building page
 tables for a kernel, hypervisor or bootloader takes one crate for six formats: aarch64, Sv39, the
 T-Head Sv39 variant, IA-32e, VT-d and AMD-Vi. The crate carries the shared walk, the TLB obligation
 and the IOMMU device-table entries. `memory_address_kinds` stays a crate of its own under decision 1
 of milestone 200 (a virtual address and a physical address stop being the same type), because more
 than one repository uses its three address types. No other partsfoundry crate provides this walk or
-these formats, so no fold has a subject. The shared shapes it meets are the error convention of
-§329 and the address types; neither asks a fold.
+these formats, so no fold has a subject.
 
 ## Finding status
 
@@ -57,16 +55,15 @@ these formats, so no fold has a subject. The shared shapes it meets are the erro
 
 ## Open decisions
 
-§329 settles D1, D2 and D7, and the refusals in D5 and D6. The rest of D3 to D6 is open, each
+§329 settles D1, D2 and D7, and the refusals in D5 and D6. The rest of D3 to D6 and D8 is open, each
 with its recommendation in [the door list](#one-way-doors). A names round follows their rulings.
 
 ## Goal
 
 A stranger who writes a kernel, hypervisor or bootloader picks this crate over one per architecture
 or one with no TLB obligation. Its one interface builds and walks tables for six hardware formats,
-with typed addresses that cannot take one another's place, a flush token a caller cannot drop
-quietly, and proofs for the address arithmetic and encodings. Its one error has the name `Error`, can grow without a break, and names each cause. Its values can grow, and its documentation starts a
-caller from an example and lists each refusal.
+with typed addresses, a flush token a caller cannot drop
+quietly, and proofs for the address arithmetic and encodings. Its one error has the name `Error`, can grow without a break, and names each cause. Its values can grow, and its documentation starts from an example and lists each refusal.
 
 ## What the review read and ran
 
@@ -77,10 +74,10 @@ of the 54 items.
 
 ## Prior art
 
-Measured from the crates.io API on 2026-12-26 (UTC). A stranger wants to build and walk page tables
-for one or more CPU or IOMMU formats in a `no_std` program. Two Rust crates draw over 10,000
-downloads in 90 days. The review ranks three by 90-day downloads, adds the fourth matching crate as
-a neighbor, and reuses milestone 1104's reading of the Linux and BSD paging interfaces. `x86_64`
+Measured from the crates.io API on 2026-12-26 (UTC). A stranger builds and walks page tables for
+CPU or IOMMU formats in a `no_std` program. Two Rust crates draw over 10,000
+downloads in 90 days. The review ranks three by 90-day downloads and adds the fourth matching crate
+as a neighbor. `x86_64`
 released a 0.16.0 release candidate on 2026-09-24; the review reads its newest stable version,
 0.15.5.
 
@@ -110,8 +107,10 @@ released a 0.16.0 release candidate on 2026-09-24; the review reads its newest s
   entry words alone. It types addresses, refuses writable and executable constructors, and encodes
   the two IOMMU formats.
 - Than `page_table_multiarch`: it encodes VT-d and AMD-Vi as well as four CPU formats, types the
-  three address kinds, and proves the address arithmetic and the encodings P2-2 does not list. A token carries its flush obligation. The comparator has a cursor, a frame callback and range remapping; this
-  crate records their absence in its `BUGS`.
+  three address kinds, and proves the address arithmetic and the encodings P2-2 does not list.
+  `page_table_multiarch`'s cursor flushes the TLB on drop, so a caller cannot forget the flush
+  either, and this crate's token panics on drop. The comparator has a frame callback and range
+  remapping; this crate's `BUGS` records no range walk or iterator.
 - Than Linux v6.12 and the BSD `pmap(9)`: it is a reusable `no_std` library with one interface for
   six formats and machine-checked proofs. Those kernels implement one interface per architecture
   inside the kernel itself.
@@ -119,19 +118,20 @@ released a 0.16.0 release candidate on 2026-09-24; the review reads its newest s
 ## The items
 
 Effort is XS (under an hour), S (half a day), M (a day or two) or L (longer). Each P0 changes what
-0.1.0 publishes as a name, a shape or a behavior a caller matches. P0 items block the 0.1.0 interface and the first
-publish. P1 items come before the first release. P2 items may follow.
+0.1.0 publishes as a name, a shape or a behavior a caller matches and blocks the first publish.
+P1 items come before the first release. P2 items may follow.
 
 ### P0: the 0.1.0 interface
 
 #### P0-1. `MapError` is exhaustive
 
 Verified in source (C-GOOD-ERR).
-`MapError` has ten variants and no `#[non_exhaustive]`, so a later release cannot add a variant
-without breaking every match. Rule 4 of §329 (one error convention for the library crates) marks
-every public error enum and each variant with named fields. The crate's other public enums are
-value sets or result kinds; `MapError` is its one error enum. Change: add `#[non_exhaustive]` to
-`MapError`. Door: settled by §329 rule 4 (recorded as D1). Effort: S.
+`MapError` has ten variants and no `#[non_exhaustive]`, so a new variant breaks every match. Rule 4
+of §329 (one error convention for the library crates) marks every public error enum and each
+variant with named fields. The crate's other public enums are value sets or result kinds;
+`MapError` is its one error enum. `WalkEnd` and `NextMapped` can grow, so D8 asks whether they
+take `#[non_exhaustive]`. Change: add `#[non_exhaustive]` to `MapError`. Door:
+settled by §329 rule 4 (recorded as D1). Effort: S.
 
 #### P0-2. `MapError` does not follow rule 10 of §329
 
@@ -156,7 +156,7 @@ Verified in source (C-HIDDEN).
 `x86_64::THE_DEVICE_TABLE_ENTRY_FIELDS_SHARE_NO_BIT` are `pub const ...: ()` values with provisional
 names. Each exists only so a compile-time `assert_share_no_bit!` runs, and no other item returns or
 accepts it. `flags.rs` keeps its twin `THE_ACCESS_BITS_SHARE_NO_BIT` as `pub(crate)`. These seven
-are in the public interface and its generated documentation. Change: make all seven `pub(crate)`,
+are public and documented. Change: make all seven `pub(crate)`,
 as the `flags.rs` constant is. Either way `design/naming.md` ends each name `_DO_NOT_OVERLAP` with
 no leading `THE_`. A private one needs `#[allow(dead_code)]`. Door: one-way at publish (D3). Recommend making them crate-private;
 alternative: keep them public under a names-round ruling. Effort: XS.
@@ -167,7 +167,7 @@ Verified in source (C-STRUCT-PRIVATE, C-CTOR).
 `DirectMemoryAccessRegion` has public `base`, `size` and `writable` fields and no constructor.
 `WalkStep` has public `table`, `index` and `entry` fields. `PageTable` has a public `entries` field,
 which the README's `BUGS` says lets a caller bypass the format. None carries `#[non_exhaustive]`, so
-a later field breaks every literal, pattern and function that names them all. `WalkStep` holds an
+a later field breaks every literal, pattern and function naming them all. `WalkStep` holds an
 entry decoded from a table, so the documentation standard's rule for decoded input applies, as
 [1210 D3](1210-static-elf-release-review.md#one-way-doors) and
 [1211 D5](1211-pci-configuration-space-release-review.md#one-way-doors) record. For the other two the
@@ -186,11 +186,14 @@ and both return `MapError::WrongHalf`. `Vtd::SPLIT_SHIFT` and `AmdVi::SPLIT_SHIF
 half split the IOMMU formats do not have, so a four-level I/O virtual address above 128 TiB gets
 `WrongHalf`. The README's `BUGS` says that error names a concept I/O virtual addresses lack. Rule 5
 of §329 gives each cause its own variant. Change: keep `WrongHalf` for an address in the other
-half, add `NotCanonical` for an address between the halves, and set `SPLIT_SHIFT` to 48 and
-`LOW_HALF_MAPPING_END` to `1 << 48` for `Vtd` and `AmdVi` to admit the four-level range. Add
-`NotCanonical` to `WalkEnd` too, which answers `OtherHalf` for both causes. Door: §329 rule 5 settles the split
-(recorded as D5); the IOMMU ceiling stays open. Recommend setting `SPLIT_SHIFT` to 48 for `Vtd` and
-`AmdVi`; alternative: keep 47 and document the limit. Effort: S.
+half, add `NotCanonical` for an address outside the format's virtual range, and set `SPLIT_SHIFT`
+to 48 and `LOW_HALF_MAPPING_END` to `1 << 48` for `Vtd` and `AmdVi` to admit the four-level range.
+For a CPU format `NotCanonical` covers an address between the halves; for `Vtd` and `AmdVi` it
+covers an address at or above `LOW_HALF_MAPPING_END`. One variant covers both: each is an address
+outside the format's range. Add `NotCanonical` to `WalkEnd` too, which answers
+`OtherHalf` for both today. Door: §329 rule 5 settles the split (recorded as D5); the IOMMU
+ceiling stays open. Recommend setting `SPLIT_SHIFT` to 48 for `Vtd` and `AmdVi`; alternative:
+keep 47 and document the limit. Effort: S.
 
 #### P0-6. The encoders silently mask a physical address outside the format's field
 
@@ -237,18 +240,24 @@ Not run. [Axis 9](1335-page-tables-release-review/what-was-checked.md#the-compar
   family is `Error`. The rename needs one line from the architect to confirm it.
 - D3, the compile-time check constants (P0-3). Open. Recommend A, make the seven constants
   `pub(crate)`, as `THE_ACCESS_BITS_SHARE_NO_BIT` already is. B keeps them public and sends their
-  names to the names round. Removing a public item after publish is a break; before publish it is
+  names to the names round. Removing a public item after publish breaks; before publish it is
   free.
 - D4, the public fields (P0-4). Open. Recommend A, private fields with accessors and a constructor
   for `DirectMemoryAccessRegion`. B adds `#[non_exhaustive]` to the three structs and keeps the
-  fields public. C keeps them. A follows the stricter choice. Both A and B stop a caller from
-  building a literal, so either changes current call sites; before 0.1.0 the change is cheapest.
+  fields public. C keeps them. A follows the stricter choice. A and B both stop literal
+  construction and change current call sites; before 0.1.0 the change is cheapest.
 - D5, the `WrongHalf` causes and the IOMMU ceiling (P0-5). §329 rule 5 decides the split of
   `NotCanonical` from `WrongHalf`. Open: the IOMMU ceiling. Recommend A, set `SPLIT_SHIFT` to 48
-  for `Vtd` and `AmdVi`. B keeps 47 and documents the limit.
+  for `Vtd` and `AmdVi`, and let `NotCanonical` cover an address at or above
+  `LOW_HALF_MAPPING_END`. B keeps 47 and documents the limit.
 - D6, the physical address width (P0-6). §329 rule 1 decides that a too-wide address is refused.
-  Open: whether `PageFormat` exposes the mask. Recommend A, expose it, so a caller can check an address before it asks. B keeps it private and compares the address decoded from the encoded entry with the address given.
+  Open: whether `PageFormat` exposes the mask. Recommend A, expose it, so a caller can check an
+  address first. B keeps it private and compares the decoded address with the one given.
 - D7, the device-table constructors (P0-7). Ruled by §329 rule 1.
+- D8, the exhaustive result enums (P0-1, P0-5). Open. `WalkEnd` and `NextMapped` are public result
+  kinds with no `#[non_exhaustive]`, and P0-5 adds a variant to `WalkEnd`. Recommend A, mark both
+  `#[non_exhaustive]`. B keeps them exhaustive and accepts a break on a new variant. `Half` and
+  `PageSize` stay exhaustive: closed sets of the two halves and the page sizes hardware defines.
 
 ## Names
 
@@ -267,8 +276,8 @@ each shared decision of milestone 1129.
 
 ## Follow-on
 
-- **Outstanding.** The seven P0 and four P1 findings, and rulings for D3 to D6, before the first
-  publish.
+- **Outstanding.** The seven P0 and four P1 findings, and rulings for D3 to D6 and D8, before the
+  first publish.
 - **Outstanding.** The names round that ratifies the provisional public names and the names D3 to
   D6 add.
 - **Recorded.** The limits the crate's README `BUGS` names: no permission change on a live mapping,
@@ -283,7 +292,7 @@ each shared decision of milestone 1129.
 
 ## Done when
 
-The review is done once its P0, P1 and P2 items read Done or Will not fix, D1 to D7 have rulings,
+The review is done once its P0, P1 and P2 items read Done or Will not fix, D1 to D8 have rulings,
 the names round has ratified its new names, and `script/review-status` lists BUILT.
 
 ## BUGS
@@ -304,5 +313,5 @@ the crate stays standalone. Seven P0 findings block 0.1.0. `MapError` is exhaust
 against rule 10, `WrongHalf` folds three causes and caps the IOMMU range, and two device-table
 constructors answer `Option` for a refusal. Seven compile-time check constants are public, three
 public structs expose fields, and the encoders silently mask a too-wide address. Four P1 and two P2
-items follow. §329 settles D1, D2 and D7; D3 to D6 wait for the architect, and the block reads
+items follow. §329 settles D1, D2 and D7; D3 to D6 and D8 wait for the architect, and the block reads
 PARTIAL.

@@ -57,15 +57,18 @@ version, 0.15.5.
   `Mapping`, `RootTable`, `MemoryRegion`, `Translation`, `MapError` whose variants carry data,
   `modify_range`, `walk_range`, `compact_subtables`, and an `alloc` feature for `IdMap` and
   `LinearMap`. MIT or Apache-2.0.
-- `page_table_entry` 0.6.2, read from its crates.io archive: `src/lib.rs`. It defines
-  `GenericPTE` and `MappingFlags` bitflags and entry types for x86, aarch64, arm32, riscv and
-  LoongArch64. It has no walk and no error type, and it is `no_std`.
+- `page_table_entry` 0.6.2, read from its crates.io archive: `Cargo.toml`, `src/lib.rs`,
+  `src/arch/aarch64.rs` and `src/arch/riscv.rs`. It defines `GenericPTE` and `MappingFlags` bitflags
+  and entry types for x86, aarch64, arm32, riscv and LoongArch64. It has no walk and no error type,
+  and it is `no_std` with the features `arm-el2` and `xuantie-c9xx`. The first changes the AArch64
+  entry flags for EL2; the second changes the RISC-V entry flags for the T-Head cores.
 - `page_table_multiarch` 0.6.2, read from its crates.io archive: `src/lib.rs`, `src/bits64.rs` and
   `src/bits32.rs`. It defines `PageTable64<M, PTE, H>`, `PageTable32`, `PageTable64Cursor`,
   `PagingMetaData` with level and size constants and a TLB flush, `PagingHandler` with frame
   allocation and deallocation, and `PagingError`, five unit variants with no `Display` or
   `core::error::Error`. It depends on `memory_addr`, `page_table_entry`, `arrayvec` and `log`, and
-  has the features `axerrno` and `copy-from`.
+  has the features `axerrno` and `copy-from`. Its `PageTable64Cursor` records each changed address
+  and flushes the TLB when dropped.
 - `memory_address_kinds` 0.1.0-pre.1, read from its `v0.1.0-pre.1` tag: `src/lib.rs` defines
   `PhysicalMemoryAddress`, `VirtualCpuAddress` and `VirtualDeviceAddress` as three `u64` newtypes
   with checked arithmetic, no `Default`, no conversion and no `unsafe`. It has no crates.io
@@ -89,8 +92,9 @@ comparison below cites that reading and was not re-read.
    `VirtualAddressKind`, and `Mapper`, `Walk` and `PageSize` keep their state private. `MapError`
    is exhaustive (P0-1), the three structs have public fields (P0-4), and seven compile-time check
    constants are public (P0-3). `x86_64` and `page_table_entry` use arbitrary flag bitflags;
-   `x86_64`'s `MapperFlush` is only `#[must_use]`, so a dropped one is a compiler warning, and
-   `page_table_multiarch` returns `PagingError` values without a flush obligation token.
+   `x86_64`'s `MapperFlush` is only `#[must_use]`, so a dropped one is a compiler warning.
+   `page_table_multiarch`'s `PageTable64Cursor` flushes the TLB on drop, and this crate's token
+   panics on drop, so neither side lets a caller forget the flush.
 2. Errors: `MapError` is one enum that implements `Display` and `core::error::Error` and derives
    `Clone`, `Copy`, `PartialEq` and `Eq`; it is exhaustive (P0-1), named against rule 10 (P0-2) and
    folds three causes in `WrongHalf` (P0-5). No fallible function has an `# Errors` section (P1-3). `x86_64` has two small value-error structs and `MapToError` with data;
@@ -99,7 +103,8 @@ comparison below cites that reading and was not re-read.
 3. `no_std` and `alloc`: the crate is `no_std` with no allocator, no feature and confined `unsafe`.
    `x86_64` is `no_std` and defaults to nightly and instruction features; `aarch64-paging` is
    `no_std` with an `alloc` feature; `page_table_multiarch` is `no_std` with `axerrno` and
-   `copy-from` features and a caller allocator; `page_table_entry` is `no_std` with no feature. No
+   `copy-from` features and a caller allocator; `page_table_entry` is `no_std` with the features
+   `arm-el2` and `xuantie-c9xx`. No
    feature in this crate changes a signature because it has none.
 4. Borrowing against owning: `Mapper` borrows no table object, stores the caller's allocator
    closure and pointer transform, and reaches frames through that transform. Every value it returns
