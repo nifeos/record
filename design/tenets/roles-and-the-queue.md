@@ -33,7 +33,8 @@ See `notes/what-a-session-carries.md`.
 - Developer. A subagent executing exactly one milestone. Reports; never merges, never mints, never
   edits `design/decisions/`, `design/` or this file. One exception is its own milestone's roadmap
   block, which `script/lint` 4b requires it to edit. The other is `design/decisions/`, to record an
-  architect's ruling, once `script/record-ruling` has cleared the hold. (ruled 2026-08-23, reaffirmed 2026-09-01 after
+  architect's ruling, once `script/record-ruling` has cleared the hold, or an agent has released it
+  in one of the two cases of [§88 (`needs-architect` as a required check)](../decisions/0088-needs-architect-as-a-check.md#amendment-2026-12-25-two-holds-an-agent-may-release). (ruled 2026-08-23, reaffirmed 2026-09-01 after
   two lanes read the flat prohibition and reported the gate as impossible; the reason is beside the
   check.) Names anything new provisionally and says so. A developer polls its own background work to
   completion. Ending a turn to "wait for the notification" while your own gate is running is the

@@ -253,7 +253,7 @@ jobs:
 
           $questions
 
-          While a rule still fires, only an architect's ruling releases the hold, so do not remove \`needs-architect\` by hand: nothing here adds it back before the next push. A lane that knows more than the rule does posts one \`Ask:\` comment in the fixed form (nifeos/agent_workflow \`skills/writing/SKILL.md\`, "Asking for a ruling") and leaves the labels alone; the repository owner reviews the ask with the label on.
+          While a rule still fires, only an architect's ruling releases the hold, except in the two cases that the amendment of 2026-12-25 to \`design/decisions/0088-needs-architect-as-a-check.md\` names. Outside them, do not remove \`needs-architect\` by hand: nothing here adds it back before the next push. A lane that knows more than the rule does posts one \`Ask:\` comment in the fixed form (nifeos/agent_workflow \`skills/writing/SKILL.md\`, "Asking for a ruling") and leaves the labels alone; the repository owner reviews the ask with the label on.
 
           <!-- architect-label-rules-finding -->
           BODY

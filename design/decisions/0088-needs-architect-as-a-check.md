@@ -105,3 +105,25 @@ does not release the hold.
 A false match that text can prove false gets a fix in the rule, with a test, not a release by
 hand. The labeler can take back a label that a bot added, once no rule fires and the item records
 no ask or ruling. `helpers/architect-label-unflag.jq` lists every condition.
+
+## Amendment, 2026-12-25: two holds an agent may release
+
+Ruled 2026-12-25 (UTC) on
+[nifeos/record#898 (comment)](https://github.com/nifeos/record/issues/898#issuecomment-8074013311)
+and [nifeos/agent_workflow#555 (comment)](https://github.com/nifeos/agent_workflow/issues/555#issuecomment-8073528188).
+Both narrow the amendment of 2026-12-24, and the first also narrows the amendment of 2026-10-11,
+which sends every edit that is not bookkeeping to an architect. For every other match both stand:
+while a rule still fires, only an architect's ruling releases the hold. The labeler still adds the
+label, because text alone cannot tell these cases apart.
+
+An agent releases the hold on an edit to a decision that only brings its text level with what the
+architect has already ruled, or with what has landed under his ruling. The pull request links that
+ruling, and the final review at the current head confirms that the edit decides nothing new. An
+edit that changes what the architect decided, drops a condition, or has no ruling to link still
+goes to the architect.
+
+When a ruling of the architect named the exact change, an agent releases the hold on the pull
+request that carries it out. The pull request links that ruling, and the final review at the
+current head must first find that the pull request makes no break that the ruling does not name.
+Everything else that is a one-way door still goes to the architect as before: a change that a
+general rule only implies, any part that the ruling does not name, and an outward step.

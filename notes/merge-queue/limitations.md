@@ -185,7 +185,10 @@ Rule 2 (`dependency`) of `helpers/architect-label-rules.py` fires when a (name, 
 requirement) pair enters a `Cargo.toml` that the base tree does not hold. A bump of a git
 dependency from `0.1.0` to `0.1.1` counts as a new pair, because the base lockfile's `0.1.0` does
 not admit `0.1.1`. So a patch bump of a dependency an architect already cleared puts
-`needs-architect` on the pull request, and only `script/record-ruling` takes it off. Pull request
+`needs-architect` on the pull request, and `script/record-ruling` takes it off. That holds in nife
+even when an earlier ruling named this exact bump: §88 (`needs-architect` as a required check) lets
+[an agent release that hold](../../design/decisions/0088-needs-architect-as-a-check.md#amendment-2026-12-25-two-holds-an-agent-may-release),
+but nife's merge drain puts the label back until nifeos/nife#5372 lands. Pull request
 3061 (the `jh7110_entropy` pins) is the case. The rules file stays as it is. Narrowing the rule is
 work for a lane of its own and needs a ruling.
 

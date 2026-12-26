@@ -23,9 +23,11 @@ and merged at commit `4ea938d`: the six semver breaks the labeler reported are f
 2. The crate has no release on crates.io, only pre-release tags, so no published version breaks.
 3. No further code change is due in the crate.
 
-This ruling covers these six reports only. A later break in the crate still waits for an
-architect, before its first release or after it
+This ruling covers these six reports only. A later break in the crate that no ruling names still
+waits for an architect, before its first release or after it
 ([the documentation standard](../tenets/documentation-standard.md#a-break-needs-an-architect)).
+An agent releases the hold on a break that a ruling of the architect names exactly
+([§88 (`needs-architect` as a required check)](../decisions/0088-needs-architect-as-a-check.md#amendment-2026-12-25-two-holds-an-agent-may-release)).
 
 ## Why
 
