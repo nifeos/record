@@ -9,7 +9,7 @@ next: The rest of milestone 200, then the outside review of milestone 1250 and a
 ---
 # First publish
 
-An appendix to [the milestone](../0200-address-kinds-are-types.md). It lists the four conditions of [the publishing rule](../../../notes/first-publish.md), each met or open with its source. `moho_abi` and the driver crates take this crate, so `e1000e_ethernet` and `designware_ethernet_quality_of_service` cannot publish before it does.
+An appendix to [the milestone](../0200-address-kinds-are-types.md). It lists the four conditions of [the publishing rule](../../../notes/first-publish.md), each met or open with its source. `moho_abi` and the driver crates take this crate, so none of them can publish before it does.
 
 1. The outside review has closed: open. [Milestone 1250 (`memory_address_kinds`: an outside review before its first release)](../1250-memory-address-kinds-outside-review.md) is the crate's outside review, and it reads NOT-STARTED. The review runs once [the milestone](../0200-address-kinds-are-types.md) that builds the crate has built the types into `moho_abi` and the driver crates, and that milestone reads PARTIAL. The condition holds when 1250 reads BUILT.
 2. The names stand ratified: open. The three type names stand ratified (2026-08-31 UTC) and a ruling of 2026-11-30 (UTC) gave the crate its name, under [the milestone's decisions](../0200-address-kinds-are-types.md#decisions); the aligning-down method's name is provisional.
@@ -21,4 +21,4 @@ An appendix to [the milestone](../0200-address-kinds-are-types.md). It lists the
    - 4, the stranger test dated: met. `docs/stranger-test.md` reads `Last run: 2026-12-08`, and `docs/stranger-test-run-2026-12-08.md` records the run.
    - 5a, nife pinned at the tag: met. Every nifeos/nife manifest that names the crate pins `v0.1.0-pre.1` at `708ac40` (read 2026-12-24 UTC).
    - 5b, the semver check against the tag: open. No record shows a run of `cargo semver-checks` from `v0.1.0-pre.1` to `main`.
-   - 5c, no proposed break: open. [The milestone](../0200-address-kinds-are-types.md) has consumers left to convert; its Follow-on section names them.
+   - 5c, no proposed break: open. [The milestone](../0200-address-kinds-are-types.md) has consumers left to convert; its Follow-on section says where the list is.
