@@ -17,9 +17,9 @@ An appendix to [the milestone](../1103-page-frames-outside-review.md). It lists 
 3. The crate stays standalone, or its combine question has settled: open. The release review under milestone [1129](../1129-crate-interfaces-best-in-class.md) (the combine review: each crate's interface against the best in its space) is [1336](../1336-page-frames-release-review.md). It reads PARTIAL, has open P0 and P1 findings and unruled one-way doors D1 and D4, and recommends that the crate stays standalone. Its borrowed bitmap, typed physical frames, absence of `unsafe` and Kani proofs separate it from the buddy, segment-tree and free-list comparators.
 4. The pre-release tag has soaked: open. The crate has no tag, and its manifest reads `0.1.0-pre.1`. The [end conditions](../../../notes/crate-move.md#the-soaks-five-end-conditions):
    - 1, no path dependency and nife green: met. No manifest names the crate by path, and nife's CI passes.
-   - 2, the weekly workflow green: open. The weekly run of 2026-12-21 failed at `main`, and [partsfoundry/page_frames#2](https://github.com/partsfoundry/page_frames/issues/2) tracks the repair.
+   - 2, the weekly workflow green: open. The latest weekly run [50840850628](https://github.com/partsfoundry/page_frames/actions/runs/50840850628) failed on `main` at `1554790` on 2026-12-21 (UTC). [partsfoundry/page_frames#2](https://github.com/partsfoundry/page_frames/issues/2) has closed, and [partsfoundry/page_frames#17](https://github.com/partsfoundry/page_frames/issues/17) asks for the new run.
    - 3, a green dry run: open. The crate has no release run.
-   - 4, the stranger test dated: open. `docs/stranger-test.md` records `Last run: none`.
+   - 4, the stranger test dated: met. The crate's `docs/stranger-test.md` reads `Last run: 2026-12-23`.
    - 5a, nife pinned at the tag: open. nife pins an untagged commit at version `0.1.0`.
    - 5b, the semver check against the tag: open. No tag exists to measure from.
    - 5c, no proposed break: open. The open interface findings and D1 of [1336](../1336-page-frames-release-review.md) propose breaks.

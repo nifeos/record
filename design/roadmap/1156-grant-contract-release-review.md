@@ -46,8 +46,7 @@ Reuse: the crate's own tests and one scratch crate. No new tool.
 - P1-6, two narrowing rules live in a code comment: Done, `grant_contract#13`.
 - P2-1, no proof covers the functions that read a page: Done, `grant_contract#13`.
 - P2-2, names for the authorities: Done, `grant_contract#13`.
-- P2-3, no test pins the rights numbers: Open. `grant_contract#17` pins them as
-  literals; a comparison with the file system contract's constants waits on that contract's fold into `moho_abi`.
+- P2-3, no test pins the rights numbers: Open. `grant_contract#17` pins them as literals; a comparison with the file system contract's constants no longer waits on a fold.
 - P2-4, the package carries the repository's tooling: Done, `grant_contract#13`.
 - P2-5, the manifest has no `documentation` key: Done, `grant_contract#13`.
 - P2-6, two getters are not `const`: Done, `grant_contract#13` and `grant_contract#14`.
@@ -305,7 +304,7 @@ Each ruled entry states the rule in force; *Open decisions* above gives the date
   word, magic or codec. The contract [lives in `moho_abi`](1156-grant-contract-release-review/fold.md) as `moho_abi::grant` (nifeos/moho_abi#32),
   keeping id 17. nife takes it since nifeos/nife#4494, and `delegated_identity` lives in nife's
   `program_table`.
-- **Outstanding.** P2-3. `moho_abi` holds no file system contract.
+- **Outstanding.** P2-3: the comparison no longer waits, since the file system contract has folded into `moho_abi`.
 
 ## Done when
 
