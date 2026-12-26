@@ -2,9 +2,9 @@
 
 *Appendix to `nifeos/nife:AGENTS.md`, which carries the rules: task-oriented, in-tree, real
 `EXAMPLES`, an honest `BUGS` section beside the feature. This file carries why that standard was
-chosen and what each of its four parts buys, and it is the home of the one-home rule, the rules for
-public text and the rules a review applies, below. Moved here 2026-09-23 (UTC), unchanged in
-substance.*
+chosen and what each of its four parts buys. It is the home of the one-home rule, the length a new
+decision aims for, the rules for public text and the rules a review applies, below. Moved here
+2026-09-23 (UTC), unchanged in substance.*
 
 The standard to aim at is FreeBSD's (ruled 2026-07-30 UTC): the Handbook and the man pages, which
 are the best documentation in the field and are the reason a FreeBSD admin can answer a question
@@ -39,6 +39,12 @@ The `repeated_sentences` section of `script/lint` holds the record to it. It ref
 unless `design/repeated-sentence-baseline.txt` lists that copy. The list holds the copies that
 existed when the rule took effect, and it only shrinks. `helpers/repeated_sentences.py` says what
 the check exempts and why.
+
+## A new decision aims for 1,000 words
+
+A new decision's main file aims for 1,000 words or fewer, and evidence a reader still needs goes to its appendix (ruled 2026-12-26 UTC).
+[§212 (a prose budget)](../decisions/0212-a-prose-budget-for-every-document.md) holds the
+3,000-word cap on each file.
 
 ## Rules for public text
 
