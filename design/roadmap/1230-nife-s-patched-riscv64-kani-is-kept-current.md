@@ -67,8 +67,8 @@ Steps 1 and 2 below, and step 3 written but disabled, first at `nifeos/nife@af09
    stops without pushing and leaves the pin alone. Otherwise it pushes the merge, writes the new
    head into the pin file and opens or updates one pin pull request in nife,
    on a fixed branch. That pull request's own `verify` run builds and proves the new pin. If that
-   run's riscv64 build or proof fails, the next run proposes a newer head if there is one, and
-   otherwise marks the pull request a draft titled for the breakage, the pattern
+   run's riscv64 build or proof fails, the next run proposes a newer head if there is one.
+   Otherwise it marks the pull request a draft titled for the breakage, the pattern
    `toolchain-bump.yml` already uses when the `std` overlay does not build.
    The job's identity needs write access to calef/kani.
 
@@ -111,7 +111,7 @@ build and cache. No new dependency.
   until `KANI_RISCV64_PUSH_TOKEN`, a token that can push to calef/kani, is in nife's
   `automation` environment; then a `schedule:` goes into
   `.github/workflows/kani-riscv64-bump.yml`. Checked 2026-12-25 (UTC) by reading that workflow at
-  `nifeos/nife@675d8ada19`. Done-when 2 also waits on nifeos/nife#5392: the job at that commit
+  `nifeos/nife@675d8ada19`. Done-when 2 also waits on nifeos/nife#5392. The job at that commit
   compares the branch head with the pin on nife's `main`, so while a pin pull request is open it
   never finds that upstream has nothing newer, and never makes the breakage draft.
 
