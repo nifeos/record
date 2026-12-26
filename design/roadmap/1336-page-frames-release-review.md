@@ -17,7 +17,7 @@ Reuse: the prior-art table below and the outside review's reading of the Linux, 
 
 ## The combine question
 
-The verdict of the combine question is that the crate stays standalone. No comparator offers its combination of a borrowed bitmap, typed physical addresses, no `unsafe`, no allocation, and ten Kani proofs with falsification patches. The comparators serve different contracts: `buddy_system_allocator` owns free lists in a global allocator, `bitmap-allocator` allocates bit indices with no address type, and `free-list` owns ranges in a `SmallVec` and makes deallocation `unsafe`. None replaces `page_frames`, and none shares an interface shape with it. [The prior art](#prior-art) gives each difference.
+The verdict of the combine question is that the crate stays standalone. No comparator offers its combination of a borrowed bitmap, typed physical addresses, no `unsafe`, no allocation, and ten Kani proofs with falsification patches. The comparators serve different contracts: `buddy_system_allocator` owns free lists in a global allocator, `bitmap-allocator` allocates bit indices with no address type, and `free-list` owns ranges in a `SmallVec` and makes deallocation `unsafe`. `customizable-buddy` hands out raw pointers over memory that it takes through an unsafe call. None replaces `page_frames`, and none shares an interface shape with it. [The prior art](#prior-art) gives each difference.
 
 ## Finding status
 
