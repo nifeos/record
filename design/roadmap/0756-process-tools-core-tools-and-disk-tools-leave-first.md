@@ -185,10 +185,12 @@ Not started. Against the conditions as amended on 2026-11-01:
   git-dependency exception. Milestone 607's item 4, the S2 archive, is milestone 1306 (a third
   party builds a program from the SDK archive, with no clone of nife), NOT-STARTED.
 - The shared crates it links have left for `disk-tools` and `core-tools`, and not yet for
-  `process-tools`: `free` and `slabtop` still link `ledger_page_contract` and `program_table`
-  (its `ledger_page` module), both in nife's `crates/`, and milestone 1017 gives neither a
-  destination yet. `moho_abi`, `interfaces_note`, `file_system_contract` and `byte_glob` have; so
-  have `user_mode_runtime` (now `nifeos/user_mode_runtime`), `current_cpu_contract`,
+  `process-tools`: `free` and `slabtop` still link `ledger_page_contract`, a contract crate that
+  the rule of [milestone 1017](1017-the-contract-crates-leave-in-this-order.md#the-order-and-where-each-crate-goes)
+  folds into `moho_abi` and that has no step in its table yet, and `program_table`, which stays in
+  nife, for the slot in its `ledger_page` module; where that slot goes is not settled, and no
+  milestone holds it. `moho_abi`, `interfaces_note`, `file_system_contract` and `byte_glob` have
+  left; so have `user_mode_runtime` (now `nifeos/user_mode_runtime`), `current_cpu_contract`,
   `socket_contract` and `machine_statistics_contract` (folded into `nifeos/moho_abi`),
   `master_boot_record` and `globally_unique_id_partition_table` (left for `partsfoundry`), and
   `file_system_fixture` (now `nifeos/file_system_fixture`, nifeos/nife#5035). Milestone 1017 (the
@@ -228,7 +230,8 @@ Prior art. FreeBSD keeps the GPT partition type GUIDs in `sys/disk/gpt.h`, which
 `gpart` share.
 
 nife takes all four from `moho_abi` (nifeos/nife#4560), so neither `core-tools` nor `disk-tools`
-links a crate that stays in nife. `process-tools` links none of the three.
+links a crate that stays in nife. `process-tools` links none of the three directly: it links
+`program_table`, which stays in nife and depends on `grant_plan`.
 
 ## BUGS
 

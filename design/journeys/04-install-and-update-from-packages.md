@@ -18,7 +18,7 @@ path.
 | 1 | 911 | | item 5's standing delegation form, which waits on milestone 910 (a package declares a service) |
 | 2 | 909 | | the kernel package, with the UEFI loader in it on x86_64; milestone 990 (the base image's first installed-programs table) item 3; milestone 992 (the base programs carry their manifests in notes) |
 | 3 | 976 | | part 4c, the chooser and the version 2 header; part 5, the device updater, after milestones 1006 (what an OS update writes into a boot slot) and 1032 (the system manifest check refuses a stem held twice) |
-| 4 | 756 | | the remaining shared crates `process-tools` links (`ledger_page_contract` and `program_table`), the split of `components` (milestone 691 (packages move out of this repository, one per pull request)), the S2 archive (milestone 1306 (a third party builds a program from the SDK archive, with no clone of nife)), and the three repositories |
+| 4 | 756 | | `ledger_page_contract` leaving, and a home outside `program_table` for the ledger page's slot, the split of `components` (milestone 691 (packages move out of this repository, one per pull request)), the S2 archive (milestone 1306 (a third party builds a program from the SDK archive, with no clone of nife)), and the three repositories |
 
 ## Where each step stands
 
@@ -76,9 +76,12 @@ leave in this order) gives each destination). `moho_abi` carries what the packag
 `moho_abi::grant::rm_options` and `moho_abi::grant::rm_report`.
 `components/src/disk_partitioner.rs` and `components/src/disk_surveyor.rs` use
 `moho_abi::partition_type`, and `disk_partitioner.rs` also uses `moho_abi::blank_disk`.
-Left: for `process-tools`, `free` and `slabtop` still link `ledger_page_contract` and
-`program_table` (its `ledger_page` module), both in nife's `crates/`, and milestone 1017 gives
-neither a destination yet; milestone 691 (packages move out of this repository, one per
+Left: for `process-tools`, `free` and `slabtop` still link `ledger_page_contract`, a contract
+crate that folds into `moho_abi` by the rule of milestone 1017 (the contract crates leave in this
+order; `design/roadmap/1017-the-contract-crates-leave-in-this-order.md`) and has no step in its
+table yet, and `program_table`, which stays in nife, for the slot in its `ledger_page` module;
+where that slot goes is not settled, and no milestone holds it; milestone 691 (packages move out of
+this repository, one per
 pull request), NOT-STARTED, splits `components`, whose `[[bin]]` targets still hold the programs of
 all three packages (`components/Cargo.toml`); milestone 1306 (a third party builds a program from
 the SDK archive, with no clone of nife), NOT-STARTED, builds the S2 archive for condition 3; and
@@ -106,9 +109,10 @@ sticks: what marks a trial boot successful)'s confirmation.
 
 The rulings of 2026-11-01 (UTC) still hold: journeys 4 and 5 run in parallel and are not ordered as
 wholes; steps 1 to 3 do not depend on journey 5; a contract crate leaves as a module of
-`nifeos/moho_abi` or as a repository of its own, and milestone 1017 gives each linked crate its
-place. The dependency is recorded here only, on the blocked side (§201 (one roadmap until a
-citation has to cross)). `script/journeys` prints the milestone block's status, so step 4 reads
+`nifeos/moho_abi` or as a repository of its own, and milestone 1017 places the linked crates,
+though `ledger_page_contract` has no step in its table yet and the home of the ledger page's slot
+is not settled. The dependency is recorded here only, on the blocked side (§201 (one roadmap until
+a citation has to cross)). `script/journeys` prints the milestone block's status, so step 4 reads
 NOT-STARTED while milestone 756 waits.
 
 The other steps run in order. Step 2's composition tests each package's asks against step 1's
