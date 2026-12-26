@@ -49,7 +49,7 @@ Reuse: none exists that fits. Searched crates.io and read twelve candidates from
   table, the Kani reach list, the Kani peaks table and the mutation triage no longer list it; the
   repository's own `proofs / kani` and `proofs / falsify` jobs prove the five harnesses.
 - The latest tag and each of the soak's
-  [end conditions](../../notes/crate-move.md#the-soaks-five-end-conditions), met or open, are in
+  [end conditions](../../notes/crate-move.md#the-soaks-end-conditions), met or open, are in
   [the first-publish appendix](1048-generational-table-outside-review/first-publish.md) of milestone
   1048 (`generational_table`: what an outside maintainer would fix before 0.1.0).
 

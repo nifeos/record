@@ -92,7 +92,7 @@ the crate's `alloc` feature off.
 
 ## The soak's five end conditions
 
-Read on 2026-11-29 (UTC) against [the runbook](../../../notes/crate-move.md#the-soaks-five-end-conditions).
+Read on 2026-11-29 (UTC) against [the runbook](../../../notes/crate-move.md#the-soaks-end-conditions).
 
 - 1, nife builds against the pinned commit: holds. Its two manifests pin the v0.1.0-pre.3 commit
   with no path dependency, and nife's `main` CI is green.

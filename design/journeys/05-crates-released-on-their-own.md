@@ -39,9 +39,10 @@ The journey covers every crate that something outside nife could consume (ruled 
 (UTC), recorded in milestone 857). Every move goes bottom-up. A crate's first publish depends on its own readiness alone, under the four
 conditions of [the first-publish note](../../notes/first-publish.md), and each first publish
 still needs the architect's go, which also ratifies the crate's name. The architect reads each
-crate by hand once, at that first publish, and not before it moves (ruled 2026-12-10 (UTC)). The fourth condition is the soak, which ends when its
-[five end conditions](../../notes/crate-move.md#the-soaks-five-end-conditions) hold: 1, 2, 3, 4,
-5a, 5b and 5c. A lane reads the next unbuilt step from the table.
+crate by hand once, at that first publish, and not before it moves (ruled 2026-12-10 (UTC)). The
+fourth condition is the soak, which ends when its
+[end conditions](../../notes/crate-move.md#the-soaks-end-conditions) hold. A lane reads the next
+unbuilt step from the table.
 
 ## Contract crates fold into `moho_abi`
 
@@ -57,7 +58,7 @@ For this journey, ruled 2026-12-01 (UTC):
   `INTERFACE_ID` and `VERSION`, no `partsfoundry` repository holds one, and no nife manifest names
   one, so nife takes each from `moho_abi`. A fold milestone that reads PARTIAL holds release-review
   findings that the module carries on in `moho_abi`, not the fold. The soak in `partsfoundry` and
-  its five end conditions do not apply to these crates.
+  its end conditions do not apply to these crates.
 - Publishing `moho_abi` is outside these steps and needs its own go.
 - `file_system_fixture` leaves as `nifeos/file_system_fixture`, unpublished (nifeos/nife#5035),
   and `boot_ladder` and `grant_plan` stay in nife unpublished; they have no row here.
@@ -134,12 +135,12 @@ owns the work. A blocked issue names its blockers in `Blocked-by:` lines. An iss
 |---|---|---|
 | 1 | nothing; built |  |
 | 2, 4, 10, 14 and 16 | nothing; published, and nife takes each by version |  |
-| 3 | the hardware checks of 1060 (bench), the `memory_address_kinds` release, a later tag that nife pins, the publish, nife by version | partsfoundry/extensible_host_controller_interface#67, partsfoundry/memory_address_kinds#19, partsfoundry/extensible_host_controller_interface#69, nifeos/nife#5111 |
-| 5 | the `FLBAS` bench row (bench), the `memory_address_kinds` release, the names round and a later tag that nife pins, the publish, nife by version; not the interrupt parameters of milestone 1123 (the NVMe driver learns of a completion by interrupt, not by polling), which wait for a later release as ruled provisionally on partsfoundry/non_volatile_memory_express#98 | partsfoundry/non_volatile_memory_express#76, partsfoundry/memory_address_kinds#19, partsfoundry/non_volatile_memory_express#78, partsfoundry/non_volatile_memory_express#79, nifeos/nife#5114 |
+| 3 | the hardware checks of 1060 (bench), the `memory_address_kinds` release, a later tag, the publish, nife by version | partsfoundry/extensible_host_controller_interface#67, partsfoundry/memory_address_kinds#19, partsfoundry/extensible_host_controller_interface#69, nifeos/nife#5111 |
+| 5 | the `FLBAS` bench row (bench), the `memory_address_kinds` release, the names round and a later tag, the publish, nife by version; not the interrupt parameters of milestone 1123 (the NVMe driver learns of a completion by interrupt, not by polling), which wait for a later release as ruled provisionally on partsfoundry/non_volatile_memory_express#98 | partsfoundry/non_volatile_memory_express#76, partsfoundry/memory_address_kinds#19, partsfoundry/non_volatile_memory_express#78, partsfoundry/non_volatile_memory_express#79, nifeos/nife#5114 |
 | 6 | the receive tail on the I219 (bench), the combine findings, the releases of `memory_address_kinds`, `ethernet_link_state` and `ethernet_physical_layer_device`, the publish, nife by version | partsfoundry/e1000e_ethernet#87, partsfoundry/e1000e_ethernet#88, partsfoundry/memory_address_kinds#19, partsfoundry/e1000e_ethernet#90, nifeos/nife#5119 |
-| 7 | item 16 of 1074 (bench), the dependency pins by release tag and a later tag that nife pins, the releases of `memory_address_kinds`, `ethernet_link_state` and `ethernet_physical_layer_device`, the publish, nife by version | partsfoundry/designware_ethernet_quality_of_service#60, partsfoundry/designware_ethernet_quality_of_service#94, nifeos/nife#5402, partsfoundry/memory_address_kinds#19, partsfoundry/designware_ethernet_quality_of_service#59, nifeos/nife#5120 |
-| 8 | the eMMC run (bench), the `memory_address_kinds` release, the names round and a later tag that nife pins, the publish, nife by version | partsfoundry/designware_mobile_storage#80, partsfoundry/memory_address_kinds#19, partsfoundry/designware_mobile_storage#105, nifeos/nife#5112 |
-| 9 | the two board questions (bench), the names round and a later tag that nife pins, the publish, nife by version | partsfoundry/jh7110_entropy#69, partsfoundry/jh7110_entropy#70, partsfoundry/jh7110_entropy#71, nifeos/nife#5115 |
+| 7 | item 16 of 1074 (bench), the dependency pins by release tag and a later tag, the releases of `memory_address_kinds`, `ethernet_link_state` and `ethernet_physical_layer_device`, the publish, nife by version | partsfoundry/designware_ethernet_quality_of_service#60, partsfoundry/designware_ethernet_quality_of_service#94, nifeos/nife#5402, partsfoundry/memory_address_kinds#19, partsfoundry/designware_ethernet_quality_of_service#59, nifeos/nife#5120 |
+| 8 | the eMMC run (bench), the `memory_address_kinds` release, the names round and a later tag, the publish, nife by version | partsfoundry/designware_mobile_storage#80, partsfoundry/memory_address_kinds#19, partsfoundry/designware_mobile_storage#105, nifeos/nife#5112 |
+| 9 | the two board questions (bench), the names round and a later tag, the publish, nife by version | partsfoundry/jh7110_entropy#69, partsfoundry/jh7110_entropy#70, partsfoundry/jh7110_entropy#71, nifeos/nife#5115 |
 | 11 to 13 and 25 to 32 | nothing; each contract has folded into `moho_abi` |  |
 | 15 | the publish, nife by version | partsfoundry/static_elf#37, nifeos/nife#5117 |
 | 17, 18, 20 and 21 | nothing; not published, as ruled |  |

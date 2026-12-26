@@ -26,7 +26,7 @@ supplies the `Name:` block reader and the citation rules. This milestone writes 
 ## What this builds
 
 - [notes/crate-move.md](../../notes/crate-move.md): the runbook, from the review through the move,
-  the nife-side pull request, the soak's five end conditions and their checks, to publication and
+  the nife-side pull request, the soak's end conditions and their checks, to publication and
   consumption by version, with the architect's steps in one list.
 - `script/crate-move --dry-run`: stages the crate repository in an empty directory, runs the
   template's cheap checks from its pinned release, and prints the nife-side follow-up. It never
@@ -41,8 +41,8 @@ runs in `script/lint`.
 ## The soak's length
 
 The soak has no duration. It ends when the runbook's
-[five end conditions](../../notes/crate-move.md#the-soaks-five-end-conditions) hold, condition 5 being
-three checks of evidence that the API needs no break (ruled 2026-11-26 UTC, nifeos/record#48).
+[end conditions](../../notes/crate-move.md#the-soaks-end-conditions) hold, condition 5 being
+two checks of evidence that the API needs no break (ruled 2026-11-26 UTC, nifeos/record#48).
 
 ## BUGS
 

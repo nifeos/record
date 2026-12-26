@@ -27,7 +27,7 @@ The maintainer reads the conditions this way, provisionally.
 - Combine question settled means milestone 1129 (the combine review: each crate's interface against the best in its space) has a verdict for that crate. The crate does not wait
   for the whole review.
 - Soaked means the end conditions in
-  [the runbook](crate-move.md#the-soaks-five-end-conditions) hold.
+  [the runbook](crate-move.md#the-soaks-end-conditions) hold.
 - A finding about the first-publish token is read as part of the publish step, step 17 of
   [the runbook](crate-move.md#publication-and-consumption-by-version), and not as an open finding of the outside review
   (provisional, 2026-11-30 UTC; a two-way door).
@@ -81,9 +81,10 @@ https address. Contract crates have no appendix: the milestone that folds each o
 records its end, under "The fold".
 
 The body below the frontmatter lists the four conditions and, under the fourth, the soak's end
-conditions 1 to 4, 5a, 5b and 5c. Each reads met or open, with the source that shows it: a file and
-line, a pull request, a run or a tag. A pull request that changes a crate's state on any of them
-updates the appendix, frontmatter and body, in the same pull request.
+conditions in [the runbook](crate-move.md#the-soaks-end-conditions). Each reads met or open,
+with the source that shows it: a file and line, a pull request, a run or a tag. A pull request that
+changes a crate's state on any of them updates the appendix, frontmatter and body, in the same pull
+request.
 
 A condition reads this way.
 
@@ -105,9 +106,6 @@ published: the ones that may ask for the publish go. A source it cannot reach re
 `script/first-publish --check` validates the frontmatter offline and refuses a tag, commit hash or
 run id restated in this note, in the journey's steps or in `notes/crate-reviews.md`, since the
 script reads those live.
-
-End condition 1 holds for every crate in partsfoundry: no nife manifest names one by path, and
-nife's `ci.yml` passes on `main`.
 
 ## From 0.x to 1.0.0
 

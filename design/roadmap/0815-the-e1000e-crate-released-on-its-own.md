@@ -91,7 +91,7 @@ first candidate for a fifth row.
    `kani-github-action`, lint, release. Its release workflow refuses to publish unless the proof job
    is green. No harness here reads `target_arch`, so stock Kani proves them. §218 (prove riscv64 with a pinned Kani fork) applies only if a harness comes to need riscv64. Milestone 589 (Kani
    can prove riscv64 from the hosts we already have) built it.
-6. Soak, as its own repository, until the [soak's five end conditions](../../notes/crate-move.md#the-soaks-five-end-conditions)
+6. Soak, as its own repository, until the [soak's end conditions](../../notes/crate-move.md#the-soaks-end-conditions)
    in the runbook hold.
 7. Publish and consume the release by version, by the runbook's
    [publication steps](../../notes/crate-move.md#publication-and-consumption-by-version).
@@ -140,7 +140,7 @@ at the release review, and the ones nobody has ratified.
 A check proves it. In nife, `cargo tree --locked -i e1000e` resolves to `v0.1.x` from crates.io with
 a checksum in `Cargo.lock`, `crates/e1000e` no longer exists, and the tree builds for all three
 targets. In `partsfoundry/e1000e_ethernet`, the run that published 0.1.0 shows the Kani job green ahead of the
-publish job, and every harness's falsification patch makes its proof fail. The five soak criteria of
+publish job, and every harness's falsification patch makes its proof fail. The soak's end conditions of
 release step 6 hold before it publishes.
 
 The name check of release step 1 passes first, by Fork 5 of milestone 857. Before the move,
@@ -180,9 +180,7 @@ links it carried, by milestone 857's provenance rule.
   and the mutation exclusions no longer list it; the repository's own `proofs / kani` and
   `proofs / falsify` jobs prove the three harnesses. The `drivers` package no longer lists it as
   an interface crate.
-- End condition 1 holds once the repository's `main` is green at the pinned commit. Condition 2
-  waits on the first weekly run, 3 on a release dry run, 4 on a recorded stranger run, and 5 on
-  [its three checks](../../notes/crate-move.md#the-soaks-five-end-conditions) from the tag nife pins.
+- [The first-publish appendix](1057-e1000e-outside-review/first-publish.md) records which end conditions hold.
 - A bump of the pin is a separate pull request citing the landed commit as `partsfoundry/e1000e_ethernet@<sha>`.
 
 ## What remains

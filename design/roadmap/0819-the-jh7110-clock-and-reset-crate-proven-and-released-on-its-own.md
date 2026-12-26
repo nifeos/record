@@ -120,7 +120,7 @@ and the device-tree queries, which the cut moves out of the crate.
    through `kani-github-action`, lint, release. Its release workflow refuses to publish unless the
    proof job is green. Nothing here reads `target_arch`, so stock Kani serves. §218 (prove riscv64 with a pinned Kani fork) applies only if a harness comes to need riscv64. Milestone 589 (Kani
    can prove riscv64 from the hosts we already have) built it.
-6. Soak, as its own repository, until the [soak's five end conditions](../../notes/crate-move.md#the-soaks-five-end-conditions)
+6. Soak, as its own repository, until the [soak's end conditions](../../notes/crate-move.md#the-soaks-end-conditions)
    in the runbook hold.
 7. Publish and consume the release by version, by the runbook's
    [publication steps](../../notes/crate-move.md#publication-and-consumption-by-version).
@@ -171,7 +171,7 @@ A check proves it. `script/verify` proves the four properties and `script/falsif
 every harness `replayable`. In nife, `cargo tree --locked -i jh7110_clock_and_reset` resolves to
 `v0.1.x` from crates.io with a checksum in `Cargo.lock`, `crates/jh7110_clock_and_reset` no longer
 exists, and the tree builds for all three targets. In `nifeos/jh7110_clock_and_reset`, the run that
-published 0.1.0 shows the Kani job green ahead of the publish job. The five soak criteria of release
+published 0.1.0 shows the Kani job green ahead of the publish job. The soak's end conditions of release
 step 6 hold before it publishes.
 
 The name check of release step 1 passes first, by Fork 5 of milestone 857. Before the move,
