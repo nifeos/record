@@ -236,11 +236,12 @@ no fixed share and loses none (ruled 2026-12-12 UTC).
 The console session's arena, split in step 6, is half what the root has free after boot servers
 and kept pools. It holds the shell's own region and every region the shell asks for: held jobs,
 `--mem` grants and staging pages. The giveaway carves `PROGENITOR_RESERVED_PAGES` for
-itself, `JOBS_BUDGET_PAGES` for non-held jobs (pipeline stages, file-granted jobs) and graphical
-terminal sessions, and `TABLE_GENERATIONS_PAGES` for the installed-programs table. The rest, less
-the growth margin, becomes the remainder pool, which the spawn service holds and nothing hands out
-yet. The margin (provisional, 2026-12-12 UTC) stays for the shell, resolver, `net_stack` and login,
-which build from the root and map at run time; a session's arena does not cover them.
+itself, `JOBS_BUDGET_PAGES` for non-held jobs (pipeline stages, file-granted jobs), and
+`TABLE_GENERATIONS_PAGES` for the installed-programs table. The rest, less the growth margin,
+becomes the remainder pool, which the spawn service holds and splits a `graphical_terminal`
+session's region from. The margin (provisional, 2026-12-12 UTC) stays for the shell, resolver,
+`net_stack` and login, which build from the root and map at run time; a session's arena does not
+cover them.
 
 `check_ceilings` checks `ROOT_CEILINGS`: the console's `Ceiling::ShellBudget` and, on a boot that
 can, a graphical session's `GRAPHICAL_TERMINAL_SESSION_PAGES`, against the console arena plus the
