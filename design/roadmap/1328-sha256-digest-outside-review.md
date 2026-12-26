@@ -1,6 +1,8 @@
 ---
-status: PARTIAL
+status: BUILT
 raised: 2026-12-18
+built: 2026-12-26
+delivered_by: nifeos/nife#5065, partsfoundry/sha256_digest#2
 promoted_from: sha256-digest-outside-review
 milestone_dependencies: none
 decision_dependencies: none
@@ -64,14 +66,14 @@ Linux's `lib/crypto/sha256.c` (GPL-2.0-or-later) serves as a cross-check only.
 
 - P0-1, the crate name: Done, nifeos/nife#5065.
 - P0-2, the public names and the template naming gates: Done, nifeos/nife#5065.
-- P0-3, the manifest and repository files do not stand alone: Waiting on the merge of nifeos/nife#5065, which landed at `2444d7f2`.
-- P0-4, shipped text cites nife and the old crate name: Waiting on the merge of nifeos/nife#5065, which landed at `2444d7f2`.
-- P0-5, proofs and tests are not yet in the crate: Waiting on the merge of nifeos/nife#5065, which landed at `2444d7f2`.
-- P1-6, `DigestTextError` lacks `Display`, `core::error::Error` and `#[non_exhaustive]`: Waiting on the merge of nifeos/nife#5065, which landed at `2444d7f2`.
-- P1-7, scope and performance are undocumented: Waiting on the merge of nifeos/nife#5065, which landed at `2444d7f2`.
-- P1-8, nife's dev profile and verification tables name `measured_boot` only: Waiting on the merge of nifeos/nife#5065, which landed at `2444d7f2`.
-- P2-9, no fuzz target is recorded as not applicable: Waiting on the merge of nifeos/nife#5065, which landed at `2444d7f2`.
-- P2-10, mutation results for the new crate: Waiting on the merge of nifeos/nife#5065, which landed at `2444d7f2`.
+- P0-3, the manifest and repository files do not stand alone: Done, [nifeos/nife#5065](https://github.com/nifeos/nife/pull/5065).
+- P0-4, shipped text cites nife and the old crate name: Done, [nifeos/nife#5065](https://github.com/nifeos/nife/pull/5065).
+- P0-5, proofs and tests are not yet in the crate: Done, [nifeos/nife#5065](https://github.com/nifeos/nife/pull/5065).
+- P1-6, `DigestTextError` lacks `Display`, `core::error::Error` and `#[non_exhaustive]`: Done, [nifeos/nife#5065](https://github.com/nifeos/nife/pull/5065).
+- P1-7, scope and performance are undocumented: Done, [nifeos/nife#5065](https://github.com/nifeos/nife/pull/5065).
+- P1-8, nife's dev profile and verification tables name `measured_boot` only: Done, [nifeos/nife#5065](https://github.com/nifeos/nife/pull/5065).
+- P2-9, no fuzz target is recorded as not applicable: Done, [nifeos/nife#5065](https://github.com/nifeos/nife/pull/5065).
+- P2-10, mutation results for the new crate: Done, [partsfoundry/sha256_digest#2](https://github.com/partsfoundry/sha256_digest/pull/2).
 
 ## The items
 
@@ -267,9 +269,7 @@ falsification replays pass.
 
 ## Follow-on
 
-- **Outstanding.** The merge of [nifeos/nife#5065](https://github.com/nifeos/nife/pull/5065) landed
-  at `2444d7f27cea702ff38e2aff89e6c136804286da` on 2026-12-19 (UTC); the follow-up that checks the
-  moved findings turns the Waiting items Done and the block BUILT.
+- **Done.** The merge of [nifeos/nife#5065](https://github.com/nifeos/nife/pull/5065) landed at `2444d7f27cea702ff38e2aff89e6c136804286da` on 2026-12-19 (UTC), and [partsfoundry/sha256_digest#2](https://github.com/partsfoundry/sha256_digest/pull/2) fixed the mutation gate and exemptions; the Finding status records each moved finding as Done.
 
 ## First publish
 
