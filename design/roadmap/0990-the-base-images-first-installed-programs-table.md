@@ -52,7 +52,7 @@ An installed row always has a pointer and a base row never does.
 composition reads each program's manifest note to check what it asks for, and the table records no
 grants. The `answered` line names the image's approval file and its SHA-256, and a generation with
 no approval file records no answer. A carried program that asks for a grant when the image names no
-approval file refuses the composition, because nobody allowed it (`BUGS` names an exception).
+approval file refuses the composition, because nobody allowed it.
 `write_launch_volume` stages the two files, and `ext4_from_tree` (nifeos/ext4) formats the volume
 and copies them onto it.
 
@@ -201,10 +201,6 @@ the composition checks them.
   item](0607-nife-is-built-and-updated-from-packages.md) lists the candidates. Until then an offline
   writer of the volume can add an installed row the approval file did not allow. Nothing adds a
   digest of the whole launch volume, and the loader passes no digest of generation 1.
-- **A composition with no approval file can miss an ask on a host of another architecture.** With an
-  approval file, the composition reads the manifest note of a program built for any machine. Without
-  one, it reads only the notes of programs built for the host's machine. Build such an image on a
-  host of its own architecture. nifeos/nife#5353 holds the fix.
 - **The volume is 32 MiB**, the smallest power of two `rsext4` formats with its journal at 4 KiB
   blocks. Nothing sizes it to what an image will hold. After one install on the test image, about
   3,550 of its 8,192 blocks are free (measured 2026-12-25 (UTC)).
