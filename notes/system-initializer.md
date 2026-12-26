@@ -70,10 +70,12 @@ and `std` layouts of a child's table.
 - A refused `console` or `line_editor`, or an absent core component, traps silently.
 - Measurement is checked once, at load; nothing re-measures a running process.
 - Pages return LIFO: a reclaimed job region below a live one is a hole until that job ends.
-- A `graphical_terminal` session takes `GRAPHICAL_TERMINAL_SESSION_PAGES` of the job pool, so while
-  one runs a `std` job or a second session gets "could not spawn". `^C` cannot end a session, and an ended
-  session's pages wait for the next spawn request, which destroys its region. A keyboard session whose line discipline cannot be built traps the progenitor
-  (`build_terminal`), where every other failed session is a refused spawn.
+- A `graphical_terminal` session takes its 648 pages (`GRAPHICAL_TERMINAL_SESSION_PAGES`) from the
+  remainder pool. While one runs, the spawn service refuses a second with `SPAWN_DISPLAY_BUSY`
+  before it splits any pages. `^C` cannot end a session, and an ended session's pages wait for the
+  next spawn request, which destroys its region. A keyboard session whose line discipline cannot be
+  built traps the progenitor (`build_terminal`), where every other failed session is a refused
+  spawn.
 - Scratch windows are unmapped through slot 28 once a child holds them; a kernel that grants no
   slot 28 leaves them all mapped.
 - The capability table is finite, and exhausting it inside `build_child` halts in silence.

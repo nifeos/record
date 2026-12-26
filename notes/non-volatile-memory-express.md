@@ -259,8 +259,8 @@ anything is staged.
   for hardware, so no controller this project has met would hit it, and one that did now fails
   loudly at bring-up naming itself.
 - Polling only. Completions are spotted by phase-tag polls with a spin bound, not by the
-  interrupt-as-message path the virtio drivers use. Right for QEMU (which completes synchronously
-  inside the doorbell write) and for a boot test; wrong for a shared machine under load. The
+  interrupt-as-message path the virtio drivers use. Enough for a boot test under QEMU, which
+  completes from a bottom half; wrong for a shared machine under load. The
   controller is created with IEN=0 and no MSI-X table is touched, so interrupts are additive later.
   It also keeps `Object::Interrupt` off the EL0 server's grant list, which is a smaller authority,
   and

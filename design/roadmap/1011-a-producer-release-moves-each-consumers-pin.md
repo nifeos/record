@@ -42,7 +42,9 @@ Five tagged crates have not moved yet, because other crates of ours still pin th
 - `intrusive_queue`
 - `domain_name_stub_resolver`
 
-Each may stay on its `rev` until its move lands ([ruled 2026-12-26 (UTC)](https://github.com/nifeos/record/pull/901#issuecomment-8080928267)). nifeos/nife#5402 holds the work and what pins each crate.
+Each may stay on its `rev` until its move lands
+([ruled 2026-12-26 (UTC)](https://github.com/nifeos/record/pull/901#issuecomment-8080928267)).
+nifeos/nife#5402 holds the work and what pins each crate.
 
 What is left: nifeos/nife#5357 moves nife's pins of the other tagged crates, nifeos/nife#5402
 moves those five, and nifeos/nife#5375 makes nife's `helpers/architect-label-rules.py` accept a

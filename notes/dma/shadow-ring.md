@@ -51,11 +51,9 @@ driver can change a descriptor's `addr` after the kernel validated it and before
 dereferences it. Validating memory the writer still controls is a time-of-check/time-of-use race by
 construction.
 
-On the current target it does not fire. The driver is a single EL0 thread that cannot run between
-the kernel's validation and its `QUEUE_NOTIFY` write. QEMU's virtio-blk pops descriptors
-synchronously inside that MMIO write, capturing the addresses before any guest code resumes. So
-this is recorded as a design limit, not a live hole. On hardware where the device fetches
-descriptors asynchronously, it is real.
+QEMU does not rule it out. It may serve a virtio-blk kick from its `ioeventfd` main loop after the
+`QUEUE_NOTIFY` write returns, so the driver can run again before the device reads the descriptors.
+On hardware that fetches descriptors asynchronously the window is there too.
 
 The complete fix is a shadow descriptor ring:
 
