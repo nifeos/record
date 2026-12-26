@@ -217,9 +217,10 @@ Two `BUGS` entries in the milestone cover the move tool's misses.
 
 ## What still blocks
 
-The crate stands alone, and the package is not cleared until the fix pull request makes `check` and
-`proofs` green in `partsfoundry/master_boot_record`. Nothing needs hardware: every function is pure
-computation over bytes.
+Nothing blocks the package. The fix pull request
+[partsfoundry/master_boot_record#1](https://github.com/partsfoundry/master_boot_record/pull/1)
+landed on 2026-12-18 as `5b870d8834`, where `check` and `proofs` passed. Nothing needs hardware:
+every function is pure computation over bytes.
 
 ## Open questions
 
@@ -235,7 +236,10 @@ this package is [not the architect's decision](../crate-reviews.md#clearing-a-pa
 
 ## Recommendation
 
-Clear once the fix pull request makes the new repository's `check` and `proofs` green. The crate
-builds, proves and applies its patches on its own, points nowhere into nife and needs no hardware
-check.
+Clear the package. The ruling of 2026-12-18 (UTC) on
+[nifeos/nife#5056](https://github.com/nifeos/nife/pull/5056#issuecomment-7826426917) settled
+Decision 1, and the fix pull request
+[partsfoundry/master_boot_record#1](https://github.com/partsfoundry/master_boot_record/pull/1)
+merged on 2026-12-18 as `5b870d8834`, where `check` and `proofs` passed. The crate builds, proves
+and applies its patches on its own, points nowhere into nife and needs no hardware check.
 

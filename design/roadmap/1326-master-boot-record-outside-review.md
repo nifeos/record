@@ -261,9 +261,12 @@ landed commit only after that.
 ## Follow-on
 
 - **Milestone 1017.** The move to `partsfoundry/master_boot_record` takes the items marked At the
-  move, after the architect rules.
-- **Outstanding.** Decision 1 waits on the architect. Items P0-1 to P2-8 and clearing the package
-  wait on the fix pull request.
+  move.
+- **Outstanding.** The close-out of this block. The Finding status still marks P0-1 to P2-8 Open,
+  though the fix pull request
+  [partsfoundry/master_boot_record#1](https://github.com/partsfoundry/master_boot_record/pull/1)
+  merged on 2026-12-18. The close-out checks each item against it, marks the item and sets the
+  status of the block.
 
 ## First publish
 
