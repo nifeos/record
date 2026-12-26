@@ -68,10 +68,11 @@ its item 5 is milestone 976, which this step cites.
 this repository).**
 Built: milestone 956 (the linked interfaces carry checkable versions), BUILT, is the cut's gate on
 checkable versions. The shared crates `disk-tools` and `core-tools` link have left nife:
-`user_mode_runtime` left as `nifeos/user_mode_runtime`, `current_cpu_contract`, `socket_contract`
-and `machine_statistics_contract` folded into `nifeos/moho_abi`, and `master_boot_record` and
+`user_mode_runtime` left as `nifeos/user_mode_runtime`, `current_cpu_contract` and `socket_contract`
+folded into `nifeos/moho_abi`, and `master_boot_record` and
 `globally_unique_id_partition_table` left for `partsfoundry` (milestone 1017 (the contract crates
-leave in this order) gives each destination). `moho_abi` carries what the packages used from
+leave in this order) gives each destination). `machine_statistics_contract`, which `process-tools`
+links, has folded into `nifeos/moho_abi` too. `moho_abi` carries what the packages used from
 `grant_plan`, `moho_partition_types` and `file_system_fixture`: `components/src/rm.rs` uses
 `moho_abi::grant::rm_options` and `moho_abi::grant::rm_report`.
 `components/src/disk_partitioner.rs` and `components/src/disk_surveyor.rs` use

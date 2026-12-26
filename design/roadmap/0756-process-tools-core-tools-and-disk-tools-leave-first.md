@@ -188,9 +188,10 @@ Not started. Against the conditions as amended on 2026-11-01:
   `process-tools`: `free` and `slabtop` still link `ledger_page_contract` and `program_table`.
   `ledger_page_contract` is a contract crate that the rule of
   [milestone 1017](1017-the-contract-crates-leave-in-this-order.md#the-order-and-where-each-crate-goes)
-  folds into `moho_abi`, and it has no step in that table yet. `program_table` stays in nife, for
-  the slot in its `ledger_page` module; where that slot goes is not settled, and no milestone
-  holds it. `moho_abi`, `interfaces_note`, `file_system_contract` and `byte_glob` have
+  folds into `moho_abi`, and it has no step in that table yet. `program_table` stays in nife, and
+  the two programs link it only for the slot in its `ledger_page` module. Where that slot goes is
+  not settled, and no milestone holds it. `moho_abi`, `interfaces_note`, `file_system_contract`
+  and `byte_glob` have
   left; so have `user_mode_runtime` (now `nifeos/user_mode_runtime`), `current_cpu_contract`,
   `socket_contract` and `machine_statistics_contract` (folded into `nifeos/moho_abi`),
   `master_boot_record` and `globally_unique_id_partition_table` (left for `partsfoundry`), and
