@@ -53,13 +53,13 @@ does not list.
 
 ## How a site is counted
 
-Every `unsafe` keyword in shipped source is one site;
-shipped source is every `.rs` outside `tests/`, `benches/`, `examples/` and `build.rs`.
-Each site is a block, an `unsafe fn`, an `unsafe impl`, an `unsafe trait`, an `unsafe extern`
-block, or `other` (`moho_abi`'s two `#[unsafe(...)]` attributes). Every `asm!` is a site of its own. A site inside a `macro_rules!` body
-carries the macro's name, and each invocation outside is an `expansion` row, because the bar
-counts generated unsafe code as the crate's own. The `test` column marks a
-site inside a `#[cfg(test)]` module, declared inline or as `mod x;` in its own file.
+Every `unsafe` keyword in shipped source is one site; shipped source is every `.rs` outside
+`tests/`, `benches/`, `examples/` and `build.rs`. Each site is a block, an `unsafe fn`, an
+`unsafe impl`, an `unsafe trait`, an `unsafe extern` block, or `other` (`moho_abi`'s eight
+`#[unsafe(...)]` attributes in four `macro_rules!` bodies). Every `asm!` is a site of its own. A
+site inside a `macro_rules!` body carries the macro's name, and each invocation outside is an
+`expansion` row, because the bar counts generated unsafe code as the crate's own. The `test` column
+marks a site inside a `#[cfg(test)]` module, declared inline or as `mod x;` in its own file.
 
 `#[cfg(kani)]`, `#[cfg(all(test, loom))]` and `#[cfg(any(test, feature = "simulator"))]` code stays
 unmarked, so the first column counts it. `Compiled` removes it by hand: the kernel's features and
@@ -77,7 +77,7 @@ implementation or call site carries it, and `Upstream` names the proof of the lo
 | `e1000e_ethernet` 0.1.0-pre.9 | 4: 1 trait, 3 impls | 1 | 1 | 0 (0) | 2 |
 | `inter_process_communication` 0.1.0 | 39: 31 blocks, 5 fns, 3 impls and traits | 8 | 8 | 0 (0) | 12 |
 | `intrusive_queue` 0.1.0-pre.2 | 56: 42 blocks, 8 fns, 4 `Send`/`Sync`, 2 impls and traits | 27 | 25 | 0 (0) | 22 |
-| `moho_abi` 0.1.0-pre.2 | 30: 12 blocks, 10 fns, 6 `Send`/`Sync`, 2 in a macro body | 27 | 4 | 0 (0) | 15 |
+| `moho_abi` 0.1.0-pre.2 | 36: 12 blocks, 10 fns, 6 `Send`/`Sync`, 8 in macro bodies | 33 | 4 | 0 (0) | 17 |
 | `page_tables` 0.1.0 | 16: 13 blocks, 3 fns | 16 | 15 | 0 (0) | 9 |
 | `uuid` 1.29.3 | 23: 19 blocks, 2 in macro bodies, 2 fns | 13 | 0 | 6 (0) | 2 |
 
@@ -253,13 +253,16 @@ All targets, no features. Production is the page constructors and readers in `cl
 `program_argument.rs`. Each `unsafe fn new` names a mapped, aligned frame of `WORDS` words that
 stays mapped for the value's life, with the block that reads it. The `Send`/`Sync` impls say the
 page is immutable or atomic. `publish` adds one exclusively written page for the call, and
-`atomic_word` an index below `PAGE_WORDS`. The two `other` rows are the `#[unsafe(...)]` attributes
-in `carry_interfaces`, which EL0 components invoke. Test files are `cfg(test)`,
-`verification.rs` files are `cfg(kani)`, and `clock/interleavings.rs` is `cfg(all(test, loom))`.
-It reaches four: `publish` and its block from the context switch, and `ClockPage::new` with
-its `word` block in `kernel/src/user/clock_service.rs`. Its machine-statistics writer uses only
-`build_header` and `word`; the other readers are EL0 code. Upstream: 105 Kani harnesses, falsified;
-loom models for `clock`; fuzz targets run by hand; and private reporting.
+`atomic_word` an index below `PAGE_WORDS`. The eight `other` rows are the `#[unsafe(...)]`
+attributes in four `macro_rules!` bodies in `src/lib.rs`: two in `carry_interfaces`, four in
+`carry`, one in `carry_subtree_grants` and one in `carry_owner_grants`. No kernel code invokes any
+of the four. Programs in nife invoke the first three, and nothing there invokes
+`carry_owner_grants`. Test files are `cfg(test)`, `verification.rs` files are `cfg(kani)`, and
+`clock/interleavings.rs` is `cfg(all(test, loom))`. It reaches four: `publish` and its block from
+the context switch, and `ClockPage::new` with its `word` block in
+`kernel/src/user/clock_service.rs`. Its machine-statistics writer uses only `build_header` and
+`word`; the other readers are EL0 code. Upstream: 105 Kani harnesses, falsified; loom models for
+`clock`; fuzz targets run by hand; and private reporting.
 
 ## page_tables 0.1.0
 
