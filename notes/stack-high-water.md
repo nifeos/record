@@ -199,6 +199,10 @@ false. The honest restatement is that all three rows now do the same job. They a
 fires in the run that *drifts*, tens of kilobytes before the MMU would fire in the run that dies. That is worth having on top of a guard page, not instead of one, and it is the only one of
 the two that a release build does not get.
 
+A filtered run asserts the same limits, and it can measure deeper than the whole suite.
+First-use work the suite did earlier, such as wiring the FS service, runs under the selected test's
+frames ([nifeos/nife#5414](https://github.com/nifeos/nife/pull/5414)).
+
 ## The other half of the instrument: what one frame costs, statically (2026-08-13)
 
 A watermark says how deep the suite went, not which function is expensive. `-Z emit-stack-sizes`
