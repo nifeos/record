@@ -186,6 +186,10 @@ drift while still failing long before the guard page would. If a nightly bump tr
 with an honest, reviewed growth, raise the limit with the new measurement in hand; that is the
 gate working, not failing.
 
+The boot row no longer has so small a margin. The boot stack's depth fell with
+[nifeos/nife#5414](https://github.com/nifeos/nife/pull/5414) and its limit stayed at 61440, so the
+whole suite's deepest chain can now grow about 28 KiB before the assertion fails.
+
 The thread limit is the one that has to be sized against stacking, not against the observed
 number, and the 2026-08-15 CI overflows are why (the full story is in notes/stack.md). The
 observed high-water is what the suite's runs happened to catch. The honest worst case is the
