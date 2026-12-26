@@ -146,7 +146,7 @@ owns the work. A blocked issue names its blockers in `Blocked-by:` lines. An iss
 | 22 | nothing; trusted publishing only, and the first-publish token is deleted (done) | partsfoundry/capability_table#53 |
 | 23 | nothing; trusted publishing only, and the first-publish token is deleted (done) | partsfoundry/pci_configuration_space#64 |
 | 24 | milestone 200 (a virtual address and a physical address stop being the same type), the outside review of 1250, the combine review, the publish, nife by version | nifeos/nife#5110, nifeos/record#728, partsfoundry/memory_address_kinds#17, partsfoundry/memory_address_kinds#18, partsfoundry/memory_address_kinds#19, nifeos/nife#5118 |
-| 33 | the next release's soak, the release with the ratified names; trusted publishing only (done) | partsfoundry/jh7110_watchdog#26, partsfoundry/jh7110_watchdog#27, partsfoundry/jh7110_watchdog#28 |
+| 33 | the release with the ratified names, nife by version; trusted publishing only (done) | partsfoundry/jh7110_watchdog#27, partsfoundry/jh7110_watchdog#28 |
 | 34 | the fold is built; the combined crate names round, its next release and nife's version pin; each device on a board (bench); `jh7110_clock_and_reset_devices` does not publish on its own | partsfoundry/jh7110_clock_and_reset#69, partsfoundry/jh7110_clock_and_reset#71, partsfoundry/jh7110_clock_and_reset#73, nifeos/nife#5267, partsfoundry/jh7110_clock_and_reset_devices#25 |
 | 35 | nothing; trusted publishing only (done) | partsfoundry/jh7110_pci_express#30 |
 | 36 | the soak, the combine review, the playback run (bench), the publish, nife by version | partsfoundry/jh7110_audio_output#23, partsfoundry/jh7110_audio_output#24, partsfoundry/jh7110_audio_output#25, partsfoundry/jh7110_audio_output#26, nifeos/nife#5113 |
