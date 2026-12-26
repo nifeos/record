@@ -42,7 +42,7 @@ runs in `script/lint`.
 
 The soak has no duration. It ends when the runbook's
 [end conditions](../../notes/crate-move.md#the-soaks-end-conditions) hold, condition 5 being
-two checks of evidence that the API needs no break (ruled 2026-11-26 UTC, nifeos/record#48).
+checks of evidence that the API needs no break (ruled 2026-11-26 UTC, nifeos/record#48).
 
 ## BUGS
 

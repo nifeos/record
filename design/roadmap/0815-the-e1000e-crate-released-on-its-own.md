@@ -209,7 +209,7 @@ links it carried, by milestone 857's provenance rule.
 
 ## Follow-on
 
-- **Outstanding.** The tag `v0.1.0`, the soak's end condition 5c and the publication.
+- **Outstanding.** The tag `v0.1.0` and the publication.
   [The first-publish appendix](1057-e1000e-outside-review/first-publish.md) holds the state of each
   condition.
 - **Done.** The `partsfoundry-smelter` app and the three organization secrets reach
