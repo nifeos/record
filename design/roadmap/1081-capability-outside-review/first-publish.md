@@ -5,7 +5,7 @@ review: met
 names: met
 combine: met
 soak: met
-next: Step 19 of the crate move runbook, the trusted publisher on crates.io and then deleting the first-publish token
+next: None for the first publish. The crate is on crates.io
 ---
 # First publish
 
@@ -30,9 +30,5 @@ The architect gave the go on 2026-12-12 (UTC), option A: publish 0.1.0 now, with
 ## Published
 
 The crate is on crates.io at 0.1.0, published on 2026-12-12 (UTC) with the first-publish token.
-`github:partsfoundry:crate-maintainers` is its owner beside calef. nife consumes it by version:
-`kernel`, its one consumer, states `capability_table = "0.1.0"`, and `Cargo.lock` records the
-registry checksum ([nifeos/nife#4948](https://github.com/nifeos/nife/pull/4948)).
-Step 19 of [the crate move](../../../notes/crate-move.md) remains: the repository's `crates-io`
-environment still holds `CRATES_IO_FIRST_PUBLISH_TOKEN`, and crates.io shows no version published
-through a trusted publisher.
+`github:partsfoundry:crate-maintainers` is its owner beside calef. nife consumed 0.1.0 by version ([nifeos/nife#4948](https://github.com/nifeos/nife/pull/4948)), and now pins `v0.2.0-pre.1` by tag for the soak of 0.2.0 ([partsfoundry/capability_table#55](https://github.com/partsfoundry/capability_table/issues/55)).
+Step 19 of [the crate move](../../../notes/crate-move.md) is done: crates.io requires trusted publishing for the crate, and the repository's `crates-io` environment no longer holds the first-publish token (checked 2026-12-20 UTC, [partsfoundry/capability_table#53](https://github.com/partsfoundry/capability_table/issues/53)).

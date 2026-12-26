@@ -29,14 +29,14 @@ Reuse: the crate's own tests and doctests, and two scratch crates. No new tool.
 - P0-2, `InterfacesNote` has a public field, and `of` takes a redundant length: Done, interfaces_note#10.
 - P0-3, a program can carry two lists: Done, interfaces_note#10.
 - P0-4, `Refusal` is exhaustive: Done, interfaces_note@9d74f31 (interfaces_note#11).
-- P0-5, the version and note-type constants: Waiting on the contract-layout decision of milestone 1129.
+- P0-5, the version and note-type constants: Waiting on the names round for the note-type name. Ruling 03a of milestone 1129 (2026-12-01) settled the version half, and `nifeos/moho_abi@b710d59` built it.
 - P1-1, neither error type implements `Display` or `core::error::Error`: Done, interfaces_note@9d74f31 (interfaces_note#11).
 - P1-2, the owner string and the section name are private: Done, interfaces_note@9477312 (interfaces_note#15).
 - P1-3, nothing shows a reader how to reach the descriptor: Waiting on a ruling of `object` as a development dependency. interfaces_note#15 adds the `readelf` sentence.
 - P1-4, no example on the crate page and no failure sections: Done, interfaces_note@9d74f31 (interfaces_note#11) and @9477312 (interfaces_note#15).
 - P1-5, missing common traits: Done, interfaces_note@9477312 (interfaces_note#15).
 - P1-6, `iter` returns an unnameable type, and there is no `IntoIterator`: Done, interfaces_note@9477312 (interfaces_note#15).
-- P2-1, an encoder that returns a refusal: Waiting on the byte sinks and sources decision of milestone 1129.
+- P2-1, an encoder that returns a refusal: Open. Milestone 1129 rules out a new adapter for 0.1.0 (ruled 2026-12-20 UTC).
 - P2-2, a bounded note walk in the crate: Open: two notes in one segment, the refusal for a malformed segment, and 4- or 8-byte alignment each need a choice.
 - P2-3, a check of a whole served table in one walk: Done, interfaces_note@9477312 (interfaces_note#15).
 - P2-4, a `const` decoder: Done, interfaces_note@9477312 (interfaces_note#15).
@@ -288,7 +288,7 @@ method are in [the appendix](1152-interfaces-note-release-review/what-was-checke
   interfaces_note@fb3d4773 (interfaces_note#10).
 - D3, how many lists a program carries (P0-3): ruled A on 2026-11-30. Built in interfaces_note#10.
 - D4, the exhaustive structs (P0-4): ruled A on 2026-11-30. Built in interfaces_note#11.
-- D5, two ratified names (P0-5): open, waiting on the contract-layout decision.
+- D5, two ratified names (P0-5): open for the note-type name only.
 - D6, the fixed owner string, which 1096's decision 1 keeps: ruled A on 2026-11-30. The owner
   string stays fixed. An owner argument may come later as an added macro arm.
 
@@ -313,11 +313,9 @@ method are in [the appendix](1152-interfaces-note-release-review/what-was-checke
 
 ## Follow-on
 
-- **Outstanding.** Next: the names rounds, a ruling on P1-3, P2-2's choices, D5 after milestone
-  1129's contract-layout decision, then the stranger test and the tag.
+- **Outstanding.** Next: the names rounds (D5's note-type name included), a ruling on P1-3, and P2-2's choices.
 - **Done.** The crate [folds into `moho_abi`](1152-interfaces-note-release-review/fold.md), ruled 2026-12-01 under 1129.
-- **Outstanding.** The descriptor's format word leaves `VERSION` (ruled 2026-12-01).
-- **Outstanding.** Milestone 1129 owes the byte sinks decision (P2-1).
+- **Outstanding.** P2-1: the encoder that returns a refusal is unbuilt.
 
 ## Done when
 

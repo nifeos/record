@@ -5,7 +5,7 @@ review: met
 names: met
 combine: met
 soak: met
-next: Steps 17 to 19 of the crate move runbook, from the crates-io environment and the first-publish token, on the ruling of 2026-12-24 06:56 UTC to publish 0.1.0 through the release workflow (partsfoundry/static_elf#37)
+next: None. The crate is on crates.io
 ---
 # First publish
 
@@ -32,4 +32,8 @@ mutation timeouts and answers the six behavior questions of the 2026-12-01 stran
 [the milestone](../1088-elf-outside-review.md) reads BUILT and holds nothing. All four conditions are
 met, and the ruling of 2026-12-24 06:56 UTC gave the go to publish `0.1.0` through the release
 workflow ([partsfoundry/static_elf#37](https://github.com/partsfoundry/static_elf/issues/37#issuecomment-8024183656)).
-Step 16 of [the crate move](../../../notes/crate-move.md#publication-and-consumption-by-version) has landed in [partsfoundry/static_elf#62](https://github.com/partsfoundry/static_elf/pull/62) and [nifeos/nife#5237](https://github.com/nifeos/nife/pull/5237); steps 17 to 19 remain.
+Step 16 of [the crate move](../../../notes/crate-move.md#publication-and-consumption-by-version) has landed in [partsfoundry/static_elf#62](https://github.com/partsfoundry/static_elf/pull/62) and [nifeos/nife#5237](https://github.com/nifeos/nife/pull/5237); Published below records the first publish.
+
+## Published
+
+The crate is on crates.io at 0.1.0, published on 2026-12-24 (UTC) through the release workflow under the ruling of 2026-12-24 06:56 UTC recorded on [partsfoundry/static_elf#37](https://github.com/partsfoundry/static_elf/issues/37#issuecomment-8024183656). `github:partsfoundry:crate-maintainers` is its owner beside calef. nife consumes it by version: `static_elf = "0.1.0"` in `kernel/Cargo.toml` and its registry checksum in `Cargo.lock` ([nifeos/nife#5117](https://github.com/nifeos/nife/issues/5117)). crates.io requires trusted publishing for the crate, and the `crates-io` environment no longer holds the first-publish token. The next release that carries the static position-independent executable support is [partsfoundry/static_elf#67](https://github.com/partsfoundry/static_elf/issues/67).

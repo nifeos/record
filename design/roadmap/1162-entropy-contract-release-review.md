@@ -54,7 +54,7 @@ Reuse: the crate's tests and one scratch program.
 - P1-4, `fill_with` has no `# Errors` section, and eight example lines unwrap: Done,
   `entropy_contract#18`.
 - P1-5, the three refusal types have no `Hash`: Done, `entropy_contract#18`.
-- P2-1, a `rand_core` adapter: Waiting on the feature-name decision of milestone 1129.
+- P2-1, a `rand_core` adapter: Waiting on a second adapter feature, under the feature-name ruling of 2026-11-29 (UTC) in milestone 1129.
 - P2-2, `readiness` does not take a slice: Done, `entropy_contract#18`.
 - P2-3, the package ships the repository's CI files: Done, `entropy_contract#18`.
 - P2-4, `bring_up_failure` builds a word for a reserved step: Done,
@@ -305,7 +305,7 @@ Each settled entry states the rule in force.
 
 ## Follow-on
 
-- **Outstanding.** P2-1 waits on the feature-name decision, read on 2026-12-01 (UTC).
+- **Outstanding.** P2-1 waits on a second adapter feature, under the feature-name ruling of 2026-11-29 (UTC) in milestone 1129.
 - **Recorded.** The contract lives in `moho_abi` as `moho_abi::entropy`, which nife takes since
   nifeos/nife#4496. It defines its own `OPERATION_SHIFT`, as `byte_sink` and `clock` do.
 
