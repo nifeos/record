@@ -184,12 +184,15 @@ Not started. Against the conditions as amended on 2026-11-01:
 - The moving repository builds without a clone of this one: the 2026-11-01 ruling refuses the
   git-dependency exception. Milestone 607's item 4, the S2 archive, is milestone 1306 (a third
   party builds a program from the SDK archive, with no clone of nife), NOT-STARTED.
-- The shared crates it links have left. `moho_abi`, `interfaces_note`, `file_system_contract`
-  and `byte_glob` have; so have `user_mode_runtime` (now `nifeos/user_mode_runtime`),
-  `current_cpu_contract`, `socket_contract` and `machine_statistics_contract` (folded into
-  `nifeos/moho_abi`), `master_boot_record` and `globally_unique_id_partition_table` (left for
-  `partsfoundry`), and `file_system_fixture` (now `nifeos/file_system_fixture`, nifeos/nife#5035).
-  Milestone 1017 (the contract crates leave in this order) gives each destination. `grant_plan` and
+- The shared crates it links have left for `disk-tools` and `core-tools`, and not yet for
+  `process-tools`: `free` and `slabtop` still link `ledger_page_contract` and `program_table`
+  (its `ledger_page` module), both in nife's `crates/`, and milestone 1017 gives neither a
+  destination yet. `moho_abi`, `interfaces_note`, `file_system_contract` and `byte_glob` have; so
+  have `user_mode_runtime` (now `nifeos/user_mode_runtime`), `current_cpu_contract`,
+  `socket_contract` and `machine_statistics_contract` (folded into `nifeos/moho_abi`),
+  `master_boot_record` and `globally_unique_id_partition_table` (left for `partsfoundry`), and
+  `file_system_fixture` (now `nifeos/file_system_fixture`, nifeos/nife#5035). Milestone 1017 (the
+  contract crates leave in this order) gives each destination. `grant_plan` and
   `moho_partition_types` stay in nife unpublished. What the packages used from the three is in
   `moho_abi`: `rm` uses `moho_abi::grant::rm_options` and `moho_abi::grant::rm_report`
   (`components/src/rm.rs`), both disk tools use `moho_abi::partition_type`, and

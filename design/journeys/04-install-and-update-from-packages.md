@@ -18,7 +18,7 @@ path.
 | 1 | 911 | | item 5's standing delegation form, which waits on milestone 910 (a package declares a service) |
 | 2 | 909 | | the kernel package, with the UEFI loader in it on x86_64; milestone 990 (the base image's first installed-programs table) item 3; milestone 992 (the base programs carry their manifests in notes) |
 | 3 | 976 | | part 4c, the chooser and the version 2 header; part 5, the device updater, after milestones 1006 (what an OS update writes into a boot slot) and 1032 (the system manifest check refuses a stem held twice) |
-| 4 | 756 | | the split of `components` (milestone 691 (packages move out of this repository, one per pull request)), the S2 archive (milestone 1306 (a third party builds a program from the SDK archive, with no clone of nife)), and the three repositories |
+| 4 | 756 | | the remaining shared crates `process-tools` links (`ledger_page_contract` and `program_table`), the split of `components` (milestone 691 (packages move out of this repository, one per pull request)), the S2 archive (milestone 1306 (a third party builds a program from the SDK archive, with no clone of nife)), and the three repositories |
 
 ## Where each step stands
 
@@ -48,34 +48,37 @@ reader as the approval check, and under §339 (a vouched manifest is granted wit
 holdings) the installed-programs table carries no `grant` lines.
 
 **Step 3, milestone 976 (an OS update is a set of packages that lands through a slot).**
-Built: parts 1, 2, 3, 4a, 4b and 6, and part 7's host-callable check, which nothing calls yet. Left: part 4c, where the x86_64 chooser still reads the
-version 1 slot header (`uefi_loader/src/chooser.rs` calls `SlotHeader::decode`), the version 2
-header in `crates/boot_slot/src/lib.rs` is 188 bytes rather than the ruled 252, and `xtask` writes
-version 1; and part 5, the device updater, where no updater program exists and `base_update` in
-`crates/approval_file` has no caller. It needs milestone 1006 (what an OS update writes into a
-boot slot), NOT-STARTED, for replacing the chooser on an installed disk before the first version 2
-slot, and milestone 1032 (the system manifest check refuses a stem held twice), NOT-STARTED,
-before the updater reads `SystemManifest::check`: `crates/system_manifest/src/lib.rs` looks each
-stem up with `find` and accepts a held stem named twice. Milestones 695 and 697 bear here because
-part 4's interim kernel package goes when they land. Milestone 712 (the install gates run nowhere,
-so rung 2a can rot without anybody hearing), NOT-STARTED, bears on the install and slot path: no
-workflow or test leg runs `install-boot`, `rollback-boot` or `confirm-boot`. Milestone 607 (nife
-is built and updated from packages, and its source divides by purpose) holds other work outside
-this story; its item 5 is milestone 976, which this step cites.
+Built: parts 1, 2, 3, 4a, 4b and 6, and part 7's host-callable check, which nothing calls yet. Left:
+part 4c, where the x86_64 chooser still reads the version 1 slot header
+(`uefi_loader/src/chooser.rs` calls `SlotHeader::decode`), the version 2 header in
+`crates/boot_slot/src/lib.rs` is 188 bytes rather than the ruled 252, and `xtask` writes version 1;
+and part 5, the device updater, where no updater program exists and `base_update` in
+`crates/approval_file` has no caller. It needs milestone 1006 (what an OS update writes into a boot
+slot), NOT-STARTED, for replacing the chooser on an installed disk before the first version 2 slot,
+and milestone 1032 (the system manifest check refuses a stem held twice), NOT-STARTED, before the
+updater reads `SystemManifest::check`: `crates/system_manifest/src/lib.rs` looks each stem up with
+`find` and accepts a held stem named twice. Milestones 695 and 697 bear here because part 4's
+interim kernel package goes when they land. Milestone 712 (the install gates run nowhere, so rung
+2a can rot without anybody hearing), NOT-STARTED, bears on the install and slot path: no workflow
+or test leg runs `install-boot`, `rollback-boot` or `confirm-boot`. Milestone 607 (nife is built
+and updated from packages, and its source divides by purpose) holds other work outside this story;
+its item 5 is milestone 976, which this step cites.
 
 **Step 4, milestone 756 (`process-tools`, `core-tools` and `disk-tools` are the first code to leave
 this repository).**
 Built: milestone 956 (the linked interfaces carry checkable versions), BUILT, is the cut's gate on
-checkable versions. The shared crates the three packages link have left nife: `user_mode_runtime`
-left as `nifeos/user_mode_runtime`, `current_cpu_contract`, `socket_contract` and
-`machine_statistics_contract` folded into `nifeos/moho_abi`, and `master_boot_record` and
+checkable versions. The shared crates `disk-tools` and `core-tools` link have left nife:
+`user_mode_runtime` left as `nifeos/user_mode_runtime`, `current_cpu_contract`, `socket_contract`
+and `machine_statistics_contract` folded into `nifeos/moho_abi`, and `master_boot_record` and
 `globally_unique_id_partition_table` left for `partsfoundry` (milestone 1017 (the contract crates
 leave in this order) gives each destination). `moho_abi` carries what the packages used from
 `grant_plan`, `moho_partition_types` and `file_system_fixture`: `components/src/rm.rs` uses
 `moho_abi::grant::rm_options` and `moho_abi::grant::rm_report`.
 `components/src/disk_partitioner.rs` and `components/src/disk_surveyor.rs` use
 `moho_abi::partition_type`, and `disk_partitioner.rs` also uses `moho_abi::blank_disk`.
-Left: milestone 691 (packages move out of this repository, one per
+Left: for `process-tools`, `free` and `slabtop` still link `ledger_page_contract` and
+`program_table` (its `ledger_page` module), both in nife's `crates/`, and milestone 1017 gives
+neither a destination yet; milestone 691 (packages move out of this repository, one per
 pull request), NOT-STARTED, splits `components`, whose `[[bin]]` targets still hold the programs of
 all three packages (`components/Cargo.toml`); milestone 1306 (a third party builds a program from
 the SDK archive, with no clone of nife), NOT-STARTED, builds the S2 archive for condition 3; and
