@@ -82,8 +82,12 @@ records its end, under "The fold".
 
 The body below the frontmatter lists the four conditions and, under the fourth, the soak's end
 conditions 1 to 4, 5a, 5b and 5c. Each reads met or open, with the source that shows it: a file and
-line, a pull request, a run or a tag. A pull request that changes a crate's state on any of them
-updates the appendix, frontmatter and body, in the same pull request.
+line, a pull request, a run or a tag.
+
+A crate's tag, run or fix lands in the crate's repository. The lane or owner that does the work
+opens a pull request in this repository that updates the appendix (frontmatter and body), journey
+5's row and the crate's milestone. The issue in the crate's repository closes only when that pull
+request has merged. Several crates may share one pull request.
 
 A condition reads this way.
 
