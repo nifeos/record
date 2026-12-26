@@ -46,9 +46,8 @@ Each may stay on its `rev` until its move lands
 ([ruled 2026-12-26 (UTC)](https://github.com/nifeos/record/pull/901#issuecomment-8080928267)).
 nifeos/nife#5402 holds the work and what pins each crate.
 
-What is left: nifeos/nife#5357 moves nife's pins of the other tagged crates, nifeos/nife#5402
-moves those five, and nifeos/nife#5375 makes nife's `helpers/architect-label-rules.py` accept a
-release tag.
+What is left: nifeos/nife#5357 moves nife's pins of the other tagged crates, and nifeos/nife#5402
+moves those five.
 
 ## Alternatives
 
@@ -70,8 +69,6 @@ release tag.
 - Dependabot moves `tag` and leaves `version` as it was, so a bump can leave the stated version
   behind the tag's manifest. A tag whose version the stated requirement does not admit does not
   resolve.
-- nife's `helpers/architect-label-rules.py` exempts a full `rev` and no `tag`, so it holds each tag
-  bump for an architect until nife changes it (nifeos/nife#5375).
 - Dependabot moves only the pins of the repository it runs in. When another crate that nife takes
   still pins the old tag, `Cargo.lock` holds two copies until that crate moves its pin and nife
   takes the result.
