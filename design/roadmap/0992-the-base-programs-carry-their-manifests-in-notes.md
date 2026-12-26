@@ -44,11 +44,7 @@ milestone 909 (basalt composes the bootable image from its packages) item 3's ap
    takes. While a program has both a note and a table row, a gate holds the two equal.
 3. The compiled rows retire a few programs at a time. Each step removes the rows whose notes the
    boot now reads, and the swish-check rows pass on all three architectures at every step.
-4. The progenitor's install refuses any of the seven base-only asks from a package the base does
-   not vouch for, whatever the approval file or the console answers, and the encoder keeps a
-   second, shorter constant set for third-party builds. This lands before step 1 reaches `jig`.
-   It needs the plumbing named under the rule, which hands the install path the base's list.
-5. `packages/base-image.toml` names the base image's approval file once a base program carries a
+4. `packages/base-image.toml` names the base image's approval file once a base program carries a
    note that asks. Under §339 (a vouched manifest within the spawner's holdings), milestone 990
    (the base image's first installed-programs table) writes no `grant` lines, and the approval
    file still bounds what a scripted install accepts.
@@ -57,68 +53,17 @@ milestone 909 (basalt composes the bootable image from its packages) item 3's ap
 
 No base program takes its authority from a compiled table. The composer's check refuses a base
 image whose approval file does not allow what the base programs' notes ask. The first table
-carries no `grant` lines under §339 (a vouched manifest within the spawner's holdings). No ordinary
-package can carry any of the seven asks past the install check.
+carries no `grant` lines under §339.
 
-## The rule: the install path refuses base-only asks from a package the base does not vouch for
+## The rule: installed bytes may ask for the authorities only built-ins hold today
 
-Ruled 2026-11-01 (UTC), option A. The progenitor's install refuses seven asks from a package the
-image's base does not vouch for: `reboot`, `sync`, `installer`, `catalog`, the index store, the
-activation directory and console input. Neither the approval file nor the console changes that. The
-encoder keeps a second, shorter constant set for third-party builds, so an honest builder still
-learns at compile time. One check sits at the one place every package passes. A separate note type,
-the updater and the owner's approval did not win.
+Under [§339](../decisions/0339-a-vouched-manifest-is-granted-within-the-spawners-holdings.md),
+installed bytes may ask for the seven authorities that only built-in programs hold today, and the
+spawner's holdings decide. The seven are `reboot`, `sync`, the installer, the catalog, the index
+store, the activation directory and console input.
 
-Why it matters. `capability_manifest_note::encode` refuses the seven at compile time today. The
-base needs them once its notes are real: `jig` holds the installer, the catalog, the index store
-and the activation directory, `reboot` holds the reboot object, and the shell reads the console.
-The compile-time refusal binds an honest builder only, since anyone can write a note's bytes by
-hand. The approval file grammar already spells `installer = true` for a package entry (milestone
-911 (scripted installs grant only what the owner's approval file allows)). The check at install
-holds against a hand-written note.
-
-### What "the base vouches for" means in code, measured 2026-11-01 UTC
-
-- The install runs in the progenitor, in `install` in `crates/system_initializer/src/activation.rs`,
-  after `approval_gate`. It reads the staged package, the image's catalog
-  (`package_archive::CATALOG`, the `package_catalog` archive entry), the installed-programs table,
-  the approval document and the answer's trailer. Its one test of base membership is
-  `Program::from_name`, the compiled name list of `grant_plan`. That test refuses a package program
-  whose bare name a base program holds.
-- The progenitor holds the `program_measurements` table at boot. `open_archive` in `boot_steps.rs`
-  reads it from the archive, and `measure_spawnable` measures each compiled program against it. The
-  boot does not pass it on. The `Activating` and `EditContext` structs the install reads carry the
-  catalog, the manager, the approval and the installed-programs table, and no measurements. The
-  install path cannot see the table today.
-- The kernel hashes the table and checks it against its trust root (`require_program_measurements`
-  in `kernel/src/trust.rs`). The proposal `how-the-loader-hands-the-kernel-two-digests.md` hands
-  its digest over as `nife.base`. The tree holds no code for that handoff.
-- No list of base packages exists. The catalog lists the packages the image vouches for to install.
-  This measurement did not determine whether the catalog also holds the base's own packages. The
-  measurements table lists programs by archive name and digest, not packages.
-
-The step needs one small piece of plumbing. The progenitor passes the measured
-`program_measurements` text (or the set of base program digests parsed from it) from `boot` to
-`Activating`, and `install` tests each program of the staged package against it. The base
-vouches for a program by its digest in that table, not by package stem, because the loader's
-`nife.base` names the table and no base package list exists in the tree (ruled 2026-11-01 UTC).
-
-Ruled 2026-11-01 (UTC) by the architect: the same table also serves at read time. The progenitor
-refuses any owner-shaped base row of the live generation whose digest is not in
-`program_measurements`. That extends the plumbing above from install time to read time. It is
-new work and outstanding: no code compares a base row with the table today, at install or at
-read. Milestone 990 (the base image's first installed-programs table) holds the read path.
-
-Prior art, from memory and not re-read: Android's `signature|privileged` permissions go only to
-apps signed with the platform key or installed in the system image's privileged directory, and the
-package manager enforces it at install, whatever the app declares. Fuchsia separates base packages,
-resolved from the system image, from universe packages, and routes several system capabilities
-only to components the base names.
-
-A concrete example. On a system where `jig`'s note asks for the installer, a package `helper`
-arrives whose note asks for the installer too, and the owner's approval file says
-`installer = true` for it. `jig install helper` refuses with the installer named as an ask outside
-the base, and the approval file does not change that.
+The progenitor's check of base rows at read time is item 3 of milestone 990 (the base image's first
+installed-programs table), and that block holds its ruling.
 
 ## Index row
 
