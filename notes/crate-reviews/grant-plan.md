@@ -68,6 +68,9 @@ module names `navigation` and `expansion`, the unit-spelled `MAXIMUM_*_BYTES` fa
 
 The crate carries no `doc(alias)` of an earlier nife spelling.
 
+Raised for the next names review: `NoJobNamed`, the error of `job_operand` and `kill_operands`,
+implements `core::error::Error` and does not end in `Error`.
+
 ## Naming rules
 
 Checked with `helpers/name_checks.py` (`script/lint`, "names meet the current naming rules"): no
