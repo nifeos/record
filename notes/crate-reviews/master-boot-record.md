@@ -17,9 +17,11 @@ partition that a caller may use as scratch space, and writes and checks the prot
 `GPT` disk carries. It is `no_std`, allocates nothing, has no `unsafe`, has no dependency and owns
 no I/O. Three Kani harnesses prove that the parse is total and reads each entry from its own bytes,
 that the scratch range touches no partition or sector 0, and that the protective check is total.
-Every `Name:` block is provisional except `PROTECTIVE_OPERATING_SYSTEM_TYPE`, which reads ratified
-2026-10-27 in [nifeos/nife#2797](https://github.com/nifeos/nife/pull/2797), and `verification`,
-which the standing-module rule ratifies.
+At the review, every `Name:` block read provisional except `PROTECTIVE_OPERATING_SYSTEM_TYPE`,
+ratified 2026-10-27 in [nifeos/nife#2797](https://github.com/nifeos/nife/pull/2797), and
+`verification`, which the standing-module rule ratifies. The error type's block now reads
+`ValidateError`, ratified 2026-12-26 in
+[partsfoundry/master_boot_record#24](https://github.com/partsfoundry/master_boot_record/issues/24#issuecomment-8081082186).
 
 ## Identity
 
@@ -63,7 +65,7 @@ nife's ledger. No function here needs hardware: every one is pure computation ov
 |---|---|
 | root | `MasterBootRecord`, with public field `entries: [PartitionEntry; 4]`; `parse(sector: &[u8; 512]) -> Option<MasterBootRecord>`; `scratch_sector_range(&self, want: u32) -> Option<(u32, u32)>` |
 | entry | `PartitionEntry`, with public fields `kind: u8`, `start: u32`, `sectors: u32`; `is_used(&self) -> bool`; `contains(&self, sector: u64) -> bool`; `Default` |
-| protective | `PROTECTIVE_OPERATING_SYSTEM_TYPE: u8 = 0xEE`; `write(sector: &mut [u8; 512], block_count: u64)`; `validate(sector: &[u8; 512], block_count: u64) -> Result<(), Problem>`; `Problem`, `#[non_exhaustive]`, with variants `Signature`, `NoProtectiveRecord`, `ExtraRecord { index: usize }`, `StartLogicalBlockAddress(u32)` and `SizeBlocks(u32)`; `Display` and `core::error::Error` |
+| protective | `PROTECTIVE_OPERATING_SYSTEM_TYPE: u8 = 0xEE`; `write(sector: &mut [u8; 512], block_count: u64)`; `validate(sector: &[u8; 512], block_count: u64) -> Result<(), ValidateError>`; `ValidateError`, `#[non_exhaustive]`, with variants `Signature`, `NoProtectiveRecord`, `ExtraRecord { index: usize }`, `StartLogicalBlockAddress(u32)` and `SizeBlocks(u32)`; `Display` and `core::error::Error` |
 
 No public signature names a type from another crate. `MasterBootRecord` and `PartitionEntry`
 derive `Debug`, `Clone`, `Copy`, `PartialEq` and `Eq`; `PartitionEntry` also derives `Default`. No
@@ -72,17 +74,18 @@ type holds a lock or runs in interrupt context.
 What a stranger may find surprising:
 
 - `MasterBootRecord` and `PartitionEntry` publish their fields and callers can build both directly;
-  only `Problem` is `#[non_exhaustive]`. Adding a field after the first publish breaks those
+  only `ValidateError` is `#[non_exhaustive]`. Adding a field after the first publish breaks those
   callers.
 - The crate calls the 512-byte record a sector, and calls the disk's address unit sector in
   `PartitionEntry::sectors` and `scratch_sector_range` and block in `protective::block_count` and
-  `Problem::SizeBlocks`. The entry's start and length words hold logical block addresses (LBAs), so
-  on a disk whose logical block is larger than 512 bytes they count those blocks, not 512-byte
-  sectors.
+  `ValidateError::SizeBlocks`. The entry's start and length words hold logical block addresses
+  (LBAs), so on a disk whose logical block is larger than 512 bytes they count those blocks, not
+  512-byte sectors.
 - `validate` accepts the saturated size `0xFFFFFFFF` on any disk, and not only on a disk too large
   for 32 bits. A host test pins that choice, and the documentation says "either size".
-- `Problem::ExtraRecord` carries the zero-based index of the extra record among the four. The
-  variant fields of `StartLogicalBlockAddress` and `SizeBlocks` show the value the sector holds.
+- `ValidateError::ExtraRecord` carries the zero-based index of the extra record among the four.
+  The variant fields of `StartLogicalBlockAddress` and `SizeBlocks` show the value the sector
+  holds.
 - The `Display` message for `StartLogicalBlockAddress` prints `LBA` ("the protective record starts
   at LBA {n}, not 1").
 
@@ -108,10 +111,11 @@ yet (P1-5).
 
 ## Names
 
-`python3 helpers/name_release.py --draft master_boot_record` lists 18 rows. Two read ratified
-already: `verification` by the standing-module rule (2026-11-20 (UTC)) and
+At nife `fb60e9dd57`, `python3 helpers/name_release.py --draft master_boot_record` listed 18 rows.
+Two read ratified: `verification` by the standing-module rule (2026-11-20 (UTC)) and
 `PROTECTIVE_OPERATING_SYSTEM_TYPE` on 2026-10-27 in
-[nifeos/nife#2797](https://github.com/nifeos/nife/pull/2797). The other 16 rows are provisional.
+[nifeos/nife#2797](https://github.com/nifeos/nife/pull/2797). The other 16 read provisional, among
+them `Problem`, which the table below lists under its ruled name, `ValidateError`.
 The draft table has no row for a public field or an enum variant, because neither carries a
 `Name:` block. Those names follow here too: `entries`; `kind`, `start` and `sectors`;
 `Signature`, `NoProtectiveRecord`, `ExtraRecord { index }`, `StartLogicalBlockAddress` and
@@ -130,7 +134,7 @@ root docs state the kept form for the package name, and the constant becomes
 | `record` | module (private) | provisional | ratify; the move strips the block |
 | `verification` | module | ratified standing | no action |
 | `PROTECTIVE_OPERATING_SYSTEM_TYPE` | item | ratified 2026-10-27 | no action; the `0xEE` constant |
-| `Problem` | item | provisional | ratify; the error of `protective` |
+| `ValidateError` | item | ratified 2026-12-26 | the error of `protective`; [the ruling](https://github.com/partsfoundry/master_boot_record/issues/24#issuecomment-8081082186) |
 | `SIZE_BLOCKS` | item (private) | provisional | ratify; the move strips the block |
 | `START_LOGICAL_BLOCK_ADDRESS` | item (private) | provisional | ratify; the move strips the block |
 | `SizeBlocks` | item | provisional | ratify; see Decision 1 |
@@ -148,10 +152,20 @@ The fields and variants take the same pass: `entries`, `kind`, `start`, `sectors
 `NoProtectiveRecord`, `ExtraRecord`, `index`, `StartLogicalBlockAddress` and `SizeBlocks`. `start`
 and `sectors` carry the unit question of P1-4 and Decision 1.
 
-Rule 10 of decision 329 (one error convention for the library crates) ends an error type's name in
-`Error`. `Problem` implements `core::error::Error` and does not follow it. The ruling of 2026-12-18
-(UTC) on [nifeos/nife#5056](https://github.com/nifeos/nife/pull/5056#issuecomment-7826426917)
-ratified it as built, so a rename needs a new ruling before the first publish.
+The ruling of 2026-12-18 (UTC) on
+[nifeos/nife#5056](https://github.com/nifeos/nife/pull/5056#issuecomment-7826426917) ratified the
+public names. It renamed three, to `first_logical_block_address`, `logical_block_count` and
+`scratch_logical_block_range`, and kept the rest as built. This package still shows those three
+under the names the review read.
+
+The ruling of 2026-12-26 01:16 UTC on
+[partsfoundry/master_boot_record#24](https://github.com/partsfoundry/master_boot_record/issues/24#issuecomment-8081082186)
+renames `Problem` to `protective::ValidateError` before the first publish, with no alias for the old
+name. The rename follows rule 10 of decision 329 (one error convention for the library crates). The
+ruling also renames the name `MasterBootRecordProblem` that
+`partsfoundry/globally_unique_id_partition_table` gives this type to `MasterBootRecordError`, and
+ratifies both `ValidateError` and `MasterBootRecordError`
+([partsfoundry/globally_unique_id_partition_table#27](https://github.com/partsfoundry/globally_unique_id_partition_table/issues/27)).
 
 ## Identity values
 
