@@ -21,10 +21,11 @@ The ruling says a process holds one and leaves the creation shape open. A proces
 space is Zircon's `zx_process_create`.
 
 A thread joins by `CONFIGURE` given the process capability with `BIND`, which is not consumed.
-Whatever the embryo's own table holds moves into the process's at the same slots, so a loader
-endows a thread before it joins exactly as it always has; a slot already taken in the process's
-table refuses the join. A thread configured with a space is a process of its own, with no
-capability, exactly as before.
+`CONFIGURE` answers `WrongState` for a thread that already belongs to a process. Whatever the
+embryo's own table holds moves into the process's at the same slots, so a loader endows a thread
+before it joins exactly as it always has; a slot already taken in the process's table refuses the
+join. A thread configured with a space is a process of its own, with no capability, exactly as
+before.
 
 ## Who holds a space
 

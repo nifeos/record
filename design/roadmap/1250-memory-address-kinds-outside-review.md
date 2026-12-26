@@ -24,9 +24,10 @@ maintainer would fix before its first release), and a `## Finding status` list t
 
 The review waits for milestone 200 (a virtual address and a physical address stop being the same
 type). That milestone wrote the crate and has yet to build the types into every consumer; its
-Follow-on section names what is left. The signatures that take a type crate decide its worth: 200's
-BUGS section says a newtype that every consumer unwraps at once is worse than nothing. So the review
-reads the crate as built and its consumers as converted, and not the crate alone.
+Follow-on section says where the list of what is left is. The signatures that take a type crate
+decide its worth: 200's BUGS section says a newtype that every consumer unwraps at once is worse
+than nothing. So the review reads the crate as built and its consumers as converted, and not the
+crate alone.
 
 Reuse: step 11a of [the crate move](../../notes/crate-move.md) (the outside review), whose scope and
 safeguards this block takes whole. The review also uses the template `partsfoundry/crate-workflows`
