@@ -195,8 +195,7 @@ the composition checks them.
   is not in `program_measurements`, which it holds from boot. No code compares a base row with
   `program_measurements` today, at install or at read. `xtask/src/base_image.rs` writes the base
   rows, and `with_live_table` and `vouched` in `crates/system_initializer/src/image_request.rs` are
-  the read path. The check extends the plumbing of milestone 992 (the base programs carry their
-  manifests in notes) from install time to read time, and it is outstanding.
+  the read path. The check is outstanding, and `boot` must first pass the table to that path.
   [notes/the-first-installed-programs-table.md](../../notes/the-first-installed-programs-table.md)
   lists the options it chose among.
 - **Installed rows have no anchor off the volume.** Ruled 2026-11-01 (UTC) by the architect: they
