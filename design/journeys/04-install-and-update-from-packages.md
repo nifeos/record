@@ -78,7 +78,7 @@ leave in this order) gives each destination). `moho_abi` carries what the packag
 `moho_abi::partition_type`, and `disk_partitioner.rs` also uses `moho_abi::blank_disk`.
 Left: for `process-tools`, `free` and `slabtop` still link `ledger_page_contract`, a contract
 crate that folds into `moho_abi` by the rule of milestone 1017 (the contract crates leave in this
-order; `design/roadmap/1017-the-contract-crates-leave-in-this-order.md`) and has no step in its
+order) and has no step in its
 table yet, and `program_table`, which stays in nife, for the slot in its `ledger_page` module;
 where that slot goes is not settled, and no milestone holds it; milestone 691 (packages move out of
 this repository, one per
