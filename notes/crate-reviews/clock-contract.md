@@ -140,8 +140,9 @@ Ruled 2026-11-19 (UTC), option A: every public name stands as built. The crate n
 | `WORDS` | constant | keeps its spelling: a count of the page's words |
 | the other items, the modules `state`, `propose`, `status` and `policy`, and the fields `state` and `generation` | | pass every rule as written |
 
-The error type `ReservedBitsSet` needs no rename under rule 10 of decision 329. The crate has folded
-into `moho_abi::clock`, where the name is the variant `DecodeError::ReservedBitsSet`.
+The error type `ReservedBitsSet` needs no rename under rule 10 of decision 329 (one error convention
+for the library crates). The crate has folded into `moho_abi::clock`, where the name is the variant
+`DecodeError::ReservedBitsSet`.
 
 No alias carries an old spelling. The `Name:` blocks in the crate source still read provisional for
 some of these items; a later lane rewrites them to ratified. Private names are for the move lane:
