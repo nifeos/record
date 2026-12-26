@@ -148,7 +148,7 @@ least one call site.
 | 19a | `Path::is_dir` on a directory | was always `false` | (not counted) | | closed with the five above; `create_dir_all` needed it |
 | 20 | `fs::set_permissions` | `Unsupported` | 4 | 3 | |
 | 21 | `TcpListener` | CLOSED 2026-08-18 | 4 | 11 | the LISTEN verb landed at milestone 107 (socket); the reason column was stale for a fortnight |
-| 22 | `ToSocketAddrs` / DNS | numeric only | 4 | 5 | |
+| 22 | `ToSocketAddrs` / DNS | names through a granted resolver; numeric without one | 4 | 5 | |
 | 23 | `Metadata::created` | `Unsupported` | 3 | 3 | |
 | 24 | `set_nonblocking` | `Unsupported` | 3 | 4 | contract is blocking-only |
 | 25 | `fs::rename` | CLOSED, milestone 64 | 2 | 2 | bound on `RENAME`; undercounted, see BUGS |
@@ -157,7 +157,7 @@ least one call site.
 | 28 | `File::set_times` | `fs::set_times` CLOSED 2026-09-19; `File::set_times` still `Unsupported` | 2 | 1 | `SETMTIME_AT` sets by name, needing `dir::WRITE` and `dir::SET_MODIFICATION_TIME_AT` (§112 (touch's two behaviors need two rights)); a handle has no name, so the `File` form is design/roadmap/0504-an-mtime-for-an-open-file.md |
 | 29 | `File::try_clone` | `Unsupported` | 2 | 1 | a handle is one session's token (§27) |
 | 30 | `File::lock`/`try_lock` | `Unsupported` | 2 | 1 | `gix-tempfile` |
-| 31 | read/write timeouts | `Unsupported` | 1 | 1 | |
+| 31 | read/write timeouts | read timeouts work, write timeouts `Unsupported` | 1 | 1 | |
 | 32 | `Metadata::accessed` | `Unsupported` | 0 | 0 | nobody asked for it |
 
 ### The later passes, and what each found

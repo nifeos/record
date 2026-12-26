@@ -50,10 +50,9 @@ The gaps found in the move machinery are in the runbook's `BUGS` section, where 
 
 ## Follow-on
 
-- **Recorded.** The gaps in the move machinery, each in `notes/crate-move.md`'s `BUGS`. Three are
-  the template's: its unreleased naming gates, its orphan check and its scaffold's mentions of nife.
-  The rest are nife's: the missing `[patch]` lint, the fuzz targets the dry run does not stage and the
-  mutation baseline.
+- **Recorded.** The gaps in the move machinery, each in `notes/crate-move.md`'s `BUGS`. Two are
+  the template's: its orphan check and its scaffold's mentions of nife. The rest are nife's: the
+  mutation baseline, and the nife check that passes an identifier joined by an underscore.
 - **Milestone 1043.** Milestone 1043 (a moved crate fuzzed in its own repository) records it:
   `design/roadmap/1043-a-moved-crate-is-fuzzed-in-its-own-repository.md`.
 

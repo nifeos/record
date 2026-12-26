@@ -24,7 +24,7 @@ lands its code, which waits on milestone 976's item 4.
 
 Reuse: `capability_manifest_note`'s `carry!` and its one encoding, `program_asks` as the one
 reading, `endowed_image` as the one endowment path, `approval_file::File::check` in
-`cargo xtask base-image`, and `installed_programs`' grant records. No new dependency.
+`cargo xtask base-image`. No new dependency.
 
 ## What the tree does today
 
@@ -49,15 +49,16 @@ milestone 909 (basalt composes the bootable image from its packages) item 3's ap
    second, shorter constant set for third-party builds. This lands before step 1 reaches `jig`.
    It needs the plumbing named under the rule, which hands the install path the base's list.
 5. `packages/base-image.toml` names the base image's approval file once a base program carries a
-   note that asks, and milestone 990 (the base image's first installed-programs table) writes the
-   grants that check approved.
+   note that asks. Under §339 (a vouched manifest within the spawner's holdings), milestone 990
+   (the base image's first installed-programs table) writes no `grant` lines, and the approval
+   file still bounds what a scripted install accepts.
 
 ## Done when
 
-No base program takes its authority from a compiled table, the composer's check refuses a base
-image whose approval file does not allow what the base programs' notes ask, and the first table's
-grant rows equal those asks. No ordinary package can carry any of the seven asks past the install
-check.
+No base program takes its authority from a compiled table. The composer's check refuses a base
+image whose approval file does not allow what the base programs' notes ask. The first table
+carries no `grant` lines under §339 (a vouched manifest within the spawner's holdings). No ordinary
+package can carry any of the seven asks past the install check.
 
 ## The rule: the install path refuses base-only asks from a package the base does not vouch for
 

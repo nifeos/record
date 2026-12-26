@@ -259,8 +259,8 @@ every queue, and the net driver's two share one line.
 
 The block server waits on the interrupt too rather than polling the used ring. A WAIT per read fits
 inside the test watchdog on both ISAs at the 4-core boot, because each request moves whole
-filesystem blocks and the mount's read count stays in the low hundreds. QEMU completes inside
-`NOTIFY`, so the interrupt is already pending and the kernel's pending-signal count (milestone 9 (a
+filesystem blocks and the mount's read count stays in the low hundreds. QEMU may complete after
+`NOTIFY`. When the interrupt is already pending, the kernel's pending-signal count (milestone 9 (a
 virtio-blk driver at EL0, and an interrupt becomes a message)) returns the WAIT at once.
 
 ### The block server
