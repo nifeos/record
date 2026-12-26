@@ -20,10 +20,9 @@ A dependency of this tree may be a git dependency when all three hold:
 1. The URL is `https://github.com/nifeos/<repository>` or
    `https://github.com/partsfoundry/<repository>`. No other host and no other organization.
 2. It is pinned by `tag` to a release tag of that repository, or by `rev` to a full commit that has
-   landed on that repository's main. Use a `rev` only while the crate has no release tag, or while
-   another crate that nife takes pins the same crate by `rev` (milestone 1011 (a producer's tagged
-   release moves each consumer's pinned revision)). Never a branch, never a commit on an unmerged
-   branch. Ruled 2026-12-25 (UTC) on nifeos/nife#5357.
+   landed on that repository's main. Use a `rev` only while the crate has no release tag. Never a
+   branch, never a commit on an unmerged branch. Ruled 2026-12-25 (UTC) on nifeos/nife#5357 and
+   [2026-12-26 (UTC) on nifeos/record#901](https://github.com/nifeos/record/pull/901#issuecomment-8080928267).
 3. The repository is a component or a crate of this project, not a mirror or a fork of someone
    else's code.
 

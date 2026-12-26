@@ -32,11 +32,21 @@ A crate with no release tag keeps its `rev` pin. A crate on crates.io comes from
 No producer release workflow opens a pull request in a consumer, and no consumer runs a workflow
 for it. Every pin of one crate in one repository moves in the same change. Cargo reads a `tag` and
 a `rev` as two sources, even at one commit. So when a crate that nife takes pins another of our
-crates in its own manifest, that crate moves its pin first, and nife keeps the `rev` until it takes
-that change.
+crates in its own manifest, that crate moves its pin first.
 
-What is left: nifeos/nife#5357 moves nife's own pins, and nifeos/nife#5375 makes nife's
-`helpers/architect-label-rules.py` accept a release tag.
+Five tagged crates have not moved yet, because other crates of ours still pin them by `rev`:
+
+- `memory_address_kinds`
+- `moho_abi`
+- `ethernet_link_state`
+- `intrusive_queue`
+- `domain_name_stub_resolver`
+
+Each may stay on its `rev` until its move lands ([ruled 2026-12-26 (UTC)](https://github.com/nifeos/record/pull/901#issuecomment-8080928267)). nifeos/nife#5402 holds the work and what pins each crate.
+
+What is left: nifeos/nife#5357 moves nife's pins of the other tagged crates, nifeos/nife#5402
+moves those five, and nifeos/nife#5375 makes nife's `helpers/architect-label-rules.py` accept a
+release tag.
 
 ## Alternatives
 
