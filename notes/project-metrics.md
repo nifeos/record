@@ -234,7 +234,7 @@ accounts for, read at each week's last merge. Above 5% is a lane (ruled 2026-10-
 save and reason: the drift report ([notes/project-metrics/baseline-drift.md](project-metrics/baseline-drift.md)).
 
 <!-- baseline-drift: script/metrics writes this -->
-2026W52, `main` at `87945d7e6`: nothing unexplained past 5%; the largest, aarch64 `ipc_rtt` +4.33%, riscv64 `ipc_rtt` +4.92%, x86_64 `ipc_rtt` +3.48%.
+2026W52, `main` at `1499f6558`: nothing unexplained past 5%; the largest, aarch64 `ipc_rtt` +4.33%, riscv64 `ipc_rtt` +4.92%, x86_64 `ipc_rtt` +3.48%.
 <!-- /baseline-drift -->
 
 ## Interface stability
@@ -246,7 +246,7 @@ and wire-format value changes. [definitions](interface-stability.md),
 per crate and package ([notes/project-metrics/interface-stability.md](project-metrics/interface-stability.md)).
 
 <!-- interface-stability: script/metrics writes this -->
-interface, 2026W49 to 2026W52: 1 breaking changes (0 additions); 0 system call numbers changed, 1 format bumps; 86% co-change, 50% across packages.
+interface, 2026W49 to 2026W52: 1 breaking changes (0 additions); 0 system call numbers changed, 1 format bumps; 85% co-change, 49% across packages.
 <!-- /interface-stability -->
 
 ## The crates 857 releases

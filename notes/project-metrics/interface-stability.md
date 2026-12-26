@@ -12,12 +12,12 @@
 | `machine_statistics_contract` | 79 | 15 | 100 | 38 | 54 | 49 (91%) |
 | `nifefs` | 41 | 0 | 51 | 42 | 60 | 47 (78%) |
 | `socket_contract` | 40 | 0 | 113 | 108 | 84 | 65 (77%) |
+| `compositor` | 32 | 1 | 53 | 102 | 66 | 57 (86%) |
 | `graphics_contract` | 30 | 0 | 49 | 33 | 46 | 45 (98%) |
 | `current_cpu_contract` | 21 | 0 | 35 | 26 | 73 | 53 (73%) |
 | `installed_programs` | 14 | 7 | 92 | 182 | 71 | 58 (82%) |
 | `supervision_contract` | 10 | 19 | 32 | 21 | 64 | 61 (95%) |
 | `grant_plan` | 9 | 638 | 1098 | 2111 | 354 | 281 (79%) |
-| `compositor` | 3 | 0 | 24 | 101 | 63 | 55 (87%) |
 | `hot_swap_contract` | 2 | 0 | 40 | 126 | 120 | 113 (94%) |
 | `capability_witness_contract` | 2 | 0 | 3 | 15 | 66 | 62 (94%) |
 | `package_archive` | 1 | 1 | 21 | 131 | 45 | 36 (80%) |
@@ -52,11 +52,18 @@ Sorted by breaking changes in the last four weeks (2026W49 to 2026W52), then by 
 
 ## What broke in 2026W52
 
-Read at `87945d7e6696` against the week before. Each line is one removed or changed public item, quoted as it stood that week; a crate rename is one line for the whole crate.
+Read at `1499f6558fab` against the week before. Each line is one removed or changed public item, quoted as it stood that week; a crate rename is one line for the whole crate.
 
-> - `compositor`: changed `proto::operand`
-> - `compositor`: changed `proto::operation`
-> - `compositor`: changed `proto::req`
+> - `compositor`: removed `Window::stride`
+> - `compositor`: changed `commit_damage`
+> - `compositor`: removed `proto::COMMIT`
+> - `compositor`: removed `proto::EBADOP`
+> - `compositor`: removed `proto::FOCUS_NEXT`
+> - `compositor`: removed `proto::HELLO`
+> - `compositor`: removed `proto::ctl::ACKED`
+> - `compositor`: removed `proto::ctl::DAMAGE_H`
+> - `compositor`: removed `proto::ctl::DAMAGE_W`
+> - `compositor`: removed `proto::ctl::DAMAGE_X`
 > - `graphics_contract`: removed `BYTES_PER_PIXEL`
 > - `graphics_contract`: removed `EINVAL`
 > - `graphics_contract`: removed `FORMAT`
@@ -77,6 +84,7 @@ Read at `87945d7e6696` against the week before. Each line is one removed or chan
 > - `measured_boot`: removed `BadLine::line`
 > - `measured_boot`: removed `BadLine::why`
 > - `measured_boot`: removed `DIGEST_BYTES`
+> - `compositor`: and 22 more removed or changed items, counted in [interface-stability-crates.csv](https://github.com/nifeos/nife/blob/main/notes/project-metrics/interface-stability-crates.csv)
 > - `graphics_contract`: and 20 more removed or changed items, counted in [interface-stability-crates.csv](https://github.com/nifeos/nife/blob/main/notes/project-metrics/interface-stability-crates.csv)
 > - `measured_boot`: and 74 more removed or changed items, counted in [interface-stability-crates.csv](https://github.com/nifeos/nife/blob/main/notes/project-metrics/interface-stability-crates.csv)
 
@@ -86,17 +94,17 @@ Every package in `packages/`, 2026W29 to 2026W52, by the method of the contracts
 
 | package | commits | crossing | touching another | crossing, mass excluded | most often with |
 |---|---:|---:|---:|---:|---|
-| `kernel` | 3147 | 1908 (61%) | 1459 (46%) | 55% | `contracts` (358) |
-| `contracts` | 1550 | 1139 (73%) | 1017 (66%) | 66% | `kernel` (358) |
-| `host-tools` | 1490 | 1016 (68%) | 848 (57%) | 61% | `kernel` (333) |
-| `init` | 1227 | 1011 (82%) | 960 (78%) | 76% | `contracts` (284) |
-| `system-tests` | 1204 | 815 (68%) | 779 (65%) | 58% | `kernel` (338) |
-| `fixtures` | 850 | 732 (86%) | 688 (81%) | 77% | `kernel` (133) |
+| `kernel` | 3167 | 1918 (61%) | 1467 (46%) | 55% | `contracts` (358) |
+| `contracts` | 1555 | 1143 (74%) | 1021 (66%) | 66% | `kernel` (358) |
+| `host-tools` | 1519 | 1023 (67%) | 852 (56%) | 60% | `kernel` (333) |
+| `init` | 1234 | 1014 (82%) | 963 (78%) | 75% | `contracts` (287) |
+| `system-tests` | 1218 | 826 (68%) | 790 (65%) | 59% | `kernel` (345) |
+| `fixtures` | 858 | 739 (86%) | 695 (81%) | 77% | `kernel` (136) |
 | `boot` | 386 | 289 (75%) | 261 (68%) | 61% | `host-tools` (84) |
-| `runtime` | 331 | 280 (85%) | 252 (76%) | 71% | `fixtures` (32) |
-| `redoxfs` | 325 | 275 (85%) | 250 (77%) | 65% | `fixtures` (41) |
-| `display` | 305 | 254 (83%) | 235 (77%) | 71% | `kernel` (53) |
-| `swish` | 295 | 269 (91%) | 260 (88%) | 85% | `contracts` (85) |
+| `runtime` | 336 | 283 (84%) | 254 (76%) | 71% | `fixtures` (34) |
+| `redoxfs` | 326 | 276 (85%) | 251 (77%) | 65% | `fixtures` (42) |
+| `display` | 311 | 257 (83%) | 238 (77%) | 70% | `kernel` (56) |
+| `swish` | 296 | 270 (91%) | 261 (88%) | 85% | `contracts` (86) |
 | `drivers` | 240 | 219 (91%) | 206 (86%) | 87% | `kernel` (71) |
 | `process-tools` | 214 | 190 (89%) | 183 (86%) | 69% | `init` (16) |
 | `jig` | 194 | 189 (97%) | 187 (96%) | 90% | `fixtures` (29) |
