@@ -177,19 +177,24 @@ Not started. Against the conditions as amended on 2026-11-01:
 
 - 610's co-change column: met.
 - The `components` split: milestone 691, NOT-STARTED. The programs of all three packages are
-  `[[bin]]` targets of the one `components` crate.
+  `[[bin]]` targets of the one `components` crate (`components/Cargo.toml`).
 - The linked interfaces carry checkable versions: milestone 956, BUILT.
 - basalt takes a component's output as a package by digest: milestone 909 (basalt composes the
   bootable image from its packages), PARTIAL.
 - The moving repository builds without a clone of this one: the 2026-11-01 ruling refuses the
-  git-dependency exception. Milestone 607's item 4, the S2 archive, is the unnumbered proposal
-  [a third party builds a program from the SDK archive](1306-a-third-party-builds-a-program-from-the-sdk-archive.md).
-- The shared crates it links have left: not yet. `moho_abi`, `interfaces_note`,
-  `file_system_contract` and `byte_glob` have; journey 4's step 4 lists, per package, the linked
-  crates still in nife, and milestone 1017 gives each one's destination. `grant_plan` and
-  `moho_partition_types` stay in nife,
-  `file_system_fixture` leaves as `nifeos/file_system_fixture` (nifeos/nife#5035), and what
-  programs link from the three is in `moho_abi` (the ruling below).
+  git-dependency exception. Milestone 607's item 4, the S2 archive, is milestone 1306 (a third
+  party builds a program from the SDK archive, with no clone of nife), NOT-STARTED.
+- The shared crates it links have left. `moho_abi`, `interfaces_note`, `file_system_contract`
+  and `byte_glob` have; so have `user_mode_runtime` (now `nifeos/user_mode_runtime`),
+  `current_cpu_contract`, `socket_contract` and `machine_statistics_contract` (folded into
+  `nifeos/moho_abi`), `master_boot_record` and `globally_unique_id_partition_table` (left for
+  `partsfoundry`), and `file_system_fixture` (now `nifeos/file_system_fixture`, nifeos/nife#5035).
+  Milestone 1017 (the contract crates leave in this order) gives each destination. `grant_plan` and
+  `moho_partition_types` stay in nife unpublished. What the packages used from the three is in
+  `moho_abi`: `rm` uses `moho_abi::grant::rm_options` and `moho_abi::grant::rm_report`
+  (`components/src/rm.rs`), both disk tools use `moho_abi::partition_type`, and
+  `disk_partitioner` also uses `moho_abi::blank_disk` (`components/src/disk_partitioner.rs`,
+  `components/src/disk_surveyor.rs`).
 - The homes: none of the three repositories exists, and the `home` lines stay provisional.
 
 ## Ruling: a package that links a crate staying in nife

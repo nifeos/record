@@ -112,8 +112,10 @@ and basalt's existing repository, source-archive and publish path.
    base-image` builds it: it checks each archive's digest against the catalog, and the image
    carries that catalog plus `SOURCES_ENTRY` for the index it names.
 3. Each package in the image passes 911's host-side check against the image's approval file, and
-   the image's first installed-programs table holds the resulting grant records. A package whose
-   manifest asks for more than the file allows fails the build, naming the extra grant.
+   the image's first installed-programs table holds the base rows (milestone 990 (the base image's
+   first installed-programs table)). Under §339 (a vouched manifest within the spawner's
+   holdings), it carries no `grant` lines. A package whose manifest asks for more than the file
+   allows fails the build, naming the extra grant.
    - **The composer runs the check.** When the image's definition names an approval file,
      `compose` reads each carried program's asks with `program_asks`, the reading the progenitor's
      install uses. It tests them against the package's entry with `approval_file::File::check`, and
@@ -207,7 +209,8 @@ than replaced.
   package's crates. "No binary came from the tree" holds of the ramdisk and not of the kernel or
   the loader until the kernel package, this block's next step, lands (see Follow-on).
 - **The base packages record no digest in a recipe.** A recipe's `[package_digest]` holds one
-  package per architecture; the base is eighteen packages on each of three architectures. Their
+  package per architecture; the base is nineteen packages on each of three architectures
+  (`packages/base-image.toml`). Their
   digests are the repository index lines, which the composed image's catalog read checks, and
   basalt's `reproduce` job compares two independent builds. Nothing yet compares a base package's
   bytes against a reviewed line, so a byte that moves without changing the index passes. Home: 917
