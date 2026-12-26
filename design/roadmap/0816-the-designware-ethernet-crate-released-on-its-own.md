@@ -196,8 +196,8 @@ links it carried, by milestone 857's provenance rule.
   naming and prose gates, bounds `receive` and `reclaim`, and its manifest points at its own
   repository.
 - **Done.** The move. The crate lives at `partsfoundry/designware_ethernet_quality_of_service`, `crates/designware_ethernet`
-  no longer exists, and `components`, `driver_process_contract` and `machine_discovery` pin a
-  commit of the repository's `main` by git revision.
+  no longer exists, and `components`, `driver_process_contract` and `machine_discovery` depend on
+  the crate by release tag, `v0.1.0-pre.8` ([nifeos/nife#5403](https://github.com/nifeos/nife/pull/5403)).
 - **Done.** The pre-release tags, which the release workflow made. Checked by
   `git ls-remote --tags https://github.com/partsfoundry/designware_ethernet_quality_of_service`.
 - **Outstanding.** The soak's end conditions, the publication and nife consuming the release by

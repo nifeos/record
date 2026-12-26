@@ -84,7 +84,9 @@ change costs about 2.3 s of relink against about 53 s of aarch64 suite. A filter
 nothing fails the run, unless `xtask` is counting selections across several images in one leg.
 
 A filtered run is not the suite. The frame ledger's ceiling, the thread peak and the stack
-high-water are whole-suite numbers, so a one-test run cannot fail them. And a test that passes only
+high-water are whole-suite numbers. A filtered run can still fail the stack high-water where the
+suite passes, because work the suite did early, such as wiring the FS service, runs under the
+selected test's frames ([nifeos/nife#5414](https://github.com/nifeos/nife/pull/5414)). And a test that passes only
 because an earlier one wired a service will fail alone, which is a true finding about the test.
 
 `NIFE_TEST_REPEAT` repeats the filtered tests in one boot. It exists for a failure that shows once

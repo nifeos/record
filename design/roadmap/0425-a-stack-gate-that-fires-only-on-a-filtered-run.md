@@ -1,6 +1,8 @@
 ---
-status: NOT-STARTED
+status: BUILT
 raised: 2026-09-17
+built: 2026-12-26
+delivered_by: nifeos/nife#5414
 promoted_from: a-stack-gate-that-fires-only-on-a-filtered-run
 milestone_dependencies: none
 decision_dependencies: none
@@ -54,13 +56,20 @@ its test runner" is not the shape; it would be a red at the `used <= 61440` asse
 the patch names). And the sweep's whole discipline is that a red for the wrong reason is not
 evidence. No record today names that test, so nothing is wrong yet.
 
-## What would close it
+## What closed it
 
-Find what a filtered run does 9 KiB deeper than the suite does on the same test. The likely shape is
-something that runs once per boot before the first test and is on the boot stack when the first
-selected test begins. So in a full run it has been and gone by the time this test is reached, and
-in a filtered run it is still there. Then either an `x86_64` row in `notes/stack-high-water.md` with
-a limit that has a reason, or a shorter chain.
+First-use work the suite did earlier runs under the selected test's frames in a filtered run. The
+one-time wiring of the FS service, about 13.5 KiB, stacked under `redirection_tests::transcript`'s
+33 KiB frame. The full suite had already wired the service at a shallower depth. The shorter chain
+landed in [nifeos/nife#5414](https://github.com/nifeos/nife/pull/5414), which removes the frame
+from `transcript`. On aarch64, the filtered runs of `redirection_tests` and `language_tests` read
+29048 and 28888 bytes, against 61896 and 61736 at the base `3c64ac8`. The x86_64 `language_tests`
+run reads 28208, against 61008 at the base. The aarch64 whole suite reads 32344,
+against 48360 at the base.
+
+## Follow-on
+
+- **None.**
 
 ## Index row
 
@@ -74,5 +83,6 @@ runs. That matters twice. A filtered run is how a person reproduces one failure 
 lesson about a stack gate. And `script/falsifications --sweep` replays every kernel record as a
 filtered single-test run, where a red at the `report_high_water` assertion in `kernel/src/stack.rs` rather than at the named assertion is a red
 for the wrong reason and therefore not evidence. No record names that test today, so nothing is
-wrong yet. What closes it is finding what a filtered run does 9 KiB deeper, and then either an
-x86_64 row with a limit that has a reason or a shorter chain.
+wrong yet. The cause is first-use work the suite did earlier running under the selected test's
+frames, and [nifeos/nife#5414](https://github.com/nifeos/nife/pull/5414) removed the frame that
+carried it. The x86_64 `language_tests` run reads 28208, against 61008 at the base `3c64ac8`.

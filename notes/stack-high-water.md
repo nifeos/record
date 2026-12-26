@@ -130,6 +130,11 @@ Debug build (the test profile), QEMU `virt`, `-smp 4`, full suite (223 tests on 
 | core 3 | 8504 (12%) | 8504 (12%) | 8448 (12%) | 65536 |
 | thread max | 11352 (69%, 420 stacks) | 11352 (69%, 420 stacks) | 11672 (71%, 415 stacks) | 16384 |
 
+The table is milestone 84's measurement. Since
+[nifeos/nife#5414](https://github.com/nifeos/nife/pull/5414), the whole suite reads the boot stack at
+32344 of 65504 bytes (49%) on aarch64, 32208 (49%) on riscv64 and 32240 (49%) on x86_64, in the
+merge queue's run on `4efa1248d1`. The aarch64 base `3c64ac8` read 48360.
+
 Boot paint floor: 640 bytes (aarch64), 1024 bytes (riscv64); every measured boot number is far above
 its floor, so the floor is not what is being read.
 
@@ -143,7 +148,7 @@ under host load averages of 33 and 9 (a concurrent cargo-mutants lane was satura
 during the first). Depth really is a property of the code and the suite, not the runner; the
 interrupt-timing jitter the design worried about does not reach the deepest byte on this suite.
 The two ISAs agree to within about 400 bytes on every stack, which is what "same code, same
-suite, different frame layouts" should produce. And the boot stack is at 82%, much closer to its
+suite, different frame layouts" should produce. And the boot stack read 82% then, much closer to its
 guard page than anything else in the kernel. If the suite's deepest test chain grows, the boot stack
 is where the growth lands (see the gate below for what fails first).
 
@@ -171,7 +176,7 @@ limits on both ISAs, per the parity gate:
 
 | Stack | limit | over observed max | what a trip means |
 |---|---|---|---|
-| boot | 61440 | +7224 (13%) | the suite's deepest chain grew ~7 KiB; one page left before the guard |
+| boot | 61440 | +29096 (90%) over the whole suite | the suite's deepest chain grew ~28 KiB; one page left before the guard |
 | secondary | 16384 | ~2x | something new is running deep on an idle-and-traps stack |
 | thread | 18432 | +6760 over observed; ~+3 KiB over worst-case stacking | some kernel thread is 6 KiB from its (24 KiB stack's) guard |
 
@@ -180,6 +185,10 @@ observed spread is a few hundred bytes, so a few thousand bytes of allowance abs
 drift while still failing long before the guard page would. If a nightly bump trips one of these
 with an honest, reviewed growth, raise the limit with the new measurement in hand; that is the
 gate working, not failing.
+
+The boot row no longer has so small a margin. The boot stack's depth fell with
+[nifeos/nife#5414](https://github.com/nifeos/nife/pull/5414) and its limit stayed at 61440, so the
+whole suite's deepest chain can now grow about 28 KiB before the assertion fails.
 
 The thread limit is the one that has to be sized against stacking, not against the observed
 number, and the 2026-08-15 CI overflows are why (the full story is in notes/stack.md). The
@@ -198,6 +207,10 @@ said in the same breath that this assertion was the only tripwire there. Milesto
 false. The honest restatement is that all three rows now do the same job. They are the alarm that
 fires in the run that *drifts*, tens of kilobytes before the MMU would fire in the run that dies. That is worth having on top of a guard page, not instead of one, and it is the only one of
 the two that a release build does not get.
+
+A filtered run asserts the same limits, and it can measure deeper than the whole suite.
+First-use work the suite did earlier, such as wiring the FS service, runs under the selected test's
+frames ([nifeos/nife#5414](https://github.com/nifeos/nife/pull/5414)).
 
 ## The other half of the instrument: what one frame costs, statically (2026-08-13)
 

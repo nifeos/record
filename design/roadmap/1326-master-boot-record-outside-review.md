@@ -218,9 +218,10 @@ do not travel.
 Clearing this package is [not the architect's
 decision](../../notes/crate-reviews.md#clearing-a-package).
 `partsfoundry/master_boot_record` exists from the template at `c0eb5cde4a` with `publish = false`,
-no tag and no publish. P0-1 and P0-2 block clearance: the package is cleared once the fix pull
-request makes `check` and `proofs` green and the reviewer finds nothing blocking. nife pins the
-landed commit only after that.
+no tag and no publish. P0-1 and P0-2 no longer block clearance: `check` and `proofs` passed at
+`5b870d8834`, where the fix pull request
+[partsfoundry/master_boot_record#1](https://github.com/partsfoundry/master_boot_record/pull/1)
+landed on 2026-12-18.
 
 ## Finding status
 
@@ -233,7 +234,7 @@ landed commit only after that.
 - P1-7, the fuzz caller does not opt into public crash inputs: Open.
 - P2-8, `scratch_sector_range` treats a zero-length protective record as protective: Open.
 - Decision 1, the public names: Done, [nifeos/nife#5056](https://github.com/nifeos/nife/pull/5056#issuecomment-7826426917), ruled 2026-12-18 (UTC).
-- The review package is cleared: Open.
+- The review package is cleared: Done, [nifeos/nife#5056](https://github.com/nifeos/nife/pull/5056#issuecomment-7826426917), ruled 2026-12-18 (UTC), and merged [partsfoundry/master_boot_record#1](https://github.com/partsfoundry/master_boot_record/pull/1).
 
 ## Done when
 
@@ -279,5 +280,5 @@ the new repository's `check` and `proofs` runs are red, from unstripped `Name:` 
 workflow pin tags, naming-gate refusals and patches without `Region:` lines. Five P1 findings and
 one P2 complete it. The P1 items are a README that does not yet carry a stranger, sector and block
 used for one unit, a missing mutation exemption, three nife references in shipped text, and a
-fuzz caller that does not opt in. The P2 item is a zero-length protective record. One decision
-waits on the architect: the public names.
+fuzz caller that does not opt in. The P2 item is a zero-length protective record. The architect
+ruled the one decision, the public names, on 2026-12-18 (UTC).
