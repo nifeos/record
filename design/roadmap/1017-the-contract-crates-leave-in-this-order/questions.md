@@ -139,10 +139,10 @@ Ruled 2026-11-01 (UTC), after the five above. The vendored engine (`vendor/redox
 file, divergence patch series and upstream-status record), `redoxfs_server` and the host tool
 `tools/redoxfs_host` leave as one repository holding all three. They leave after the contract crates
 they link, and they consume those by a release tag, or by `rev` while the crate has no release tag,
-with the version stated, like every consumer. The
-`script/vendor-verify` and `vendor-watch` checks move with them. Splitting the engine out later
-stays possible. The architect refused the engine alone in its own repository, and refused staying
-in nife until the end. Step 9 of the order places it.
+with the version stated (the tag form 2026-12-25), like every consumer. The `script/vendor-verify`
+and `vendor-watch` checks move with them. Splitting the engine out later stays possible. The
+architect refused the engine alone in its own repository, and refused staying in nife until the end.
+Step 9 of the order places it.
 
 Linked set, read from `cargo metadata` on 2026-11-01 (UTC): the server and the host tool reach 10 of
 the 22 through normal dependencies (`address_space_layout`, `capability_manifest_note`,
@@ -187,7 +187,8 @@ has users who ask upstream) covers the upstream offer only. The four contribute 
 (`globally_unique_id_partition_table` at step 2, `byte_glob` and `domain_name_system` at step 5,
 `calendar` at step 8) move in the order like the other 18. Each gets its own repository, tag and
 version and a consumer pins it by its release tag, or by `rev` while it has no release tag, with the
-version stated. Each waits for the architect's hand
-review under amended §247 (the split begins with basalt holding nife, and `procps` moves first). Nothing is offered upstream, published or sent; that stays gated on the
-2026-10-27 ruling, approval of each upstream submission and the AI-policy ruling (milestone 857,
-fork 8). A crate later contributed has its repository as the source of the offer.
+version stated (the tag form 2026-12-25). Each waits for the architect's hand review under amended
+§247 (the split begins with basalt holding nife, and `procps` moves first). Nothing is offered
+upstream, published or sent; that stays gated on the 2026-10-27 ruling, approval of each upstream
+submission and the AI-policy ruling (milestone 857, fork 8). A crate later contributed has its
+repository as the source of the offer.

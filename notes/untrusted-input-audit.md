@@ -123,7 +123,7 @@ whatever the device is writing there." The failure is liveness only. A confined 
 buggy controller can halt the machine by writing one wrong `u16`.
 
 (d) Reachable? By a device, yes, and by nothing else. Under QEMU with its own NVMe model the
-device completes synchronously and honestly, so it is not reachable in the suite. On real hardware,
+device completes honestly, so it is not reachable in the suite. On real hardware,
 a firmware bug or a hostile controller reaches it with a single malformed completion, and the panic
 surfaces as a kernel crash that reads like a kernel bug rather than a device one.
 

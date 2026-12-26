@@ -64,14 +64,14 @@ regions coming back, so the gate proves that a bounded budget is enough. Widenin
 retires that gate. The `std` region is there so a `std` job does not need every native job before
 it to be reclaimed first.
 
-`GRAPHICAL_TERMINAL_SESSION_PAGES` is 648, out of the job pool once for the life of a session. It
-is 464 measured pages, `DIRECT_DRIVERS_PAGES` at 24 for the drivers' direct transports, and
-`line_editor_component::supervisor::BUDGET_PAGES`, which is 160 (two instances of `INSTANCE_PAGES`,
-72 each, and 16 more). The session's `terminal_supervisor` takes that supervisor budget whole, so
-the term sits beside the 464 rather than inside it: a larger line editor instance grows the session
-with it, and a const assert pins the sum at 648. While one session runs, the 96 pages left of the
-744-page pool hold one native job, and the pool refuses a directory job, a `std` job or a second
-session.
+`GRAPHICAL_TERMINAL_SESSION_PAGES` is 648, split from the remainder pool once for the life of a
+session. It is 464 measured pages, `DIRECT_DRIVERS_PAGES` at 24 for the drivers' direct transports,
+and `line_editor_component::supervisor::BUDGET_PAGES`, which is 160 (two instances of
+`INSTANCE_PAGES`, 72 each, and 16 more). The session's `terminal_supervisor` takes that supervisor
+budget whole, so the term sits beside the 464 rather than inside it: a larger line editor instance
+grows the session with it, and a const assert pins the sum at 648. While one session runs, the
+remainder pool's committed watermark carries its 648 pages, and the 744-page job pool pays nothing
+for it.
 
 Counting the constants (four program-shaped children, the discipline and its blob, two map budgets,
 nine endpoints and pages) gave 457, which was too low, so the 464 comes from measurement. Under
