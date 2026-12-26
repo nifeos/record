@@ -62,8 +62,8 @@ use.
 | part | what | needs a ruling? | size |
 |---|---|---|---|
 | 1 | **Done.** The system-test kernel measures the six child builders through the table, as `trust::require_program` does for the benchmark boots; `BOOT_PROGRAMS` is `progenitor` alone. | ruled 2026-11-01 | `kernel/src/trust.rs`, `kernel/src/user/entry.rs`, `sealed_pair`, `xtask/src/measure.rs`, one system test |
-| 2 | `kernel/build.rs` stops generating `TRUST_ROOT`; `kernel/src/trust.rs` checks against the digests 695 delivers. `xtask` drops the archive-before-kernel order. | question 1 of the proposal | about 200 lines removed, 100 added; lands with 695's part 3 |
-| 3 | `sealed_pair` and `uefi_loader/build.rs` check the loader's copy of the digests against the archive instead of searching the kernel for them. | question 2 | about 250 lines, host tests |
+| 2 | `kernel/build.rs` stops generating `TRUST_ROOT`; `kernel/src/trust.rs` checks against the digests 695 delivers. `xtask` drops the archive-before-kernel order. | ruled 2026-11-01 (UTC) | about 200 lines removed, 100 added; 695's part 3 has landed |
+| 3 | `sealed_pair` and `uefi_loader/build.rs` check the loader's copy of the digests against the archive instead of searching the kernel for them. | ruled 2026-11-01 (UTC) | about 250 lines, host tests |
 | 4 | Basalt stops rebuilding the kernel package on a base change, and the interim kernel package's per-base rebuild goes. | no, once 2 and 3 land | a basalt pull request, bumped after the nife commit lands |
 
 Part 1's ruling (2026-11-01 UTC): the table measures the child builders, the production kernel
@@ -81,10 +81,13 @@ and this block land. The boot gates then run on the composed image: `confirm-boo
   With `report_child_builder` put back on `BOOT_PROGRAMS`, that test fails on aarch64 and names the
   builder (run 2026-11-01 UTC).
 - **Outstanding.** Part 2, the kernel checks the digests 695 delivers in place of `TRUST_ROOT`.
-  It lands with 695's part 3, and question 1 of the proposal (the bytes of the handoff) is still
-  open; checked against the proposal file on 2026-11-01 (UTC).
+  Question 1 of the proposal has its answer (ruled 2026-11-01 UTC, option A: the two command-line
+  words `nife.progenitor=` and `nife.base=`). Parts 2 and 3 of milestone 695 (the kernel trusts
+  two digests handed to it by the loader) have landed: `kernel/src/trust.rs` reads the two words
+  and checks them beside `TRUST_ROOT`, which this part removes.
 - **Outstanding.** Part 3, `sealed_pair` and `uefi_loader/build.rs` check the loader's copy of
-  the digests. Question 2 has its answer (option A); the code waits on part 2's format.
+  the digests. Question 2 has its answer (ruled 2026-11-01 UTC, option A: the composer records the
+  digests where it writes the archive, and every loader copies them); the code waits on part 2.
 - **Outstanding.** Part 4, basalt stops rebuilding the kernel package on a base change, after parts
   2 and 3 land.
 - **Outstanding.** 976 part 4's measured kernel download cost, which justifies parts 2 to 4; not in
