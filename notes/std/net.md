@@ -36,8 +36,10 @@ What binds, and how it maps to the contract:
   blocking semantics std's default API wants. A short `read` keeps the segment's tail in a
   per-socket residual buffer, so a stream never drops bytes.
 - `UdpSocket::{bind, connect, send, recv, send_to, recv_from}` -> `OPERATION_OPEN_UDP`, `OPERATION_SENDTO`,
-  `OPERATION_RECEIVE`. UDP `connect` only fixes a default peer (no contract call, matching Unix). `bind`'s
-  local address is validated but not honored: net_stack assigns an ephemeral local port.
+  `OPERATION_RECEIVE`. UDP `connect` stores a peer and makes no contract call, matching Unix. `recv`
+  and `recv_from` drop any datagram whose source is not that peer and wait for the next, within any
+  read timeout the caller set. `bind`'s local address is validated but not honored: net_stack assigns
+  an ephemeral local port.
 - Errors map by meaning, no errno. A refused TCP connect is `ConnectionRefused`; a net_stack timeout
   on `RECEIVE` is `TimedOut`; a datagram larger than the frame is `InvalidInput`; an IPv6 address is
   `Unsupported` (net_stack is IPv4-only). A `CALL` on an empty `Stack` slot (no network granted)
@@ -103,3 +105,7 @@ port does not follow its id, and reopening one does not reuse the port it had.
   capability, and so can spawn, and that shares one socket through `Arc` or `&` is exposed.
   `try_clone` refuses with `Unsupported`, so the usual split of a reader and a writer on two
   handles fails loudly rather than racing. The fix is a per-socket lock around each frame exchange.
+- A connected UDP socket's peer filter runs in the PAL, after `net_stack` has queued the datagram.
+  The contract delivers every datagram for a bound port to the socket, so a burst of strangers can
+  fill the socket's receive buffer and drop a peer's datagram before the PAL reads it. Filtering in
+  the stack would need a contract change.
