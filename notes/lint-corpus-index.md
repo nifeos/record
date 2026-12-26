@@ -15,8 +15,8 @@ On 2026-10-31 (UTC), before the index was built, twelve text gates in `script/li
 the prose ratchet, `house_style.py`, `history_ratchet.py`, `cap_abbreviation.py`, `unit_symbols.py`,
 `line_citations.py`, the comment-block and module-block ratchets, `file_length_ratchet.py`,
 `parent_index.py`, `name_checks.py` and `packages.py`. Each ran alone with `open` counted, on a Linux
-host while other lanes ran. Four of these helpers no longer exist in nife: `cap_abbreviation.py`,
-`unit_symbols.py`, `comment_block_ratchet.py` and `file_length_ratchet.py`.
+host while other lanes ran. Four of these no longer exist under nife's `helpers/`:
+`cap_abbreviation.py`, `unit_symbols.py`, `comment_block_ratchet.py` and `file_length_ratchet.py`.
 
 | gate (`--check`) | files opened | opened twice or more | user CPU (s) |
 |---|---:|---:|---:|
@@ -180,14 +180,14 @@ The per-file tables that `Reach` and `survey` compute in the naming gates are no
 
 The build order landed in nifeos/nife#5358:
 
-1. Read each file once per process in `name_checks.py`; `prose_ratchet.py` did not change. No
-   cache.
+1. Read each file once in `name_checks.py`'s `load`; its `virtio` check still opens the Rust
+   files again. `prose_ratchet.py` did not change. No cache.
 2. Added `helpers/lint_index.py` with `Deriver.lookup`, `commit`, `report`, the key rule, atomic
    writes and pruning, and `python3 helpers/lint_index.py --selftest` run by `script/lint`.
 3. Instead of one gate, four gates moved onto it: stripped Rust for
    `name_checks.py`, the identifier scan behind `cap` and `unit`, and `line_citations.py`. The
-   prose ratchet and the line-fact gates live in vendored crate-workflows helpers, which cannot
-   call a nife cache.
+   prose measures and the spelling and imperial-unit counts moved to vendored crate-workflows
+   helpers, which cannot call a nife cache.
 4. `enclosers` stayed computed; the gates section above gives the reason.
 
 ## Answers to the questions raised
