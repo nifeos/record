@@ -110,10 +110,11 @@ build and cache. No new dependency.
 - **Outstanding.** Done-when 1 and 2. They need the job to run, and its first step refuses to
   until `KANI_RISCV64_PUSH_TOKEN`, a token that can push to calef/kani, is in nife's
   `automation` environment; then a `schedule:` goes into
-  `.github/workflows/kani-riscv64-bump.yml`. Checked 2026-12-25 (UTC) by reading that workflow at
-  `nifeos/nife@675d8ada19`. Done-when 2 also waits on nifeos/nife#5392. The job at that commit
-  compares the branch head with the pin on nife's `main`, so while a pin pull request is open it
-  never finds that upstream has nothing newer, and never makes the breakage draft.
+  `.github/workflows/kani-riscv64-bump.yml`. Checked 2026-12-26 (UTC) by reading that workflow at
+  `nifeos/nife@3c64ac87d2`. nifeos/nife#5398 built Done-when 2's draft case: the job reads an open
+  pin pull request's check and the pin it proposes. If the check failed and no newer head exists,
+  the job marks the pull request the breakage draft; when a newer head exists, it proposes that one
+  instead.
 
 *Name: provisional (milestone 1230: the pin file, named `.kani-riscv64` here; the job's script,
 named `script/kani-riscv64-bump` here; the version check, named `helpers/kani-pin-check.sh` here; and

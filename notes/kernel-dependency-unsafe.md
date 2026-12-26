@@ -71,7 +71,7 @@ implementation or call site carries it, and `Upstream` names the proof of the lo
 
 | Crate | Hand-written sites outside tests | Compiled into the kernel | Reached by the kernel | Expansions (reached) | In test modules |
 |---|---|---|---|---|---|
-| `designware_ethernet_quality_of_service` 0.1.0-pre.7 | 2: 2 traits | 2 | 0 | 0 (0) | 5 |
+| `designware_ethernet_quality_of_service` 0.1.0-pre.8 | 2: 2 traits | 2 | 0 | 0 (0) | 5 |
 | `designware_mobile_storage` 0.1.0-pre.10 | 6: 1 trait, 5 impls | 2 | 1 | 0 (0) | 0 |
 | `device_tree_blob` 0.2.0 | 5: 3 blocks, 2 `unsafe fn` | 5 | 5 | 0 (0) | 0 |
 | `e1000e_ethernet` 0.1.0-pre.9 | 4: 1 trait, 3 impls | 1 | 1 | 0 (0) | 2 |
@@ -183,7 +183,7 @@ runs an AFL canary over the parser (`fuzz/parse`), which has no `unsafe`. `SECUR
 The claim that rests on it: None; `partsfoundry/globally_unique_id_partition_table`'s harness
 `a_guid_survives_the_on_disk_layout` proves `from_disk` and `to_disk` inverse through safe code.
 
-## designware_ethernet_quality_of_service 0.1.0-pre.7
+## designware_ethernet_quality_of_service 0.1.0-pre.8
 
 All targets, no features. The two production rows are the `unsafe trait` declarations in
 `src/data_plane.rs`. `DirectMemoryAccessRegion` promises the bus address, memory valid for the
@@ -305,7 +305,7 @@ Three of its lines:
 
 ```
 $ python3 helpers/kernel_dependency_unsafe.py --summary
-designware_ethernet_quality_of_service 0.1.0-pre.7: 7 rows; 2 hand-written outside tests (trait 2); 0 macro expansions; 5 in test modules
+designware_ethernet_quality_of_service 0.1.0-pre.8: 7 rows; 2 hand-written outside tests (trait 2); 0 macro expansions; 5 in test modules
 device_tree_blob 0.2.0: 5 rows; 5 hand-written outside tests (block 3, fn 2); 0 macro expansions; 0 in test modules
 page_tables 0.1.0: 25 rows; 16 hand-written outside tests (block 13, fn 3); 0 macro expansions; 9 in test modules
 ```
