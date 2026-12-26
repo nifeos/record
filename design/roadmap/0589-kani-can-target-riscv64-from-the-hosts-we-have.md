@@ -14,8 +14,8 @@ needs_person: no
 Promoted from the proposal `kani-can-target-riscv64-from-the-hosts-we-have`, filed 2026-09-24, after
 Ruled on it 2026-09-25 (UTC): option 1 adopted, recorded as
 [§218 (prove riscv64 with a pinned Kani fork)](../decisions/0218-carry-a-kani-patch-so-riscv64-is-proved.md).
-The carried half is built: the Kani commit that `nifeos/nife:.kani-riscv64` pins on nifeos/kani's
-`riscv64-target` branch (`e7239cc5fe`)
+The carried half is built: the Kani commit that `nifeos/nife:.kani-riscv64` pins on calef/kani's
+`riscv64-target` branch (`33c84dcccb`)
 and the `prove the kernel on riscv64` job (name provisional) in `.github/workflows/verify.yml`, which
 builds that Kani on the arm64 runner and runs `script/verify --only kernel` for
 `riscv64gc-unknown-linux-gnu`. The upstream half is model-checking/kani#4913; see `## Follow-on`. The text
@@ -243,7 +243,7 @@ Built 2026-09-25. `notes/kernel-proofs/riscv64-with-a-patched-kani.md` is the re
 document: how to run it, what it cannot reach, and its `BUGS`.
 
 - The patch: the tested shape above, now the commit that `nifeos/nife:.kani-riscv64` pins on
-  nifeos/kani's `riscv64-target` branch. That file's header says what the commit is, where it goes
+  calef/kani's `riscv64-target` branch. That file's header says what the commit is, where it goes
   upstream and when the file goes.
 - The `d` warning is fixed, not recorded. rustc's `check_abi_required_features`
   (`rustc_interface/src/util.rs`, at Kani's `nightly-2025-11-21`) requires every feature the ABI

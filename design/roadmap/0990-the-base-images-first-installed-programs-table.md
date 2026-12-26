@@ -19,8 +19,8 @@ composed image has no such place.
 
 Ruled 2026-10-30 (UTC) by calef, on #2894: the first table lives on the launch volume, and a seed
 image is not a separate artifact. The options below are the fork that ruling answered. Ruled
-2026-10-31 (UTC) by calef: that ruling carries over unchanged to RedoxFS, which is now the launch
-store (decision 34). The same day, decision 34 refused UFS2, which the ruling had named. In force
+2026-10-31 (UTC) by calef: that ruling carries over unchanged to RedoxFS, the launch store on that
+date. The same day, decision 34 refused UFS2, which the ruling had named. In force
 now: the first table is files `activation/1` and `activation/current` on the launch volume, which is
 ext4 since milestone 1131 (ext4 becomes the launch store, and Linux reads the image).
 
@@ -52,7 +52,7 @@ An installed row always has a pointer and a base row never does.
 composition reads each program's manifest note to check what it asks for, and the table records no
 grants. The `answered` line names the image's approval file and its SHA-256, and a generation with
 no approval file records no answer. A carried program that asks for a grant when the image names no
-approval file refuses the composition, because nobody allowed it (`BUGS` names an exception).
+approval file refuses the composition, because nobody allowed it.
 `write_launch_volume` stages the two files, and `ext4_from_tree` (nifeos/ext4) formats the volume
 and copies them onto it.
 
@@ -68,6 +68,9 @@ Reuse: the table and its grammar (`crates/installed_programs`), the approval fil
 grammar or a second approval format.
 
 ## The failure
+
+This section, the options and the ruling below describe the tree and the choice as they stood at the
+ruling, when RedoxFS was the launch store. "Where it stands" describes the tree now.
 
 The composed image is the kernel plus the initial ramdisk the kernel hands the progenitor
 (`xtask/src/base_image.rs`, `xtask/src/archive.rs`). `cargo xtask base-image` writes
@@ -101,7 +104,8 @@ boot that no measurement vouches for.
 
 The alternative container for A, a bespoke nife-native store beside the archive, holds the same
 shape with a smaller format of its own. It is the option the 2026-10-29 ruling first chose, and the
-2026-10-30 ruling replaced the container with the launch filesystem, now RedoxFS.
+2026-10-30 ruling replaced the container with the launch filesystem: RedoxFS from
+2026-10-31, and ext4 since milestone 1131.
 
 ### B. The initrd carries a read-only generation
 
@@ -148,9 +152,9 @@ milestone no longer waits on a filesystem server that does not exist.
 
 ## The work
 
-1. `cargo xtask base-image` writes a RedoxFS launch volume beside the kernel and the initial ramdisk.
-   Generation 1 under `activation/` holds the grant records `compose` produced, one per package,
-   and `activation/current` names it.
+1. `cargo xtask base-image` writes a launch volume beside the kernel and the initial ramdisk.
+   Generation 1 under `activation/` holds one base row per carried program, and
+   `activation/current` names it.
 2. `boot_check::boot_image` attaches the volume on all three architectures, and the progenitor's
    `with_live_table` reads generation 1 from it with no change to its read path.
 3. The image's measurement covers the volume, so the first table carries the same measurement as
@@ -201,10 +205,6 @@ the composition checks them.
   item](0607-nife-is-built-and-updated-from-packages.md) lists the candidates. Until then an offline
   writer of the volume can add an installed row the approval file did not allow. Nothing adds a
   digest of the whole launch volume, and the loader passes no digest of generation 1.
-- **A composition with no approval file can miss an ask on a host of another architecture.** With an
-  approval file, the composition reads the manifest note of a program built for any machine. Without
-  one, it reads only the notes of programs built for the host's machine. Build such an image on a
-  host of its own architecture. nifeos/nife#5353 holds the fix.
 - **The volume is 32 MiB**, the smallest power of two `rsext4` formats with its journal at 4 KiB
   blocks. Nothing sizes it to what an image will hold. After one install on the test image, about
   3,550 of its 8,192 blocks are free (measured 2026-12-25 (UTC)).

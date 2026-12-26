@@ -40,7 +40,9 @@ secrets, and each job that reads them names its environment. nifeos/nife has one
 `automation`. nifeos/basalt has two: `automation`, for jobs on `main`, and `recipe-build`, for jobs
 on `recipe-build/*` branches
 ([nifeos/basalt#341](https://github.com/nifeos/basalt/pull/341)). Steps 10 and 11 below still say
-organization secrets, so store them in the environments instead. Other workflows, this repository's
+organization secrets, so store them in the environments instead. Step 9 no longer stands: the
+ruling in [session-identity.md](session-identity.md) installs the App on All repositories in
+`nifeos`. Other workflows, this repository's
 among them, read the same App's key from the organization secrets `SMELTER_APP_ID` and
 `SMELTER_PRIVATE_KEY`, so a replaced key goes there too. This note is written as a procedure,
 because the next person to run it will be provisioning a second App or replacing a lost key, and the
