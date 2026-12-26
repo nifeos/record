@@ -279,5 +279,5 @@ the new repository's `check` and `proofs` runs are red, from unstripped `Name:` 
 workflow pin tags, naming-gate refusals and patches without `Region:` lines. Five P1 findings and
 one P2 complete it. The P1 items are a README that does not yet carry a stranger, sector and block
 used for one unit, a missing mutation exemption, three nife references in shipped text, and a
-fuzz caller that does not opt in. The P2 item is a zero-length protective record. One decision
-waits on the architect: the public names.
+fuzz caller that does not opt in. The P2 item is a zero-length protective record. The architect
+ruled the one decision, the public names, on 2026-12-18 (UTC).
