@@ -65,7 +65,7 @@ Not run, and so not claimed: the stranger test, mutation (the baseline row recor
 | GUIDs | `guid::from_disk`, `guid::to_disk`, the `Uuid` re-export, and `guid::types` with six constants and `name` (the two Moho type GUIDs are in `moho_partition_types`) |
 | master boot record | `master_boot_record::write`, `master_boot_record::validate`, `PROTECTIVE_OPERATING_SYSTEM_TYPE` |
 | reads | `span::Span { first_block, blocks, offset }`, `covering`, `buffer_bytes` |
-| errors | `Error` (23 variants, `Display`), `BackupMismatch` (9), `MasterBootRecordProblem` (5) |
+| errors | `Error` (23 variants, `Display`), `BackupMismatch` (9), `MasterBootRecordError` (5) |
 | root | `MINIMUM_BLOCK_BYTES`, `MAXIMUM_BLOCK_BYTES`, `PRIMARY_HEADER_LOGICAL_BLOCK_ADDRESS`, `DEFAULT_ENTRY_COUNT`, `ENTRY_ARRAY_BYTES`, `is_block_size_ok` |
 | helpers | `crc::crc32`, `testing::sample_disk` |
 
@@ -76,11 +76,11 @@ What a stranger may find surprising:
 
 - `types` holds the two Moho partition types, now `MOHO_DATA` and `MOHO_BOOT`, and `types::name`
   names them. Decision 1 below asks where they live.
-- `Error`'s `Display` prints `BackupMismatch` and `MasterBootRecordProblem` with `{:?}`, so a person reads
+- `Error`'s `Display` prints `BackupMismatch` and `MasterBootRecordError` with `{:?}`, so a person reads
   "the backup header disagrees about MyLba". Neither has a `Display` of its own.
 - `Error` implements `Display` but not `core::error::Error`, and no enum is `#[non_exhaustive]`.
 - `#![allow(missing_docs)]` covers 23 undocumented items: 18 fields of `Error` variants, four
-  `BackupMismatch` variants and `MbrProblem::ExtraRecord`'s field. The README's `BUGS` says so.
+  `BackupMismatch` variants and `MasterBootRecordError::ExtraRecord`'s field. The README's `BUGS` says so.
 - `parse` takes a header block and an entry array; the caller reads the disk, and the `span` module
   says which blocks to read.
 
@@ -127,7 +127,7 @@ nife spelling, since nothing has shipped.
 |---|---|---|
 | 1 | the two Moho partition types in `types` | moved to the crate `moho_partition_types` as `MOHO_DATA` and `MOHO_BOOT`, values unchanged; `types::name` here knows only the well-known types |
 | 2 | every `lba` component: the five `Header` fields, `Entry::first_logical_block_address` and `last_logical_block_address`, `PRIMARY_HEADER_LOGICAL_BLOCK_ADDRESS`, the table readers, `BackupMismatch::EntryArrayLogicalBlockAddress` | spelled `logical_block_address`, each specification spelling a `#[doc(alias)]` |
-| 3 | `master_boot_record`, `MasterBootRecordProblem`, `Error::MasterBootRecord`, `check_protective_master_boot_record`, `write_protective_master_boot_record` | alias `MBR` |
+| 3 | `master_boot_record`, `MasterBootRecordError`, `Error::MasterBootRecord`, `check_protective_master_boot_record`, `write_protective_master_boot_record` | alias `MBR` |
 | 4 | `MINIMUM_BLOCK_BYTES`, `MAXIMUM_BLOCK_BYTES` | unit in the name |
 | 5 | `ENTRY_BYTES`, `ENTRY_BYTES_U32`, `HEADER_BYTES`, `at::HEADER_BYTES`, `at::ENTRY_BYTES` | unit in the name |
 | 6 | `Header::entry_bytes`, `Error::EntryBytes`, `BackupMismatch::EntryBytes` | alias `SizeOfPartitionEntry` on the field |
@@ -202,7 +202,7 @@ For the move lane:
 |---|---|
 | `tests/real_disks.rs` and the README's fixture recipe label one partition "cricker data", the operating system's earlier name, on purpose: the fixture is a disk from before the rename. A stranger meets the old name without the reason | done: the README says the label is arbitrary |
 | the 23 undocumented items | done; the crate has no `#![allow(missing_docs)]` |
-| `Display` for `BackupMismatch` and `MasterBootRecordProblem`, `core::error::Error` for `Error` | maintainer, provisional; nothing outside nife has acted on the enums |
+| `Display` for `BackupMismatch` and `MasterBootRecordError`, `core::error::Error` for `Error` | maintainer, provisional; nothing outside nife has acted on the enums |
 | `script/crate-move`'s nife check skips a word joined by an underscore, so it passes a nife identifier that the externalized-crates lint catches | the runbook's `BUGS`; the constants have left the crate |
 | convert the path dependencies; move the fuzz target; read the 37 listed files | done: `nifeos/nife#5075` pins the crate by commit in every consumer manifest, the fuzz target moved with the crate, and the listed files are read |
 
