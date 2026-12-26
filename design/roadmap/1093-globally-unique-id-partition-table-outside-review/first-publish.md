@@ -26,7 +26,7 @@ An appendix to [the milestone](../1093-globally-unique-id-partition-table-outsid
 
 ## The mutation run
 
-The full mutation run is green: the scheduled run [51809578914](https://github.com/partsfoundry/globally_unique_id_partition_table/actions/runs/51809578914) passed on `main` at `aad5e3d` on 2026-12-25 (UTC), and [partsfoundry/globally_unique_id_partition_table#7](https://github.com/partsfoundry/globally_unique_id_partition_table/issues/7) has closed. That run is no soak end condition.
+The last full mutation run is green: run [50247972075](https://github.com/partsfoundry/globally_unique_id_partition_table/actions/runs/50247972075) passed on `main` at `740a775` on 2026-12-18 (UTC), run [51405779480](https://github.com/partsfoundry/globally_unique_id_partition_table/actions/runs/51405779480) found nothing to test again at `bcb08d0` on 2026-12-23 (UTC), and [partsfoundry/globally_unique_id_partition_table#7](https://github.com/partsfoundry/globally_unique_id_partition_table/issues/7) has closed. That run is no soak end condition.
 
 ## What holds the publish
 
