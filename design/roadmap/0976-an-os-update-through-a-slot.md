@@ -220,8 +220,8 @@ slot. Every new name here is provisional.
   file on the EFI system partition before it writes the first version 2 slot, and only if the new
   chooser reads version 2. It writes the new chooser under a second name, verifies it by digest,
   then renames it over the old name; the rename is the commit. The chooser is also the install-time
-  fallback image, so a torn write never leaves no file. No existing milestone updates that file on
-  an installed disk, and part 5 waits on this one for disks already installed. Open questions: room
+  fallback image, so a torn write never leaves no file. Part 5 waits on it for disks already
+  installed. Open questions: room
   on the EFI system partition for a second copy, whether the FAT rename is atomic enough for a
   power cut, and the effect on the unattended machines of milestone 858 (lab machines update
   themselves).

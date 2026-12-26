@@ -106,7 +106,7 @@ slots)) and is 2,632 bytes, with a generation counter per slot. Before it grows,
 sweep runs over every thread's table for every frame a revocation touches, so its cost belongs on
 what a table holds, not its capacity. It reads each slot once rather than a `get` and `remove` pair.
 
-`len` reads `used`, which is kept by the doors rather than counted on demand, and `highest_len` reads the largest
+`len` reads `used`, which is kept by the doors rather than counted on demand, and `peak_occupied_slots` reads the largest
 `used` ever held, for that table. It never falls: a mark that dropped when the table drained would
 report what a table is holding, not what it reached. The crate keeps no process-wide state. The
 kernel keeps the highest figure over every thread's table in one global, `HIGHEST_LEN`

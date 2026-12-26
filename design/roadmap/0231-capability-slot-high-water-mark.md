@@ -40,7 +40,7 @@ milestone 230's four instrumented boots and one ordinary one.
 Three things this block did not decide, and how they were decided.
 
 Where the count lives: in the table, unconditionally. `capability_table::CapabilityTable` carries
-its own high-water mark, `highest_len`. The kernel keeps the highest of them over every table, in
+its own high-water mark, `peak_occupied_slots`. The kernel keeps the highest of them over every table, in
 `kernel/src/capability_object.rs`: its `CapabilityTable` wraps the crate's, and every path that can
 occupy an empty slot goes through one private `fill()`, since no other code can reach the inner table.
 That is rung one of AGENTS.md's ladder rather than a hook somebody has to remember at each of the

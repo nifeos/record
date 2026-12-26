@@ -194,8 +194,8 @@ The ruling above does not answer these. Each not marked ruled stays open and wil
    before it writes the first version 2 slot, and only if the new chooser reads version 2. It
    writes the new chooser under a second name, verifies it by digest, then renames it over the old
    name, and the rename is the commit. The chooser is also the install-time fallback image, so a
-   torn write never leaves the partition with no file. No milestone covers this work, so the 976
-   block files it as a proposed milestone. Its open questions: room on the EFI system partition
+   torn write never leaves the partition with no file. This block holds the work, and the 976
+   block's follow-on names it. Its open questions: room on the EFI system partition
    for a second copy, whether the FAT rename is atomic enough for a power cut, and the effect on
    the unattended machines of milestone 858.
 5. What a failed boot does. Milestones 525 and 554 already answer this (tries, then the other
