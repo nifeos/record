@@ -187,8 +187,8 @@ registers stays with that chip, as does `e1000e_ethernet`'s `LinkReport::NotChec
    harness, is partsfoundry/ethernet_physical_layer_device#2.
 6. `designware_ethernet_quality_of_service`, which supplied most of the code, has deleted its
    copies and takes the shared crate, in partsfoundry/designware_ethernet_quality_of_service#76
-   and partsfoundry/designware_ethernet_quality_of_service#90. Its tag is `v0.1.0-pre.7`, and
-   nifeos/nife#5283 pins nife at the tag's commit.
+   and partsfoundry/designware_ethernet_quality_of_service#90. Its tag is `v0.1.0-pre.8`, and
+   nifeos/nife#5403 pins nife at that tag and not its commit.
 7. `e1000e_ethernet` has moved, in partsfoundry/e1000e_ethernet#107. Its tag is `v0.1.0-pre.9`,
    and nifeos/nife#5258 pins nife at the tag's commit.
 8. nife's `nic_device.rs` reads link state from each transport through the shared vocabulary.
@@ -302,8 +302,8 @@ prior art.
   with its tag `v0.1.0-pre.9` and nife's pin there (nifeos/nife#5258).
 - **Done.** The move of `designware_ethernet_quality_of_service` onto the PHY crate, in
   partsfoundry/designware_ethernet_quality_of_service#76 and
-  partsfoundry/designware_ethernet_quality_of_service#90, with its tag `v0.1.0-pre.7` and nife's
-  pin there (nifeos/nife#5283).
+  partsfoundry/designware_ethernet_quality_of_service#90, with its tag `v0.1.0-pre.8` and nife's
+  pin at that tag (nifeos/nife#5403).
 - **Outstanding.** The rest of the order of work: nife's `nic_device.rs`, and the Reuse lines of
   1196 to 1200.
 - **Outstanding.** 7.33 and its link partner bits wait for a reading of its table in IEEE Std
