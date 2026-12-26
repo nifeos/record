@@ -1,7 +1,9 @@
 ---
-status: PARTIAL
-promoted_from: lint-stops-paying-per-item-costs
+status: BUILT
 raised: 2026-10-29
+built: 2026-12-26
+delivered_by: nifeos/nife#2925, nifeos/nife#2926, nifeos/nife#2928, nifeos/nife#2929, nifeos/nife#2936, nifeos/nife#5358, nifeos/nife#5399, nifeos/nife#5415
+promoted_from: lint-stops-paying-per-item-costs
 milestone_dependencies: none
 decision_dependencies: none
 machine_requirements: none
@@ -103,6 +105,11 @@ Each part is one lane, ordered by seconds saved per hour of work.
    15 s. This is the largest piece and the one to design carefully.
    [notes/lint-corpus-index.md](../../notes/lint-corpus-index.md) is the design note, with the
    measurement that moves the saving from the text to what gates derive from it.
+   Built (nifeos/nife#5358): the shared index is `helpers/lint_index.py`, and the design note above
+   states what was built, the gates on it, and the key's departure from the proposal. Reading a
+   cached `rust-enclosers` record cost more than building it, so `enclosers` stays computed: 0.39 s
+   to read and 0.63 s to decode against 0.70 CPU s to build. The measured totals are under What
+   done means.
 6. The cargo half. The lint ratchet is the one cost there that does not move with build state, so
    decide whether it can share the clippy sections' work and whether rustdoc's four invocations
    collapse into one. The builds are not worth touching. Built, for the lint ratchet (ruled
@@ -113,32 +120,52 @@ Each part is one lane, ordered by seconds saved per hour of work.
    section. It does the same for one made with other flags or another selection, or older than the
    newest compiled file in the tree. The one configuration no section linted, the kernel's default build on riscv64, became a
    `-D warnings` section. The section fell from 30 s to 14 s wall on a warm tree, and its user CPU from
-   29.8-31.0 s to 13.4-15.2 s, over three runs each. Rustdoc's four invocations are untouched.
+   29.8-31.0 s to 13.4-15.2 s, over three runs each. Built, for the rustdoc half
+   (nifeos/nife#5415): the four invocations stay. Only the first two share a target and a workspace.
+   Joined with `--document-private-items`, they exited 101 on broken links in private items of other
+   crates after 16.2 s real, against 58.6 s and 2.6 s for the pair. With `RUSTDOCFLAGS=""`, the
+   joined run exited 0 after 101 s and documented 18,297 files, 6,481 added and 1,343 absent against
+   the pair's 13,159, so it changes the documented item set. The host-only packages cannot build
+   docs for `aarch64-unknown-none-softfloat`; the host selection fails on `_start` in `components`
+   and `fixtures`; one invocation cannot mix host and bare-metal packages; and `redoxfs_server` is
+   its own workspace. The rustdoc section measured 211 s wall and 239.6 s CPU cold, and 11 s wall
+   and 11.9 to 12.8 s CPU warm.
 
-Parts 1 through 4 change no verdict and can land alone. Part 5 needs a design note for the shared
-index. Part 6 needs a decision about whether the lint ratchet can read the clippy sections' output.
+Parts 1 through 4 change no verdict and landed alone. Part 5's design note is
+[notes/lint-corpus-index.md](../../notes/lint-corpus-index.md). Part 6's lint ratchet reads the
+clippy sections' output, and its rustdoc half kept the four invocations after measurement.
 
 ## What done means
 
-- With parts 1 to 4, `--no-cargo` falls under 90 s, and the shared index brings it near 75 s.
+- The `--no-cargo` targets of 90 s wall and 75 s with the shared index were not reached. Measured
+  totals on 2026-12-25 (UTC) are 151 s wall and 944 s CPU before the index, and 130 to 140 s wall
+  and 826 to 872 s CPU after it (nifeos/nife#5358). nifeos/nife#4837 and nifeos/nife#4861 had moved
+  file length, the prose measures, comment-block caps, spelling and imperial units to vendored
+  crate-workflows helpers, which cannot call a nife cache. The shared index serves four gates, and
+  saves about 24 CPU seconds in the lane's runs and about 8 in the reviewer's single runs. The rest
+  of the fall is variation between runs.
 - Every section refuses what it refused before, held across planted failures by
   `helpers/lint-sections-selftest.sh`.
 - The per-section CSV in `~/.local/share/nife/lint-section-times.csv` shows the fall, and a ceiling
-  that only lowers holds the total.
+  on CPU seconds that only lowers holds the total.
 
 ## What holds the gain
 
-- `helpers/lint-sections.sh` already writes one row per section per run, so a cost that regrows is
-  visible without a lane looking for it.
-- A wall-time ratchet on the `--no-cargo` total, in the shape of the lint ratchet and
-  `helpers/ci_job_times.py`'s near-budget warning, fails a run that grows past its baseline. §254 (a
-  gate prints what each item cost) already asks for the number; this holds it.
+- `helpers/lint-sections.sh` writes one row per section per run, so a cost that regrows is visible
+  without a lane looking for it.
+- `helpers/lint_time_ratchet.py` holds the `--no-cargo` CPU total to a ceiling that only lowers,
+  with a warning near the ceiling, in the shape of the lint ratchet and
+  `helpers/ci_job_times.py`'s near-budget warning (nifeos/nife#5399, issue nifeos/nife#5368). The
+  pre-push hook's `--no-cargo` run checks the ceiling on `CEILING_HOST`. CI does not hold the
+  ceiling: its `lint` job runs `script/lint` in mode `all`, which skips the check. The ceiling is
+  padded from a loaded run, so it does not catch smaller growth on an idle host. §254 (a gate
+  prints what each item cost) already asks for the number; this holds it.
 
 ## Cost
 
 Five text lanes plus one cargo lane. Nothing here changes a verdict, so no architect ruling
-guards parts 1 through 4. Part 5 touches every text gate, so it wants a design note and a review
-before it lands. The dead-code and naming rewrites each need their selftest to stay green, which is
+guards parts 1 through 4. Part 5 touches four text gates, and its design note was
+reviewed before it landed. The dead-code and naming rewrites each need their selftest to stay green, which is
 the same bar every other check meets.
 
 Reuse: `helpers/lint-sections.sh`'s timing rows, which already measure the result; the
@@ -148,14 +175,15 @@ fits.
 
 ## Follow-on
 
-- **Outstanding.** Part 5, the shared corpus index. Its design note is
-  [notes/lint-corpus-index.md](../../notes/lint-corpus-index.md); no helper exists yet.
-- **Outstanding.** Part 6's rustdoc half: whether its four `cargo doc` invocations collapse into one,
-  which is measure-first.
+- **Done.** Part 5, the shared corpus index, carried by nifeos/nife#5358. Its design note is
+  [notes/lint-corpus-index.md](../../notes/lint-corpus-index.md), which names the nife text gates
+  that do not read the index.
+- **Done.** Part 6's rustdoc half, carried by nifeos/nife#5415. The four invocations stay, and no
+  work remains in this half.
 
 ## Index row
 
-A local `script/lint` run costs about 205 s warm and 300 s cold: 118 in `--no-cargo`, and 86 to 184 in
-cargo. A dozen sections hold most of it, and each repeats work once per file, workflow or corpus. This
-milestone replaces the per-item costs with one pass each, keeps every verdict, and holds the total
-to a ceiling that only falls.
+On 2026-10-29 (UTC) a local `script/lint` run cost about 205 s warm and 300 s cold, and a dozen
+sections that repeated work once per file, workflow or corpus held most of it. This milestone
+replaced those per-item costs, kept every verdict, and holds the `--no-cargo` CPU total to a ceiling
+that only falls. The 90 s target for `--no-cargo` was not reached.
