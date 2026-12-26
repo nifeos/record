@@ -129,34 +129,35 @@ root docs state the kept form for the package name, and the constant becomes
 
 | name | kind | status | proposal |
 |---|---|---|---|
-| `master_boot_record` | crate | provisional | ratify: the standard term for sector 0 of a disk; free on crates.io |
-| `protective` | module | provisional | ratify |
+| `master_boot_record` | crate | ratified 2026-12-18 | no action; the standard term for sector 0 of a disk; free on crates.io |
+| `protective` | module | ratified 2026-12-18 | no action |
 | `record` | module (private) | provisional | ratify; the move strips the block |
 | `verification` | module | ratified standing | no action |
 | `PROTECTIVE_OPERATING_SYSTEM_TYPE` | item | ratified 2026-10-27 | no action; the `0xEE` constant |
 | `ValidateError` | item | ratified 2026-12-26 | the error of `protective`; [the ruling](https://github.com/partsfoundry/master_boot_record/issues/24#issuecomment-8081082186) |
 | `SIZE_BLOCKS` | item (private) | provisional | ratify; the move strips the block |
 | `START_LOGICAL_BLOCK_ADDRESS` | item (private) | provisional | ratify; the move strips the block |
-| `SizeBlocks` | item | provisional | ratify; see Decision 1 |
-| `StartLogicalBlockAddress` | item | provisional | ratify; doc alias `StartingLBA` |
-| `validate` | item | provisional | ratify |
-| `write` | item | provisional | ratify |
-| `MasterBootRecord` | item | provisional | ratify |
-| `PartitionEntry` | item | provisional | ratify |
-| `contains` | item | provisional | ratify; the standard library's spelling |
-| `is_used` | item | provisional | ratify; the standard predicate form |
-| `parse` | item | provisional | ratify; the common constructor name |
-| `scratch_sector_range` | item | provisional | ratify, with P1-4's unit sentence |
+| `SizeBlocks` | item | ratified 2026-12-18 | no action |
+| `StartLogicalBlockAddress` | item | ratified 2026-12-18 | no action; doc alias `StartingLBA` |
+| `validate` | item | ratified 2026-12-18 | no action |
+| `write` | item | ratified 2026-12-18 | no action |
+| `MasterBootRecord` | item | ratified 2026-12-18 | no action |
+| `PartitionEntry` | item | ratified 2026-12-18 | no action |
+| `contains` | item | ratified 2026-12-18 | no action; the standard library's spelling |
+| `is_used` | item | ratified 2026-12-18 | no action; the standard predicate form |
+| `parse` | item | ratified 2026-12-18 | no action; the common constructor name |
+| `scratch_logical_block_range` | item | ratified 2026-12-18 | no action; with P1-4's unit sentence |
 
-The fields and variants take the same pass: `entries`, `kind`, `start`, `sectors`, `Signature`,
-`NoProtectiveRecord`, `ExtraRecord`, `index`, `StartLogicalBlockAddress` and `SizeBlocks`. `start`
-and `sectors` carry the unit question of P1-4 and Decision 1.
+The fields and variants take the same pass: `entries`, `kind`, `first_logical_block_address`,
+`logical_block_count`, `Signature`, `NoProtectiveRecord`, `ExtraRecord`, `index`,
+`StartLogicalBlockAddress` and `SizeBlocks`. The ruling adds P1-4's unit sentence to
+`first_logical_block_address` and `logical_block_count`.
 
 The ruling of 2026-12-18 (UTC) on
 [nifeos/nife#5056](https://github.com/nifeos/nife/pull/5056#issuecomment-7826426917) ratified the
 public names. It renamed three, to `first_logical_block_address`, `logical_block_count` and
-`scratch_logical_block_range`, and kept the rest as built. This package still shows those three
-under the names the review read.
+`scratch_logical_block_range`, and kept the rest as built. The table and the list under it use the
+ruled names. The rest of this package keeps the names and statuses that the review read.
 
 The ruling of 2026-12-26 01:16 UTC on
 [partsfoundry/master_boot_record#24](https://github.com/partsfoundry/master_boot_record/issues/24#issuecomment-8081082186)
@@ -216,25 +217,25 @@ Two `BUGS` entries in the milestone cover the move tool's misses.
 
 ## What still blocks
 
-The architect's ratification of the names in Decision 1 of
-[milestone 1326](../../design/roadmap/1326-master-boot-record-outside-review.md). The crate stands
-alone, and the package is not cleared until the fix pull request makes `check` and `proofs` green
-in `partsfoundry/master_boot_record`. Nothing needs hardware: every function is pure computation over
-bytes.
+The crate stands alone, and the package is not cleared until the fix pull request makes `check` and
+`proofs` green in `partsfoundry/master_boot_record`. Nothing needs hardware: every function is pure
+computation over bytes.
 
 ## Open questions
 
-None beyond the name decision.
+None.
 
 ## Decisions for the architect
 
-Decision 1 of [milestone 1326](../../design/roadmap/1326-master-boot-record-outside-review.md#decisions-for-the-architect)
-ratifies the public names, with `start`, `sectors` and `scratch_sector_range` in question. Clearing
+No decision is open. The ruling of 2026-12-18 (UTC) on
+[nifeos/nife#5056](https://github.com/nifeos/nife/pull/5056#issuecomment-7826426917) ruled Decision 1
+of [milestone 1326](../../design/roadmap/1326-master-boot-record-outside-review.md#decisions-for-the-architect),
+and the Names section above records the ruling of 2026-12-26 (UTC) on `ValidateError`. Clearing
 this package is [not the architect's decision](../crate-reviews.md#clearing-a-package).
 
 ## Recommendation
 
 Clear once the fix pull request makes the new repository's `check` and `proofs` green. The crate
 builds, proves and applies its patches on its own, points nowhere into nife and needs no hardware
-check. The move also waits on the name ruling.
+check.
 
