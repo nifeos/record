@@ -5,7 +5,7 @@ review: met
 names: met
 combine: met
 soak: met
-next: Step 19 of the crate move runbook, the trusted publisher on crates.io and then deleting the first-publish token
+next: None. The crate is on crates.io
 ---
 # First publish
 
@@ -32,6 +32,4 @@ The crate is on crates.io at 0.1.0, published on 2026-12-14 (UTC) with the first
 `kernel`, `crates/machine_discovery` and `crates/driver_process_contract` state
 `pci_configuration_space = "0.1.0"`, and `Cargo.lock` records the registry checksum
 ([nifeos/nife#4944](https://github.com/nifeos/nife/pull/4944)).
-[The crate move](../../../notes/crate-move.md)'s step 19 is still to do. The first-publish token
-is still in the `crates-io` environment, and no version of this crate came through a trusted
-publisher.
+[The crate move](../../../notes/crate-move.md)'s step 19 has landed: crates.io requires trusted publishing for the crate, and the `crates-io` environment no longer holds the first-publish token (checked 2026-12-20 UTC, [partsfoundry/pci_configuration_space#64](https://github.com/partsfoundry/pci_configuration_space/issues/64)).
