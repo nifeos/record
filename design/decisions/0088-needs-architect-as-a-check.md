@@ -125,5 +125,5 @@ goes to the architect.
 When a ruling of the architect named the exact change, an agent releases the hold on the pull
 request that carries it out. The pull request links that ruling, and the final review at the
 current head must first find that the pull request makes no break that the ruling does not name.
-The rest of a one-way door still goes to the architect as before: a change that a general rule
-only implies, any part that the ruling does not name, and an outward step.
+Everything else that is a one-way door still goes to the architect as before: a change that a
+general rule only implies, any part that the ruling does not name, and an outward step.
