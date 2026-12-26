@@ -139,7 +139,7 @@ the interface waits for an architect under the `needs-architect` label, which
 makes a required check. An agent releases the hold on a break that a ruling of the architect names
 exactly, on the evidence
 [§88's amendment of 2026-12-25](../decisions/0088-needs-architect-as-a-check.md#amendment-2026-12-25-two-holds-an-agent-may-release)
-names. Before that, a break waits for nobody, because nobody has built on the
+names. Before the first tag or pin, a break waits for nobody, because nobody has built on the
 interface ([the ruling](https://github.com/partsfoundry/pci_bus_resource_allocator/pull/8#issuecomment-8055522615)).
 The crate's public names and its first release still wait for an architect.
 
