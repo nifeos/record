@@ -199,6 +199,8 @@ proves with Kani. So does one that took five minutes or more in the runs of 2026
 mutation gate stays on the pull request at about three, since a survivor is the lane's to triage.
 That much is provisional, ruled 2026-11-03 UTC.
 
+A weekly scheduled run on `main` takes ci.yml's heavy jobs too.
+
 Since 2026-11-16 (UTC), verify.yml's Kani jobs also run on a pull request that adds or changes a
 harness, so a harness too large for the hosted runner fails before it reaches the queue.
 `helpers/harness_change.py` decides and fails toward running; its header has the rule. The

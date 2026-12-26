@@ -110,6 +110,11 @@ refused names held.
 | `address_wait::SIZE_MASK` | the two bits that hold the width | `WIDTH_MASK` |
 | `usage::SIZE` | the record of the pages a region holds in total | `SIZE_PAGES` |
 
+Raised for the next names review under rule 10 of §329 (one error convention for the library
+crates): `served_versions::NotServed`, `service_error::Code` and
+`universal_serial_bus_transfer::ControlRefusal` implement `core::error::Error` and do not end in
+`Error`.
+
 ## What the move still needs
 
 | item | owner |

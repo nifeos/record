@@ -13,10 +13,9 @@ needs_person: no
 
 Raised 2026-10-31 (UTC) by lane `lane/981-ufs2-read-only-server`, from the ruling recorded on
 #2927: the next measurement is ext4 through `rsext4`. Its sweeps are the power-cut half of the
-done-when of milestone 190 (ext4, read and write). `rsext4` replaces RedoxFS once
-partsfoundry/rsext4 meets that block's bar (2026-11-25 UTC), and one ext4 server then serves as
-both the launch store and the reader of Linux drives. A fault point this measurement finds is work
-for the fork.
+done-when of milestone 190 (ext4, read and write). `rsext4` replaces RedoxFS, and one ext4 server
+serves as both the launch store and the reader of Linux drives. A fault point this measurement
+finds is work for the fork.
 
 Reuse: `rsext4` from partsfoundry/rsext4, upstream's 0.9.2 (Apache-2.0, `no_std`, depending only
 on `bitflags` and `thiserror`) with the fixes milestone 190 lists, which writes ext4 with `metadata_csum` and carries a jbd2 journal. The injector, the
@@ -95,4 +94,4 @@ RedoxFS's, and the fork above has its ruling, which this block records (2026-11-
 
 ## Index row
 
-ext4 through rsext4 under milestone 37's crash injector, judged by Linux replay and e2fsck. Its sweeps are part of milestone 190's done-when; once partsfoundry/rsext4 meets that bar, rsext4 replaces RedoxFS and one ext4 server serves as the launch store and as the reader of Linux drives.
+ext4 through rsext4 under milestone 37's crash injector, judged by Linux replay and e2fsck. Its sweeps are part of milestone 190's done-when; rsext4 replaces RedoxFS, and one ext4 server serves as the launch store and as the reader of Linux drives.

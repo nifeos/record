@@ -38,11 +38,11 @@ watchdog. The completion interrupt reaches the block server's endpoint exactly a
 milestone-9 driver's. The whole-block reads above are what keep the reschedule count affordable.
 
 The prior "hangs on the first read" report did not reproduce; the machine overruled the note. QEMU
-still completes synchronously inside the `QUEUE_NOTIFY` write (notes/dma.md). So the interrupt is
-already pending by the time the server WAITs. The kernel's pending-signal count makes that WAIT return at
-once, rather than block on an event already over. (The text this moved from credited that count to a
-lettered decision 9a. No decision file by that number exists, so the citation is dropped here, on
-2026-10-11 (UTC).)
+may serve a virtio-blk kick from its `ioeventfd` main loop after the `QUEUE_NOTIFY` write returns,
+so the interrupt can arrive before the server WAITs or after it. The kernel's pending-signal count
+returns a WAIT at once when the interrupt already fired, rather than block on an event already over.
+(The text this moved from credited that count to a lettered decision 9a. No decision file by that
+number exists, so the citation is dropped here, on 2026-10-11 (UTC).)
 
 ## The disk order is a real hazard
 

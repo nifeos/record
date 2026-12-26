@@ -161,7 +161,9 @@ carry none. The 2026-12-17 (UTC) ruling keeps every provisional name provisional
 and keeps every block, so the move proposes no rename and the template's naming gates pass on the
 code as it stands. `Refusal` does not meet the error naming convention of decision 329 and stays
 provisional; the move makes no rename here. Its tuple variants also depart from rule 5's named
-fields; BUGS records that and the name for the names round.
+fields; BUGS records that and the name for the names round. `BadLine` implements
+`core::error::Error` and does not end in `Error`, so it joins `Refusal` for the names round under
+rule 10 of decision 329 (one error convention for the library crates).
 
 | name | kind | status |
 |---|---|---|

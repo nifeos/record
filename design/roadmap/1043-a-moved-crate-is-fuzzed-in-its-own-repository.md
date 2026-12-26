@@ -144,10 +144,11 @@ shows `weekly / fuzz` succeeded, and `script/fuzz --list` in nife names neither 
 - **Done.** The move: `partsfoundry/file_allocation_table` carries the two fuzz targets and their
   seeds, by `partsfoundry/file_allocation_table#8` and
   `partsfoundry/file_allocation_table#20`. `nifeos/nife#3437` staged them in `script/crate-move`,
-  and `nifeos/nife#3481` removed both from nife. The crate repository's fuzz run 51084523282 of
-  2026-12-22 succeeded, and `script/fuzz --list` in nife names neither target. The template now runs
-  this job from its own `fuzz` workflow, as `fuzz / fuzz`, where this block says `weekly / fuzz`; its
-  first run, 42842224783 of 2026-11-10, succeeded too.
+  whose dry run ran both over their corpus, and `nifeos/nife#3481` removed both from nife. The
+  crate repository's fuzz run 51084523282 of 2026-12-22 succeeded, and `script/fuzz --list` in
+  nife names neither target. The template now runs this job from its own `fuzz` workflow, as
+  `fuzz / fuzz`, where this block says `weekly / fuzz`; its first run, 42842224783 of 2026-11-10,
+  succeeded too.
 - **Recorded.** A crash in `weekly / fuzz` and the corpus that no run keeps stay as the BUGS section
   above states them.
 
