@@ -5,7 +5,7 @@ review: met
 names: met
 combine: open
 soak: open
-next: Turn the full mutation run green (partsfoundry/page_tables#40), cut the first pre-release tag and pin nife to it (partsfoundry/page_tables#38), and settle the combine review (partsfoundry/page_tables#39)
+next: Turn the release dry run green (partsfoundry/page_tables#43), cut the first pre-release tag and pin nife to it (partsfoundry/page_tables#38), and settle the combine review (partsfoundry/page_tables#39)
 hold_dependency: https://github.com/nifeos/moho_abi
 ---
 # First publish
@@ -17,8 +17,8 @@ An appendix to [the milestone](../1104-paging-outside-review.md). It lists the f
 3. The crate stays standalone, or its combine question has settled: open. [partsfoundry/page_tables#39](https://github.com/partsfoundry/page_tables/issues/39) asks for its release review under milestone 1129 (the combine review: each crate's interface against the best in its space), recorded as [nifeos/record#955](https://github.com/nifeos/record/issues/955), and [the block](../1129-crate-interfaces-best-in-class.md) has no verdict for it.
 4. The pre-release tag has soaked: open. The crate has no tag, and its manifest reads `0.1.0-pre.1`. The [end conditions](../../../notes/crate-move.md#the-soaks-five-end-conditions):
    - 1, no path dependency and nife green: met. No manifest names the crate by path, and nife's CI passes.
-   - 2, the weekly workflow green: met. Weekly run [51982697127](https://github.com/partsfoundry/page_tables/actions/runs/51982697127) passed on `main` at `9c73395` on 2026-12-26 (UTC).
-   - 3, a green dry run: open. Release run [51983612907](https://github.com/partsfoundry/page_tables/actions/runs/51983612907) failed on 2026-12-26 (UTC).
+   - 2, the weekly workflow green: met. Weekly run [52015460828](https://github.com/partsfoundry/page_tables/actions/runs/52015460828) passed on `main` at `38cc819` on 2026-12-26 (UTC).
+   - 3, a green dry run: open. Release run [52016259309](https://github.com/partsfoundry/page_tables/actions/runs/52016259309) failed at `38cc819` on 2026-12-26 (UTC), and [partsfoundry/page_tables#43](https://github.com/partsfoundry/page_tables/issues/43) carries the repair.
    - 4, the stranger test dated: met. The crate's `docs/stranger-test.md` reads `Last run: 2026-12-22`, and the 2026-12-22 report sits in `docs/stranger-test-runs/`.
    - 5a, nife pinned at the tag: open. nife pins an untagged commit at version `0.1.0`.
    - 5b, the semver check against the tag: open. No tag exists to measure from.
