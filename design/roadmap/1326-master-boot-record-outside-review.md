@@ -1,6 +1,8 @@
 ---
-status: PARTIAL
+status: BUILT
 raised: 2026-12-17
+built: 2026-12-26
+delivered_by: partsfoundry/master_boot_record#1, partsfoundry/master_boot_record#25, nifeos/nife#5056
 milestone_dependencies: 1017
 decision_dependencies: none
 machine_requirements: none
@@ -225,16 +227,16 @@ landed on 2026-12-18.
 
 ## Finding status
 
-- P0-1, the new repository's check run is red: Open.
-- P0-2, the new repository's proofs run is red: Open.
-- P1-3, the README does not carry a stranger through build, proof and falsification: Open.
-- P1-4, the API calls the disk's logical block both sector and block: Open.
-- P1-5, the mutation exemption is missing from the crate repository: Open.
-- P1-6, shipped text keeps three references to nife's tree: Open.
-- P1-7, the fuzz caller does not opt into public crash inputs: Open.
-- P2-8, `scratch_sector_range` treats a zero-length protective record as protective: Open.
-- Decision 1, the public names: Done, [nifeos/nife#5056](https://github.com/nifeos/nife/pull/5056#issuecomment-7826426917), ruled 2026-12-18 (UTC).
-- The review package is cleared: Done, [nifeos/nife#5056](https://github.com/nifeos/nife/pull/5056#issuecomment-7826426917), ruled 2026-12-18 (UTC), and merged [partsfoundry/master_boot_record#1](https://github.com/partsfoundry/master_boot_record/pull/1).
+- P0-1, the new repository's check run is red: Done, [partsfoundry/master_boot_record#1](https://github.com/partsfoundry/master_boot_record/pull/1), where check is green.
+- P0-2, the new repository's proofs run is red: Done, [partsfoundry/master_boot_record#1](https://github.com/partsfoundry/master_boot_record/pull/1), where proofs are green.
+- P1-3, the README does not carry a stranger through build, proof and falsification: Done, [partsfoundry/master_boot_record#1](https://github.com/partsfoundry/master_boot_record/pull/1).
+- P1-4, the API calls the disk's logical block both sector and block: Done, [partsfoundry/master_boot_record#1](https://github.com/partsfoundry/master_boot_record/pull/1), applying Decision 1's names.
+- P1-5, the mutation exemption is missing from the crate repository: Done, [partsfoundry/master_boot_record#1](https://github.com/partsfoundry/master_boot_record/pull/1).
+- P1-6, shipped text keeps three references to nife's tree: Done, [partsfoundry/master_boot_record#1](https://github.com/partsfoundry/master_boot_record/pull/1).
+- P1-7, the fuzz caller does not opt into public crash inputs: Done, [partsfoundry/master_boot_record#1](https://github.com/partsfoundry/master_boot_record/pull/1).
+- P2-8, `scratch_sector_range` treats a zero-length protective record as protective: Done, [partsfoundry/master_boot_record#1](https://github.com/partsfoundry/master_boot_record/pull/1).
+- Decision 1, the public names: Done, [nifeos/nife#5056](https://github.com/nifeos/nife/pull/5056#issuecomment-7826426917), ruled 2026-12-18 (UTC), and [partsfoundry/master_boot_record#25](https://github.com/partsfoundry/master_boot_record/pull/25), which renamed `Problem` to `ValidateError` as ruled 2026-12-26 (UTC).
+- The review package is cleared: Done, [partsfoundry/master_boot_record#1](https://github.com/partsfoundry/master_boot_record/pull/1) and [nifeos/nife#5056](https://github.com/nifeos/nife/pull/5056); [the review package](../../notes/crate-reviews/master-boot-record.md) says nothing blocks it.
 
 ## Done when
 
@@ -242,10 +244,10 @@ landed on 2026-12-18.
 - The fix pull request merges in `partsfoundry/master_boot_record`, and `check` and `proofs` pass
   at its landed `main` commit, with `publish = false`, no tag and no publish.
 - Each finding above closes as Done, At the move, At the release or Will not fix with its reason.
-- Nife pins `master_boot_record` by `rev` at that landed commit in
-  `globally_unique_id_partition_table` and `kernel`, deletes `crates/master_boot_record` and its
-  fuzz workspace, and updates the workspace, packages, trust-boundary, verify, lint and mutation
-  ledger files.
+- `kernel` pins `master_boot_record` by `rev` at the fix's landed commit, and
+  `globally_unique_id_partition_table` (moved out of nife before this review) pins it by `rev` at
+  its later `main`. Nife deleted `crates/master_boot_record` and its fuzz workspace, and updated
+  the workspace, packages, trust-boundary, verify, lint and mutation ledger files.
 
 ## BUGS
 
@@ -263,11 +265,7 @@ landed on 2026-12-18.
 
 - **Milestone 1017.** The move to `partsfoundry/master_boot_record` takes the items marked At the
   move.
-- **Outstanding.** The close-out of this block. The Finding status still marks P0-1 to P2-8 Open,
-  though the fix pull request
-  [partsfoundry/master_boot_record#1](https://github.com/partsfoundry/master_boot_record/pull/1)
-  merged on 2026-12-18. The close-out checks each item against it, marks the item and sets the
-  status of the block.
+- **Done.** The close-out of this block: the Finding status names the pull request that closed each item.
 
 ## First publish
 
@@ -276,9 +274,9 @@ landed on 2026-12-18.
 ## Index row
 
 An outside review of `master_boot_record` before its move to its own repository. Two P0 findings:
-the new repository's `check` and `proofs` runs are red, from unstripped `Name:` blocks, missing
+the new repository's `check` and `proofs` runs were red, from unstripped `Name:` blocks, missing
 workflow pin tags, naming-gate refusals and patches without `Region:` lines. Five P1 findings and
-one P2 complete it. The P1 items are a README that does not yet carry a stranger, sector and block
+one P2 completed it. The P1 items were a README that did not yet carry a stranger, sector and block
 used for one unit, a missing mutation exemption, three nife references in shipped text, and a
-fuzz caller that does not opt in. The P2 item is a zero-length protective record. The architect
-ruled the one decision, the public names, on 2026-12-18 (UTC).
+fuzz caller that did not opt in. The P2 item was a zero-length protective record. The architect
+ruled the public names on 2026-12-18 (UTC).
