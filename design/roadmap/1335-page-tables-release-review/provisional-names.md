@@ -28,11 +28,13 @@ The names the recommended changes add:
   fields with accessors.
 - `WalkStep::table`, `index` and `entry` (P0-4), if D4 takes private fields with accessors.
 - `PageTable::entries` (P0-4), as a method over the private field, if D4 takes private fields.
-- `MapError::NotCanonical` and `WalkEnd::NotCanonical` (D5, P0-5), if D5 splits the causes.
+- `MapError::NotCanonical` and `WalkEnd::NotCanonical` (D5, P0-5).
 - `MapError::VirtualAddressMisaligned`, `MapError::PhysicalAddressMisaligned`,
   `MapError::SpanLengthMisaligned` and `MapError::FrameMisaligned` (P0-5), in place of
   `MapError::Misaligned` for its four causes. `PhysicalAddressMisaligned` also answers an
   unaligned region base in `grant_pages` and an unaligned device-table root (P0-7).
+- One variant for a physical run that overflows and one for a table in a block's slot (P0-5).
+  `BadRegion` and `AlreadyMapped` answer them today and keep their names for the other cause.
 - `MapError::MapperHalfNotLow` (P0-5), for the `next_mapped` refusal of a high-half mapper.
 - `PageFormat::PHYSICAL_ADDRESS_MASK` and `MapError::PhysicalAddressOutOfRange` (D6, P0-6), if D6
   takes the recommended refusal.

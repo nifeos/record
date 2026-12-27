@@ -161,7 +161,7 @@ to 48 and `LOW_HALF_MAPPING_END` to `1 << 48` for `Vtd` and `AmdVi` to admit the
 For a CPU format `NotCanonical` covers an address between the halves; for `Vtd` and `AmdVi` it
 covers an address at or above `LOW_HALF_MAPPING_END`. One variant covers both: each is an address
 outside the format's range. Add `NotCanonical` to `WalkEnd` too, which answers
-`OtherHalf` for both today. `next_mapped` answers `WrongHalf` for an address inside `Ia32e`'s reserved page, where `map` answers `ReservedPage`; make it answer `ReservedPage` too. The page's first address is the end of the listing and keeps `End`. `Misaligned` folds four causes: the virtual address, the physical address, the span length and the allocator's frame. `next_mapped` answers `WrongHalf` for every address on a high-half mapper. Give each cause its own variant. Door: §329 rule 5 settles the split (recorded as D5); the IOMMU
+`OtherHalf` for both today. `next_mapped` answers `WrongHalf` for an address inside `Ia32e`'s reserved page, where `map` answers `ReservedPage`; make it answer `ReservedPage` too. The page's first address is the end of the listing and keeps `End`. `Misaligned` folds four causes: the virtual address, the physical address, the span length and the allocator's frame. `BadRegion` folds the virtual and the physical overflow, and `AlreadyMapped` a mapping and a leftover table. `next_mapped` answers `WrongHalf` for every address on a high-half mapper. Give each cause its own variant. Door: §329 rule 5 settles the split (recorded as D5); the IOMMU
 ceiling stays open. Recommend setting `SPLIT_SHIFT` to 48 for `Vtd` and `AmdVi`; alternative:
 keep 47 and document the limit. Effort: S.
 
