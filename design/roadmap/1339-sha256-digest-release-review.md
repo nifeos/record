@@ -1,6 +1,8 @@
 ---
-status: PARTIAL
+status: BUILT
 raised: 2026-12-27
+built: 2026-12-27
+delivered_by: partsfoundry/sha256_digest#39
 milestone_dependencies: 1129, 1328
 decision_dependencies: 329
 machine_requirements: none
@@ -19,7 +21,7 @@ combine review: each crate's interface against the best in its space), whose
 [its block](1328-sha256-digest-outside-review.md), and the cleared package
 [`notes/crate-reviews/sha256-digest.md`](../../notes/crate-reviews/sha256-digest.md). The package,
 the split, the 2026-12-18 (UTC) name ruling and the two Kani harnesses stay closed. The review
-reopens no ratified name and proposes one new variant name, provisional for a names round.
+reopens no ratified name and proposes one new variant name.
 
 Reuse: the prior-art table below, the outside review's reading of the OpenBSD, NetBSD and Linux
 SHA-256 code, and a scratch benchmark against `sha2` 0.11.3.
@@ -39,20 +41,24 @@ gives each difference.
 
 ## Finding status
 
-- P0-1, `Digest` is a bare array alias: Open.
-- P0-2, `DigestTextError::NotHex` folds two causes: Open.
-- P1-1, `Sha256` lacks `Debug` and `DigestTextError` lacks `Hash`: Open.
-- P1-2, the crate page and public items lack examples: Open.
-- P1-3, the package ships repository files: Open.
-- P2-1, no public byte parser: Open.
-- P2-2, `Sha256` has no state export or restore: Open.
-- P2-3, the compression and streaming paths have no proof or fuzz target: Open.
+- P0-1, `Digest` is a bare array alias: Done, [partsfoundry/sha256_digest#39](https://github.com/partsfoundry/sha256_digest/pull/39).
+- P0-2, `DigestTextError::NotHex` folds two causes: Done, [partsfoundry/sha256_digest#39](https://github.com/partsfoundry/sha256_digest/pull/39).
+- P1-1, `Sha256` lacks `Debug` and `DigestTextError` lacks `Hash`: Done, [partsfoundry/sha256_digest#39](https://github.com/partsfoundry/sha256_digest/pull/39).
+- P1-2, the crate page and public items lack examples: Done, [partsfoundry/sha256_digest#39](https://github.com/partsfoundry/sha256_digest/pull/39).
+- P1-3, the package ships repository files: Done, [partsfoundry/sha256_digest#39](https://github.com/partsfoundry/sha256_digest/pull/39).
+- P2-1, no public byte parser: Will not fix for 0.1.0, ruled provisionally 2026-12-27 (UTC): it follows
+  0.1.0 as a two-way addition.
+- P2-2, `Sha256` has no state export or restore: Will not fix for 0.1.0, ruled provisionally 2026-12-27
+  (UTC): it follows 0.1.0 as a two-way addition.
+- P2-3, the compression and streaming paths have no proof or fuzz target: Will not fix for 0.1.0,
+  ruled provisionally 2026-12-27 (UTC): it follows 0.1.0 as a two-way test.
 
 ## Open decisions
 
-D1 is open, with its recommendation under [One-way doors](#one-way-doors). Decision 0329 (one
-error convention for the library crates), rule 5, settles D2. The new name from P0-2 and the
-names the P2 items add stay provisional for a names round.
+None. The ruling of 2026-12-27 (UTC) on D1 takes option A: `Digest` is a newtype with a private `[u8; DIGEST_BYTES]`
+field and the standard `AsRef` and `From` conversions. Decision 0329 (one error convention for
+the library crates), rule 5, settles D2. The names round of 2026-12-27 (UTC) ratified `WrongLength` and
+`parse_digest_bytes`.
 
 ## Goal
 
@@ -142,9 +148,7 @@ Rule 5 of decision 0329 asks for a variant for each cause. `parse_hex` returns `
 64-character `g` string shows. The `# Errors` section documents both under
 `DigestTextError::NotHex`. Change: split the variant into `WrongLength` for a value that is not 64 characters and `NotHex`
 for a byte that is not hexadecimal. Update `Display`, `# Errors`, the docs and the tests, and
-keep the variant names apart from the message wording. Door: settled by
-decision 0329 rule 5 (recorded as D2); the new variant name `WrongLength` is provisional. Effort:
-S.
+keep the variant names apart from the message wording. Door: settled by decision 0329 rule 5 (recorded as D2). Effort: S.
 
 ### P1: before the first release
 
@@ -209,17 +213,17 @@ order, so the figures do not rank them. No `bitcoin_hashes`, `ring`, `hmac-sha25
 
 ## One-way doors
 
-- D1, the `Digest` type (P0-1). Open. Recommend A, a newtype with a private array field and the
-  standard `AsRef` and `From` conversions. An alias lets any 32-byte array stand for a SHA-256
-  digest and cannot grow a method of its own. B keeps the alias.
+- D1, the `Digest` type (P0-1). Ruled 2026-12-27 (UTC): option A, a newtype with a private array field
+  and the standard `AsRef` and `From` conversions. An alias lets any 32-byte array stand for a
+  SHA-256 digest and cannot grow a method of its own. B keeps the alias.
 - D2, the error variants (P0-2). Settled by decision 0329 rule 5: split `NotHex` into
   `WrongLength` and `NotHex`, each with its own `Display` message.
 
 ## Names
 
-The review reopens none of the names that the 2026-12-18 (UTC) ruling ratified.
-[The appendix](1339-sha256-digest-release-review/provisional-names.md) lists the provisional
-names this review adds; the names round ratifies them.
+The review reopens none of the names that the 2026-12-18 (UTC) ruling ratified. The names round
+of 2026-12-27 (UTC) ratified the names this review adds, `WrongLength` and `parse_digest_bytes`.
+[The appendix](1339-sha256-digest-release-review/provisional-names.md) lists them.
 
 ## Evidence for the shared decisions
 
@@ -228,22 +232,24 @@ for each shared decision.
 
 ## Follow-on
 
-- **Outstanding.** The open P0 and P1 findings, a ruling for D1 and the names round for the new
-  provisional names.
-- **Recorded.** P2-1 to P2-3 may follow 0.1.0 as two-way additions and tests.
+- **Done.** P0-1, P0-2 and P1-1 to P1-3, in
+  [partsfoundry/sha256_digest#39](https://github.com/partsfoundry/sha256_digest/pull/39); D1 and
+  the names, ruled 2026-12-27 (UTC).
+- **Recorded.** P2-1 to P2-3 do not hold 0.1.0, ruled provisionally 2026-12-27 (UTC); each follows
+  0.1.0 as a two-way addition or test.
 - **Recorded.** The P0 changes break the interface of a crate that nifeos/nife pins through
   `measured_boot`, so the pull request that makes them in `partsfoundry/sha256_digest` carries
   the `needs-architect` label under the documentation standard.
 - **Recorded.** The first-publish appendix
-  [1328](1328-sha256-digest-outside-review/first-publish.md) records condition 3 open with this
-  block as its source, and condition 4 open on the first tag, the release run and the semver
-  check.
+  [1328](1328-sha256-digest-outside-review/first-publish.md) records condition 3 met with this
+  block as its source, and condition 4 open on the soak
+  ([partsfoundry/sha256_digest#38](https://github.com/partsfoundry/sha256_digest/issues/38)).
 - **Recorded.** The crate's README says no fuzz target exists and that the compression and
   streaming paths are not proved; P2-3 records the gap.
 
 ## Done when
 
-The review closes once its P0 and P1 items read Done or Will not fix, D1 has a ruling, the names
+The review closes once every finding reads Done or Will not fix, D1 has a ruling, the names
 round ratifies the new provisional names, the changes land in `partsfoundry/sha256_digest`, and
 `script/review-status` lists BUILT.
 
@@ -267,5 +273,4 @@ round ratifies the new provisional names, the changes land in `partsfoundry/sha2
 The release review of `sha256_digest` against `sha2` 0.11.3, `bitcoin_hashes` 1.2.0, `ring` 0.17.14, `hmac-sha256` 1.1.17 and `sha256` 1.6.0,
 with `digest` 0.11.3 as an integration target. It finds that the crate stays standalone: it is
 dependency-free, allocation-free and free of `unsafe`, and proves its labeled text codec with
-two Kani harnesses. Two P0 items and three P1 items come before 0.1.0, and three P2 items may
-follow; D1 waits for the architect.
+two Kani harnesses. Two P0 items and three P1 items came before 0.1.0, and three P2 items follow it; D1 has a ruling.

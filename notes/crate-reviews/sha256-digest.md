@@ -100,6 +100,8 @@ The new repository's CI runs the proofs and the template checks.
 
 ## Public API
 
+This section and the proofs section below show the crate as the 2026-12-18 (UTC) ruling cleared it. [1339](../../design/roadmap/1339-sha256-digest-release-review.md) records the changes of 2026-12-27 (UTC).
+
 | kind | items |
 |---|---|
 | lengths | `DIGEST_BYTES` 32, `DIGEST_TEXT_BYTES` 71, `SHA256_LABEL` `"sha256"` |
@@ -155,7 +157,7 @@ spellings and leave a rule exception a stranger meets; the ruling takes no exemp
 | item | kind | status |
 |---|---|---|
 | crate `sha256_digest` | crate | ratified 2026-12-18 (UTC) for `partsfoundry/sha256_digest`, `publish = false`, no tag, no publish; crates.io held no crate of this name |
-| `Digest` | type alias | ratified |
+| `Digest` | struct | ratified |
 | `DIGEST_BYTES` | constant | ratified, replacing `DIGEST_LEN` |
 | `Sha256` | struct | ratified, the standard algorithm name |
 | `Sha256::{new, update, finalize}` | methods | ratified, std's spelling |
@@ -165,7 +167,9 @@ spellings and leave a rule exception a stranger meets; the ruling takes no exemp
 | `DIGEST_TEXT_BYTES` | constant | ratified, replacing `DIGEST_TEXT_LEN`, block kept |
 | `digest_text` | function | ratified as built, block kept |
 | `parse_digest` | function | ratified as built, block kept |
-| `DigestTextError` | enum | ratified with the four variants, `Display`, `core::error::Error` and `#[non_exhaustive]`; block kept |
+| `DigestTextError` | enum | ratified with the five variants, `Display`, `core::error::Error` and `#[non_exhaustive]`; block kept |
+| `DigestTextError::WrongLength` | variant | ratified 2026-12-27 (UTC), split out of `NotHex` by [1339](../../design/roadmap/1339-sha256-digest-release-review.md) under decision 0329 rule 5 |
+| `parse_digest_bytes` | function | ratified 2026-12-27 (UTC), the public byte parser P2-1 adds after 0.1.0 |
 | `Sha256::length_bytes` | private field | ratified rename from `len` |
 
 `Sha256`, `sha256` and `SHA256_LABEL` appear in the template's report-only abbreviations list under
