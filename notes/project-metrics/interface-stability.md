@@ -17,7 +17,7 @@
 | `current_cpu_contract` | 21 | 0 | 35 | 26 | 73 | 53 (73%) |
 | `installed_programs` | 14 | 7 | 92 | 182 | 71 | 58 (82%) |
 | `supervision_contract` | 10 | 19 | 32 | 21 | 64 | 61 (95%) |
-| `grant_plan` | 9 | 638 | 1098 | 2111 | 354 | 281 (79%) |
+| `grant_plan` | 9 | 638 | 1098 | 2111 | 358 | 284 (79%) |
 | `hot_swap_contract` | 2 | 0 | 40 | 126 | 120 | 113 (94%) |
 | `capability_witness_contract` | 2 | 0 | 3 | 15 | 66 | 62 (94%) |
 | `package_archive` | 1 | 1 | 21 | 131 | 45 | 36 (80%) |
@@ -52,7 +52,7 @@ Sorted by breaking changes in the last four weeks (2026W49 to 2026W52), then by 
 
 ## What broke in 2026W52
 
-Read at `1499f6558fab` against the week before. Each line is one removed or changed public item, quoted as it stood that week; a crate rename is one line for the whole crate.
+Read at `926e6ef51914` against the week before. Each line is one removed or changed public item, quoted as it stood that week; a crate rename is one line for the whole crate.
 
 > - `compositor`: removed `Window::stride`
 > - `compositor`: changed `commit_damage`
@@ -94,23 +94,23 @@ Every package in `packages/`, 2026W29 to 2026W52, by the method of the contracts
 
 | package | commits | crossing | touching another | crossing, mass excluded | most often with |
 |---|---:|---:|---:|---:|---|
-| `kernel` | 3167 | 1918 (61%) | 1467 (46%) | 55% | `contracts` (358) |
-| `contracts` | 1555 | 1143 (74%) | 1021 (66%) | 66% | `kernel` (358) |
-| `host-tools` | 1519 | 1023 (67%) | 852 (56%) | 60% | `kernel` (333) |
-| `init` | 1234 | 1014 (82%) | 963 (78%) | 75% | `contracts` (287) |
-| `system-tests` | 1218 | 826 (68%) | 790 (65%) | 59% | `kernel` (345) |
-| `fixtures` | 858 | 739 (86%) | 695 (81%) | 77% | `kernel` (136) |
+| `kernel` | 3181 | 1923 (60%) | 1472 (46%) | 55% | `contracts` (358) |
+| `contracts` | 1563 | 1148 (73%) | 1026 (66%) | 66% | `kernel` (358) |
+| `host-tools` | 1526 | 1026 (67%) | 855 (56%) | 60% | `kernel` (333) |
+| `init` | 1241 | 1019 (82%) | 968 (78%) | 75% | `contracts` (291) |
+| `system-tests` | 1228 | 832 (68%) | 796 (65%) | 59% | `kernel` (347) |
+| `fixtures` | 860 | 741 (86%) | 697 (81%) | 77% | `kernel` (136) |
 | `boot` | 386 | 289 (75%) | 261 (68%) | 61% | `host-tools` (84) |
 | `runtime` | 336 | 283 (84%) | 254 (76%) | 71% | `fixtures` (34) |
 | `redoxfs` | 326 | 276 (85%) | 251 (77%) | 65% | `fixtures` (42) |
-| `display` | 311 | 257 (83%) | 238 (77%) | 70% | `kernel` (56) |
-| `swish` | 296 | 270 (91%) | 261 (88%) | 85% | `contracts` (86) |
+| `display` | 312 | 258 (83%) | 239 (77%) | 70% | `kernel` (56) |
+| `swish` | 298 | 272 (91%) | 263 (88%) | 85% | `contracts` (87) |
 | `drivers` | 240 | 219 (91%) | 206 (86%) | 87% | `kernel` (71) |
-| `process-tools` | 214 | 190 (89%) | 183 (86%) | 69% | `init` (16) |
-| `jig` | 194 | 189 (97%) | 187 (96%) | 90% | `fixtures` (29) |
+| `process-tools` | 215 | 191 (89%) | 184 (86%) | 69% | `init` (16) |
+| `jig` | 195 | 190 (97%) | 188 (96%) | 90% | `fixtures` (29) |
 | `timetable` | 193 | 162 (84%) | 158 (82%) | 58% | `init` (20) |
 | `network` | 171 | 152 (89%) | 148 (87%) | 82% | `init` (47) |
-| `login` | 163 | 142 (87%) | 137 (84%) | 71% | `init` (22) |
+| `login` | 165 | 144 (87%) | 139 (84%) | 71% | `init` (24) |
 | `nife-libc` | 131 | 110 (84%) | 106 (81%) | 56% | `fixtures` (9) |
 | `terminal` | 130 | 122 (94%) | 120 (92%) | 88% | `init` (39) |
 | `core-tools` | 123 | 117 (95%) | 116 (94%) | 85% | `init` (14) |

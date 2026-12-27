@@ -26,6 +26,10 @@ of these is true:
 - The review would change what the architect ruled (scope, destination or whether to move), which
   reopens that decision.
 
+Clearing a package does not confirm the creation of its repository. Creating a repository is an
+outward step, so the lane posts the one-line confirmation and creates it only after the architect
+confirms, also when a ruling already sent the move there ([the crate move runbook](crate-move.md#creating-the-repository), step 5).
+
 An outside review or a release review lists a finding that a standing ruling or a ratified
 convention already decides as work that applies the standard, with a link to the ruling, and not
 among its open one-way doors. A finding that fails the two-way test still names its category and

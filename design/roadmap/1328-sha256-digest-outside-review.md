@@ -271,6 +271,12 @@ falsification replays pass.
 
 - **Done.** The merge of [nifeos/nife#5065](https://github.com/nifeos/nife/pull/5065) landed at `2444d7f27cea702ff38e2aff89e6c136804286da` on 2026-12-19 (UTC), and [partsfoundry/sha256_digest#2](https://github.com/partsfoundry/sha256_digest/pull/2) fixed the mutation gate and exemptions; the Finding status records each moved finding as Done.
 
+## Release review
+
+The release review under milestone 1129 (the combine review: each crate's interface against the
+best in its space) is [1339](1339-sha256-digest-release-review.md). It records open P0 and P1
+findings, one unruled one-way door and the verdict that the crate stays standalone.
+
 ## First publish
 
 - [The first-publish appendix](1328-sha256-digest-outside-review/first-publish.md) records the crate's four conditions and next step.

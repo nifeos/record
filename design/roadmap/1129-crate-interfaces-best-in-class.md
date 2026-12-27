@@ -198,11 +198,11 @@ tag.
     [the contract layout appendix](1129-crate-interfaces-best-in-class/contract-layout.md). It is a
     convention for `moho_abi`'s contracts, not a publish gate.
 11. Lane L: `jh7110_watchdog`, which moved after the 18. Done: [1332](1332-jh7110-watchdog-release-review.md).
-12. `jh7110_audio_output`: [its release review](1333-jh7110-audio-output-release-review.md), joined at its move after the scope was measured.
-13. `jh7110_clock_and_reset_devices`: [its release review](1334-jh7110-clock-and-reset-devices-release-review.md). The crate moved after the scope measurement and folds into `jh7110_clock_and_reset` (ruled 2026-12-24 UTC).
-14. Joined at their moves: `page_frames`, [1336](1336-page-frames-release-review.md); `page_tables`, [1335](1335-page-tables-release-review.md).
+12. `jh7110_audio_output`: [its release review](1333-jh7110-audio-output-release-review.md), joined at its move.
+13. `jh7110_clock_and_reset_devices`: [its release review](1334-jh7110-clock-and-reset-devices-release-review.md). It folds into `jh7110_clock_and_reset` (ruled 2026-12-24 UTC).
+14. Joined at moves: `page_frames`, [1336](1336-page-frames-release-review.md); `master_boot_record`, [1342](1342-master-boot-record-release-review.md); `sha256_digest`, [1339](1339-sha256-digest-release-review.md); `globally_unique_id_partition_table`, [1340](1340-globally-unique-id-partition-table-release-review.md); `test_and_set_lock`, [1341](1341-test-and-set-lock-release-review.md); `network_time_protocol`, [1345](1345-network-time-protocol-release-review.md); `ethernet_link_state`, [1344](1344-ethernet-link-state-release-review.md); `ethernet_physical_layer_device`, [1346](1346-ethernet-physical-layer-device-release-review.md); `page_tables`, [1335](1335-page-tables-release-review.md).
 
-The review blocks exist, and `script/review-status` prints the state of each.
+`script/review-status` prints the state of each review block.
 
 ## Gating
 

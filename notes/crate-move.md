@@ -70,7 +70,10 @@ harness's comment, where the template reads it, so those records pass `falsify.p
 
 ## Creating the repository
 
-5. Create it (lane).
+5. Post the one-line confirmation (`skills/writing/SKILL.md` in nifeos/agent_workflow, "Asking for a
+   ruling"), and create it after the architect confirms (lane). Creating a repository is an outward
+   step, so the confirmation is still needed when a ruling already sent the move there ([ruled on
+   nifeos/agent_workflow#758 (comment)](https://github.com/nifeos/agent_workflow/pull/758#issuecomment-8114821987)).
 
    ```sh
    gh repo create partsfoundry/<crate> --public --description "<one line from the manifest>"
@@ -292,8 +295,8 @@ publishes.
 
 ## What calef does
 
-calef approves step 16, sets the token of step 17, approves the `crates-io` deployment of step 18
-and takes step 19. Every other step is a lane's.
+calef confirms the repository's creation at step 5, approves step 16, sets the token of step 17,
+approves the `crates-io` deployment of step 18 and takes step 19. Every other step is a lane's.
 
 ## BUGS
 

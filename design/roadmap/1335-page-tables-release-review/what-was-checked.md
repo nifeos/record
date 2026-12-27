@@ -18,7 +18,7 @@ An appendix to [the milestone](../1335-page-tables-release-review.md).
 `LICENSE-*`, `CONTRIBUTING.md`, `SECURITY.md`, `deny.toml` and `_typos.toml`.
 
 The crate's own tests number 67 unit tests in `src/`, 49 integration tests in `tests/` and seven
-documentation tests. The format modules carry 40 Kani harnesses, `falsifications/` carries 40 patches and
+documentation tests. `src/` carries 40 Kani harnesses, `falsifications/` carries 40 patches and
 `host-test-falsifications/` five.
 
 ## The commands
