@@ -5,7 +5,7 @@ review: met
 names: met
 combine: met
 soak: met
-next: Release 0.2.0 with the ratified names (partsfoundry/jh7110_watchdog#27), then move nife to 0.2.0 by version
+next: None. The crate is on crates.io
 ---
 # First publish
 
@@ -43,15 +43,16 @@ An appendix to [the milestone](../1322-jh7110-watchdog-outside-review.md). It li
 
 ## Published
 
-The crate is on crates.io at 0.1.0, published on 2026-12-15 (UTC) with the first-publish token, from
-the version that
+`jh7110_watchdog` is on crates.io at 0.1.0 and 0.2.0. 0.1.0 was published on 2026-12-15 (UTC) with
+the first-publish token, from the version that
 [partsfoundry/jh7110_watchdog#14](https://github.com/partsfoundry/jh7110_watchdog/pull/14) set.
-`github:partsfoundry:crate-maintainers` is its owner beside calef. nife takes it from git: `kernel`,
-its one consumer, pins the pre-release tag `v0.2.0-pre.1` at `2cfa193` by `rev`, at version
-`0.2.0-pre.1` with the ratified names and `device_tree_blob` 0.2.0, so `Cargo.lock` records that commit
-and no registry checksum ([nifeos/nife#5421](https://github.com/nifeos/nife/pull/5421)). The next
-release carries the ratified names and the other breaks of 1332, under the crate's semver rules. The
-two board runs that
-[the review package](../../../notes/crate-reviews/jh7110-watchdog.md#outstanding) names, a reset
-into a boot from a memory card and a pet while a first expiry is pending, have not run yet, and the
-milestone's BUGS keeps them.
+0.2.0 carries the ratified names and the other breaks of 1332. It was published on 2026-12-27 (UTC)
+by release run [52106248054](https://github.com/partsfoundry/jh7110_watchdog/actions/runs/52106248054)
+at `1484b7d` through trusted publishing, from the version that
+[partsfoundry/jh7110_watchdog#54](https://github.com/partsfoundry/jh7110_watchdog/pull/54) set.
+`github:partsfoundry:crate-maintainers` is its owner beside calef. nife takes 0.2.0 by version:
+`kernel`, its one consumer, states `jh7110_watchdog = "0.2.0"`, and `Cargo.lock` records its
+crates.io checksum ([nifeos/nife#5468](https://github.com/nifeos/nife/pull/5468)). The two board
+runs that [the review package](../../../notes/crate-reviews/jh7110-watchdog.md#outstanding) names, a
+reset into a boot from a memory card and a pet while a first expiry is pending, have not run yet,
+and the milestone's BUGS keeps them.
