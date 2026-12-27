@@ -63,9 +63,13 @@ Each line was checked against `partsfoundry/jh7110_entropy` at `2bf731c`, the he
 - The twelve names added since the last ratification: Done,
   [#3769](https://github.com/nifeos/nife/pull/3769).
 - The measured poll times in the README: Done, `partsfoundry/jh7110_entropy#34`.
-- Whether a reseed clears `LFSR_LOCKUP`: Waiting. No lockup appeared in any run, the latest of
-  1,048,576 generations at `v0.3.0-pre.4` on a VisionFive 2 (2026-12-27 UTC), so the question is
-  still unobserved.
+- Whether a reseed clears `LFSR_LOCKUP`: Proposed: leave unmeasured (in force once the architect
+  approves this change). No lockup appeared in any run, the latest of 1,048,576 generations at
+  `v0.3.0-pre.4` on a VisionFive 2 (2026-12-27 UTC), and we know of no software trigger. One candidate
+  is untried: a nonce reseed (`CTRL` command 3) from a chosen seed, such as all zeros. Checked: the
+  crate's register definitions and notes on the manual, not the manual itself. The crate's
+  `sequence::reseed` clears the bit itself and fails if the bit comes back, so nothing relies on the
+  answer, and its `BUGS` says it is unknown.
 - `STATUS_SEEDED`, `LAST_RESEED` and `BCONF` bit 3 at the silicon's reset state: Done, on a
   VisionFive 2 at `v0.3.0-pre.4` (2026-12-27 UTC). After the block's reset line was asserted and
   released, `STATUS_SEEDED` read 0, `LAST_RESEED` read 4 and `STATUS_256_BIT_OUTPUT` read 1, with
@@ -282,8 +286,6 @@ The review claims none of the hardware checks.
 
 - **Outstanding.** Items 1 to 3, on the publishing hold; checked on the crate's `main`, where
   `Cargo.toml` still carries `publish = false` and crates.io has no such crate.
-- **Outstanding.** Whether a reseed clears `LFSR_LOCKUP`, under *Finding status*; checked against
-  the board runs, which saw no lockup.
 
 ## First publish
 
