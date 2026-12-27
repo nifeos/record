@@ -29,13 +29,17 @@ review did not reread the OpenBSD, FreeBSD or RFC sources.
 
 ## The combine question
 
-The verdict of the combine question is that the crate stays standalone. No comparator is the report
-alone with `no_std`, no allocator, no dependency, no register decoding and no stack, carrying any
-rate a `u32` holds and letting a driver report an unknown speed or duplex. `embassy-net-driver` and
-`xarxa-driver` define driver traits whose link state has no speed or duplex. `ieee802_3_miim` and
-`eth-mdio-phy` are PHY register crates whose link state exposes public fields and a closed speed
-enum. `smoltcp` has no link state type. None replaces this crate. [The prior art](#prior-art) gives
-each difference.
+[Door R](1201-shared-network-driver-pieces/doors.md) (ruled A, 2026-12-08 UTC) ships the link
+vocabulary and the PHY pieces as two crates, each in its own repository. That ruling weighed the
+link crate against the PHY crate alone, not against the crates.io comparators, so it does not
+settle the combine question. The verdict of the combine question is that the crate stays
+standalone. No comparator is the report alone with `no_std`, no allocator, no dependency, no
+register decoding and no stack, carrying any rate a `u32` holds and letting a driver report an
+unknown speed or duplex. `embassy-net-driver` and `xarxa-driver` define driver traits whose link
+state has no speed or duplex. `ieee802_3_miim` and `eth-mdio-phy` are PHY register crates whose
+link state exposes public fields and an enum of named speeds, closed in `ieee802_3_miim` and
+non-exhaustive in `eth-mdio-phy`. `smoltcp` has no link state type. None replaces this crate.
+[The prior art](#prior-art) gives each difference.
 
 ## Finding status
 
@@ -144,8 +148,8 @@ The crate page carries two worked examples, and `Up` and `MegabitsPerSecond` car
 `MegabitsPerSecond::get` have none. `eth-mdio-phy` 0.3.0 gives a quick-start example on its crate
 page; `embassy-net-driver` 0.2.0, `xarxa-driver` 0.2.0 and `ieee802_3_miim` 0.10.0 give none on
 their link state types. Change: add an `# Examples` section to `Link`, `Duplex` and each of the
-five methods, showing construction, matching, unknown speed and duplex, and ordering; link each
-standard type the docs name. Door: two-way. Effort: S.
+five methods, showing construction, matching, unknown speed and duplex, and ordering. Door:
+two-way. Effort: S.
 
 ### P2: may follow
 

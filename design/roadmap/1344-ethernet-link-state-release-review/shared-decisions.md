@@ -30,8 +30,9 @@ Not applicable: the crate moves no bytes, declares no sink or source trait and h
 
 ## Feature names
 
-None declared. P2-4 adds one optional `defmt` feature, named for its dependency with no version in
-the name.
+None declared. P2-4 would add an optional `defmt` feature. Its name is provisional. It waits for
+the shared ruling of 2026-11-29 (UTC), which defers the rule for feature names until a second
+adapter feature exists.
 
 ## Simulators
 

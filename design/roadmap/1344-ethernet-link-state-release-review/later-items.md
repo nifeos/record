@@ -39,5 +39,6 @@ Verified in source and in the comparators.
 `xarxa-driver` 0.2.0, `ieee802_3_miim` 0.10.0 and `eth-mdio-phy` 0.3.0 each derive
 `defmt::Format` behind an optional `defmt` feature. Change: add an optional `defmt` 1 dependency
 and a `defmt` feature, derive `defmt::Format` for the four types under it, and state in the README
-that the default build still takes no dependency. Door: two-way (an optional addition after 0.1.0).
-Effort: XS.
+that the default build still takes no dependency. The name needs the shared ruling of 2026-11-29
+(UTC) before the build. That ruling defers the rule for feature names until a second adapter
+feature exists. Door: two-way (an optional addition after 0.1.0). Effort: XS.

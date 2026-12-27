@@ -83,8 +83,8 @@ Figures for the comparators came from the crates.io API on 2026-12-27 (UTC), thr
    and `Full`; `MegabitsPerSecond` has a private `u32` with `const fn new` and `get`; the manifest
    sets `unsafe_code = "forbid"`. `ieee802_3_miim` and `eth-mdio-phy` expose `LinkState` fields to
    callers, and `eth-mdio-phy` leaves speed and duplex meaningful only when `up` is true.
-   `ieee802_3_miim` and `eth-mdio-phy` close their speed enums to 10, 100 and 1000, or to 10 and
-   100, megabits per second. `embassy-net-driver` and `xarxa-driver` offer only `Down` and `Up`.
+   `ieee802_3_miim` and `eth-mdio-phy` name only 10, 100 and 1000, or 10 and 100, megabits per
+   second. `embassy-net-driver` and `xarxa-driver` offer only `Down` and `Up`.
 2. Errors: the crate has no error type and no fallible public function. `Option` in `Up` marks
    an unknown speed or duplex, and `Link::Down` marks no carrier; neither is a failure a caller
    matches. `ieee802_3_miim` has `LinkStateError` with five causes and `eth-mdio-phy` has
