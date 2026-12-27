@@ -4,7 +4,7 @@ An appendix to [the release review of `network_time_protocol`](../1345-network-t
 
 ## Errors
 
-§329 (one error convention for the library crates) decides P0-2, P0-3 and the `# Errors` half of P1-1. The crate has one error enum, `Reject`, shared by `Packet::parse` and `Query::accept`, and its variant sets overlap. It implements neither `Display` nor `core::error::Error`, and it is not `#[non_exhaustive]`. `Timestamp::from_unix` returns `Option` for two input decisions. The crate has no `std`, so it implements `core::error::Error` by hand. `rsntp` implements `std::error::Error` and `Display` on its error types and leaves them exhaustive. `sntpc`'s `Error` is `#[non_exhaustive]` and implements neither trait in the archived source. `ntp-proto`'s `ParsingError<T>` implements both and carries tuple variants. `ntp-parser` returns `nom`'s `IResult` and defines no error type of its own.
+§329 (one error convention for the library crates) decides P0-2, P0-3 and the `# Errors` half of P1-1. The crate has one error enum, `Reject`, shared by `Packet::parse` and `Query::accept`, and its variant sets overlap. It implements neither `Display` nor `core::error::Error`, and it is not `#[non_exhaustive]`. `Timestamp::from_unix` returns `Option` for two input decisions. The P0-2 and P0-3 changes write the `core::error::Error` implementations by hand, as §329 asks. `rsntp` implements `std::error::Error` and `Display` on its error types and leaves them exhaustive. `sntpc`'s `Error` is `#[non_exhaustive]` and implements neither trait in the archived source. `ntp-proto`'s `ParsingError<T>` implements both and carries tuple variants. `ntp-parser` returns `nom`'s `IResult` and defines no error type of its own.
 
 ## DMA regions, doorbells and tails
 

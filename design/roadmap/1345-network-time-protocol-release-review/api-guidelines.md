@@ -10,7 +10,7 @@ An appendix to [the milestone](../1345-network-time-protocol-release-review.md),
 | C-ITER | not applicable | no collection type; a packet is a fixed record |
 | C-ITER-TY | not applicable | no public iterator type |
 | C-FEATURE | not applicable | no features |
-| C-WORD-ORDER | met | `PACKET_BYTES`, `MAXIMUM_UNIX_SECONDS`, `DEFAULT_POLL_EXPONENT` and `MAXIMUM_ROOT_DISTANCE` put the subject first and the unit or kind last |
+| C-WORD-ORDER | not met | `PACKET_BYTES`, `MAXIMUM_UNIX_SECONDS`, `DEFAULT_POLL_EXPONENT` and `MAXIMUM_ROOT_DISTANCE` put the subject first and the unit or kind last; `Reject` does not end in `Error` (P0-3) |
 | C-COMMON-TRAITS | not met | `Packet`, `Sample`, `Query` and `Reject` lack `Hash` (P1-2) |
 | C-CONV-TRAITS | not applicable | no conversion between the crate's own types; `Timestamp::since` returns an `Interval` |
 | C-COLLECT | not applicable | no collection |
@@ -59,4 +59,4 @@ An appendix to [the milestone](../1345-network-time-protocol-release-review.md),
 | C-STABLE | met | no dependency, so no unstable or 0.x type appears in a signature |
 | C-PERMISSIVE | met | MIT OR Apache-2.0, with both texts in the package |
 
-Totals: 21 met, 8 not met, 25 not applicable.
+Totals: 20 met, 9 not met, 25 not applicable.
