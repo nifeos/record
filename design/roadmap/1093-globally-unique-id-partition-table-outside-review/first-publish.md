@@ -5,7 +5,7 @@ review: met
 names: met
 combine: open
 soak: open
-next: Cut the first pre-release tag and pin nife to it (partsfoundry/globally_unique_id_partition_table#29), and settle the combine review (partsfoundry/globally_unique_id_partition_table#30)
+next: Cut the first pre-release tag (partsfoundry/globally_unique_id_partition_table#29), and settle the combine review (partsfoundry/globally_unique_id_partition_table#30)
 hold_dependency: ../1326-master-boot-record-outside-review/first-publish.md
 ---
 # First publish

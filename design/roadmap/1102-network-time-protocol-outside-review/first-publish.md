@@ -5,7 +5,7 @@ review: met
 names: met
 combine: open
 soak: open
-next: Cut the first pre-release tag and pin nife to it (partsfoundry/network_time_protocol#28), and settle the combine review (partsfoundry/network_time_protocol#29)
+next: Cut the first pre-release tag (partsfoundry/network_time_protocol#28), and settle the combine review (partsfoundry/network_time_protocol#29)
 ---
 # First publish
 
