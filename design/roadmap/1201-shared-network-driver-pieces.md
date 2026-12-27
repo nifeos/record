@@ -331,7 +331,7 @@ prior art.
 
 - `ethernet_link_state`: [its first-publish appendix](1201-shared-network-driver-pieces/ethernet-link-state-first-publish.md). Condition 1 met: [milestone 1337 (what an outside maintainer would fix)](1337-ethernet-link-state-outside-review.md) reads BUILT. Condition 3 open: [1344](1344-ethernet-link-state-release-review.md) reads PARTIAL.
 - `ethernet_physical_layer_device`: [its first-publish appendix](1201-shared-network-driver-pieces/ethernet-physical-layer-device-first-publish.md).
-- [The PHY release review](1346-ethernet-physical-layer-device-release-review.md), under milestone 1129 (the combine review), reads BUILT. Condition 3 is met.
+- [The PHY release review](1346-ethernet-physical-layer-device-release-review.md), under milestone 1129 (the combine review), reads BUILT. Conditions 3 and 4 are met.
 
 ## Index row
 
