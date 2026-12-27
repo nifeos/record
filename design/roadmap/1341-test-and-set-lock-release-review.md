@@ -229,8 +229,8 @@ evidence for each shared decision.
 
 ## Done when
 
-The review closes once every finding reads Done or Will not fix, and `script/review-status` lists
-BUILT.
+The review closes once every finding reads Done, At the release or Will not fix, and
+`script/review-status` lists BUILT.
 
 ## BUGS
 
