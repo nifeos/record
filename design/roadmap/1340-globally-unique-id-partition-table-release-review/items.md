@@ -46,13 +46,17 @@ Verified in source.
 `Span::covering` returns `Option<Span>` and answers `None` for a zero transfer size, a zero
 length, a last-byte addition or block-count addition that overflows a `u64`, and an offset past
 `usize::MAX` on a 32-bit host. `Span::buffer_size_bytes` returns `Option<usize>` for a
-multiplication that overflows a `u64` and for an answer that does not fit a `usize`. `Entry::blocks`
+multiplication that overflows a `u64`, for an answer that does not fit a `usize`, and, without
+refusing it, answers `Some(0)` for a transfer size of zero. `Entry::blocks`
 returns `Option<u64>` for a last LBA below the first and for a count that overflows a `u64`. Rule 1
 of §329 (one error convention for the library crates) reserves `Option` for an absence with one
 cause and makes an input that decides a refusal a `Result`. `gptman` 3.1.1 returns `Result<u64>`
 from `GPTPartitionEntry::size` for the reversed range; `gpt_disk_types` answers `Option` from its
 layout arithmetic, which is its weaker side. Change: `Span::covering` returns
-`Result<Span, SpanError>` and `Span::buffer_size_bytes` returns `Result<usize, SpanError>`. Make
+`Result<Span, SpanError>` and `Span::buffer_size_bytes` returns `Result<usize, SpanError>`.
+`Span::buffer_size_bytes` also refuses a `transfer_size_bytes` of zero with `ZeroTransferSize`,
+which `Span::covering` already refuses and which closes the gap. The two functions therefore share
+`ZeroTransferSize`, so one `SpanError` covers both under rule 8 of §329. Make
 `SpanError` a `#[non_exhaustive]` enum that derives `Clone`, `Copy`, `PartialEq`, `Eq` and `Debug`
 and implements `Display` and `core::error::Error`. Give it one unit variant per cause:
 `ZeroTransferSize`, `ZeroLength`, `RangeOverflow`, `BlockOverflow`, `OffsetPastUsize`,
@@ -90,9 +94,11 @@ into zero block count, address overflow, entry array at or below LBA 1, primary 
 usable range reaching the backup array, and disk shorter than the backup. A backup array that
 runs into the backup header gets its own variant. Rule 8 of §329 splits an enum when its entry
 points share no variant. `Entry::with_name` and `Entry::name_utf8` share no variant with the
-table's entry points. Give them a new `#[non_exhaustive]` `EntryNameError` with the same traits as
-`Error`, `Display` and `core::error::Error`, and one unit variant each: `NameTooLong` for
-`with_name` and `NameBufferTooSmall` for `name_utf8`, in place of `Error::NameTooLong`.
+table's entry points or with each other: `with_name` refuses an input name over 36 UTF-16 units
+and `name_utf8` refuses an output buffer too small. Give each function its own `#[non_exhaustive]`
+error type with the same traits as `Error`, `Display` and `core::error::Error`: `EntryNameError`,
+with the one unit variant `NameTooLong`, for `with_name`; and `EntryNameBufferError`, with the one
+unit variant `NameBufferTooSmall`, for `name_utf8`, in place of `Error::NameTooLong`.
 `PartitionTable::check_disk_size` returns only `DiskSize`, which no other entry point returns.
 Give it a new `#[non_exhaustive]` struct `DiskSizeError` with `header: u64` and `device: u64`
 fields, the same traits, `Display` and `core::error::Error`, in place of `Error::DiskSize`. Rule 6

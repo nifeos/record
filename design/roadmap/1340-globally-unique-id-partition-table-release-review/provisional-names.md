@@ -17,6 +17,10 @@ stand. Three public names the crate built on 2026-12-09 (UTC) await ratification
   `logical_block_size_bytes` everywhere"), and D8 recommends `logical_block_size_bytes` for both in
   its place.
 
+The parameter `transfer_size_bytes` of `Span::covering` and `Span::buffer_size_bytes` is in place
+of the ratified `transfer_bytes` on 2026-12-09 (UTC); it follows the units rule, and D8 recommends
+keeping it.
+
 The accessors P0-1 and P0-2 add take the field spellings, and only their use as accessors is new.
 `entry_size_bytes()` is the unratified spelling of P0-7; the rest reuse ratified spellings:
 
@@ -40,7 +44,8 @@ The refusals P0-3 move to errors add two error types and their variants, provisi
 
 The splits of P0-4 and the refusal of P0-6 add these error types and variants, provisional for D8:
 
-- `EntryNameError`, with `NameTooLong` and `NameBufferTooSmall`, in place of `Error::NameTooLong`.
+- `EntryNameError`, with `NameTooLong`, in place of `Error::NameTooLong`, for `Entry::with_name`.
+- `EntryNameBufferError`, with `NameBufferTooSmall`, for `Entry::name_utf8`.
 - `DiskSizeError`, a `#[non_exhaustive]` struct with `header: u64` and `device: u64`, in place of
   `Error::DiskSize`.
 - In place of `Error::BlockSize`: `BlockSizeTooSmall`, `BlockSizeTooLarge` and

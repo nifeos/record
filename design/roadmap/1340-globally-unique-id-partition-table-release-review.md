@@ -160,13 +160,14 @@ forces.
 - D2, the `Span` fields (P0-2). Open. Recommend A, private fields with const accessors
   `first_block()`, `blocks()` and `offset()`. B keeps the public fields.
 - D3, the refusals of `Span` and `Entry` (P0-3). Ruled by §329 (one error convention for the
-  library crates) rule 1: `Result` with an error
-  enum, `#[non_exhaustive]` and one variant per cause. The names `SpanError`, `EntryRangeError` and
-  their variants are provisional for D8.
-- D4, the `Error` variants, their attributes and the splits (P0-4, P0-5). Ruled by §329 rules 4, 5
-  and 8: one variant per cause, named fields, `#[non_exhaustive]` on every named-field variant, and
-  a separate error type where entry points share no variant. The new type and variant names are
-  provisional for D8.
+  library crates) rules 1 and 8: `Result` with an error enum, `#[non_exhaustive]`, one variant per
+  cause, and one `SpanError` because `Span::covering` and `Span::buffer_size_bytes` share
+  `ZeroTransferSize`. The names `SpanError`, `EntryRangeError` and their variants are provisional
+  for D8.
+- D4, the `Error` variants, their attributes and the splits (P0-4, P0-5). Ruled by §329 rules 4, 5,
+  6 and 8: one variant per cause, named fields, `#[non_exhaustive]` on every named-field variant, a
+  byte `offset` on each refusal that has one, and a separate error type where entry points share no
+  variant. The new type and variant names are provisional for D8.
 - D5, the block-size refusal on the table methods (P0-6). Ruled by the documentation standard, "A
   close call takes the stricter option": refuse the mismatched block. "A break needs an architect"
   records that while a crate is unpublished, refusing mistaken input is a fix and not a break.
