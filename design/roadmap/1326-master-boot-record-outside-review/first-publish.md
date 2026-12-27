@@ -5,7 +5,7 @@ review: met
 names: met
 combine: open
 soak: open
-next: Build the P0 and P1 findings of release review 1342 and settle the combine review (partsfoundry/master_boot_record#28), then publish
+next: Build the P0 and P1 findings of release review 1342, settle the combine review (partsfoundry/master_boot_record#28), then cut a later pre-release tag that carries them and judge the soak at it
 ---
 # First publish
 
