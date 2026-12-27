@@ -234,7 +234,7 @@ accounts for, read at each week's last merge. Above 5% is a lane (ruled 2026-10-
 save and reason: the drift report ([notes/project-metrics/baseline-drift.md](project-metrics/baseline-drift.md)).
 
 <!-- baseline-drift: script/metrics writes this -->
-2026W52, `main` at `1499f6558`: nothing unexplained past 5%; the largest, aarch64 `ipc_rtt` +4.33%, riscv64 `ipc_rtt` +4.92%, x86_64 `ipc_rtt` +3.48%.
+2026W52, `main` at `926e6ef51`: unexplained past 5%: aarch64 `yield_switch` +7.98%, aarch64 `ipc_rtt` +6.21%, aarch64 `relay_rtt` +5.06%, x86_64 `ipc_rtt` +5.31%, x86_64 `relay_rtt` +5.23%.
 <!-- /baseline-drift -->
 
 ## Interface stability
