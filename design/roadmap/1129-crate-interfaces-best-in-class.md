@@ -200,7 +200,7 @@ tag.
 11. Lane L: `jh7110_watchdog`, which moved after the 18. Done: [1332](1332-jh7110-watchdog-release-review.md).
 12. `jh7110_audio_output`: [its release review](1333-jh7110-audio-output-release-review.md), joined at its move after the scope was measured.
 13. `jh7110_clock_and_reset_devices`: [its release review](1334-jh7110-clock-and-reset-devices-release-review.md). The crate moved after the scope measurement and folds into `jh7110_clock_and_reset` (ruled 2026-12-24 UTC).
-14. `page_frames`: [its release review](1336-page-frames-release-review.md), joined at its move.
+14. Joined at moves: `page_frames`, [1336](1336-page-frames-release-review.md); `master_boot_record`, [1342](1342-master-boot-record-release-review.md); `sha256_digest`, [1339](1339-sha256-digest-release-review.md).
 
 The review blocks exist, and `script/review-status` prints the state of each.
 

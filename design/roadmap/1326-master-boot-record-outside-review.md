@@ -270,6 +270,10 @@ landed on 2026-12-18.
 ## First publish
 
 - [The first-publish appendix](1326-master-boot-record-outside-review/first-publish.md) records the crate's four conditions and next step.
+- [Its release review](1342-master-boot-record-release-review.md) under milestone 1129 (the
+  combine review: each crate's interface against the best in its space) reads PARTIAL. Its P0 and
+  P1 findings and one-way doors D4 and D6 stay open, and condition 3 of the appendix stays open
+  with it as its source.
 
 ## Index row
 
