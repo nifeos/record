@@ -8,12 +8,12 @@ stand. Three public names the crate built on 2026-12-09 (UTC) await ratification
 
 - `Span::buffer_size_bytes`, which carries `Name: provisional, minted 2026-12-09 (UTC)` in
   `src/span.rs`. The spelling follows the 2026-12-09 naming rule, and D8 recommends keeping it.
-- `Header::entry_size_bytes`, renamed from the ratified `Header::entry_bytes` on 2026-12-09 (UTC),
+- `Header::entry_size_bytes`, in place of the ratified `Header::entry_bytes` on 2026-12-09 (UTC),
   with its `Name:` block still reading ratified. The spelling follows the 2026-12-09 naming rule,
   and D8 recommends keeping it.
-- `PartitionTable::block_size_bytes`, and `create`'s parameter of the same name, renamed from the
+- `PartitionTable::block_size_bytes`, and `create`'s parameter of the same name, in place of the
   ratified `block_bytes` on 2026-12-09 (UTC), with the `Name:` block still reading ratified. The
-  name breaks the units rule in [the naming guide](../naming.md#units) ("A logical block is
+  name breaks the units rule in [the naming guide](../../naming.md#units) ("A logical block is
   `logical_block_size_bytes` everywhere"), and D8 recommends `logical_block_size_bytes` for both in
   its place.
 

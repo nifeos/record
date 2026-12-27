@@ -137,9 +137,9 @@ The commit `nifeos/nife@f630ab119e` (2026-12-09 UTC, nifeos/nife#4637) renamed `
 to `Header::entry_size_bytes` and `PartitionTable::block_bytes` to `PartitionTable::block_size_bytes`,
 with `create`'s `block_bytes` parameter alike. Their `Name:` blocks still read
 `ratified 2026-11-20` in `src/header.rs` and `src/table.rs`. The cleared package
-[`notes/crate-reviews/globally-unique-id-partition-table.md`](../../notes/crate-reviews/globally-unique-id-partition-table.md)
+[`notes/crate-reviews/globally-unique-id-partition-table.md`](../../../notes/crate-reviews/globally-unique-id-partition-table.md)
 ratified the earlier spellings on 2026-11-20 (UTC), in rows 6 and 7 of its name table, and no ruling
-names the new spellings. [The naming guide](../naming.md#units) says a logical block is
+names the new spellings. [The naming guide](../../naming.md#units) says a logical block is
 `logical_block_size_bytes` everywhere and puts a quantity word before `_bytes`.
 `Span::buffer_size_bytes` and `Header::entry_size_bytes` comply. `PartitionTable::block_size_bytes`
 breaks the first rule, as the method's own documentation ("the logical block size") shows.
