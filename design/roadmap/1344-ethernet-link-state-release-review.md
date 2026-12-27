@@ -30,9 +30,10 @@ review did not reread the OpenBSD, FreeBSD or RFC sources.
 ## The combine question
 
 [Door R](1201-shared-network-driver-pieces/doors.md) (ruled A, 2026-12-08 UTC) ships the link
-vocabulary and the PHY pieces as two crates, each in its own repository. That ruling weighed the
-link crate against the PHY crate alone, not against the crates.io comparators, so it does not
-settle the combine question. The verdict of the combine question is that the crate stays
+vocabulary and the PHY pieces as two crates, each in its own repository. That ruling chose two
+crates over one crate and over no shared link crate, and names `ieee802_3_miim` only as prior
+art. It did not compare this crate with the crates.io comparators below, so it does not settle
+the combine question. The verdict of the combine question is that the crate stays
 standalone. No comparator is the report alone with `no_std`, no allocator, no dependency, no
 register decoding and no stack, carrying any rate a `u32` holds and letting a driver report an
 unknown speed or duplex. `embassy-net-driver` and `xarxa-driver` define driver traits whose link
@@ -52,9 +53,10 @@ non-exhaustive in `eth-mdio-phy`. `smoltcp` has no link state type. None replace
 
 ## Open decisions
 
-None. The names stand ratified, and no later naming rule contradicts one. This review opens no
-one-way door: each P1 change is two-way, and each P2 change is a two-way addition or documentation
-change that may follow 0.1.0.
+None for 0.1.0. The names stand ratified, and no later naming rule contradicts one. The feature
+name in P2-4 is provisional and waits for the shared ruling of 2026-11-29 (UTC). This review opens
+no one-way door: each P1 change is two-way, and each P2 change is a two-way addition or
+documentation change that may follow 0.1.0.
 
 ## Goal
 
