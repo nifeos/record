@@ -1,6 +1,8 @@
 ---
-status: PARTIAL
+status: BUILT
 raised: 2026-12-27
+built: 2026-12-27
+delivered_by: partsfoundry/ethernet_physical_layer_device#26
 milestone_dependencies: 1129, 1201
 decision_dependencies: 329
 machine_requirements: none
@@ -25,14 +27,14 @@ The verdict of the combine question is that the crate stays standalone. Only thi
 
 ## Finding status
 
-- P1-1, the package ships repository files and the manifest lacks its documentation link: Open.
-- P1-2, the crate page and public items lack examples: Open.
-- P2-1, the crate does not re-export `ethernet_link_state`: Open.
-- P2-2, the decode cannot be called on registers a caller already read: Open.
-- P2-3, no soft reset, PHY probe or autonegotiation advertisement helper: Open.
-- P2-4, a 0.x dependency appears in the public interface: Open.
-- P2-5, the crate has no optional `defmt` formatting: Open.
-- P2-6, the register values and `PhysicalLayerDeviceId` have no integer conversion: Open.
+- P1-1, the package ships repository files and the manifest lacks its documentation link: Done, partsfoundry/ethernet_physical_layer_device#26.
+- P1-2, the crate page and public items lack examples: Done, partsfoundry/ethernet_physical_layer_device#26.
+- P2-1, the crate does not re-export `ethernet_link_state`: Will not fix (ruled 2026-12-27), provisional: an addition after 0.1.0.
+- P2-2, the decode cannot be called on registers a caller already read: Will not fix (ruled 2026-12-27), provisional: an addition after 0.1.0.
+- P2-3, no soft reset, PHY probe or autonegotiation advertisement helper: Will not fix (ruled 2026-12-27), provisional: an addition after 0.1.0.
+- P2-4, a 0.x dependency appears in the public interface: Will not fix (ruled 2026-12-27), provisional: the 1.0 rule holds it until 1.0.
+- P2-5, the crate has no optional `defmt` formatting: Will not fix (ruled 2026-12-27), provisional: an addition after 0.1.0.
+- P2-6, the register values and `PhysicalLayerDeviceId` have no integer conversion: Will not fix (ruled 2026-12-27), provisional: an addition after 0.1.0.
 
 ## Open decisions
 
@@ -107,14 +109,16 @@ The crate and package name `ethernet_physical_layer_device` stands ratified on 2
 
 ## Follow-on
 
-- **Outstanding.** P1-1 and P1-2, which land before the first release, the P2 items that may follow 0.1.0, and the names round.
-- **Outstanding.** The `documentation` key, which the pull request of step 16 adds, since docs.rs has no page before the first publish.
+- **Done.** P1-1 and P1-2, which land before the first release, in partsfoundry/ethernet_physical_layer_device#26.
+- **Recorded.** The P2 items wait past 0.1.0: P2-1 to P2-3, P2-5 and P2-6 are additions, and P2-4 is held by the 1.0 rule.
+- **Recorded.** The names round rules the provisional register names under condition 2 of [the first-publish appendix](1201-shared-network-driver-pieces/ethernet-physical-layer-device-first-publish.md).
+- **Recorded.** The `documentation` key, which the pull request of step 16 adds (`notes/crate-move.md`), since docs.rs has no page before the first publish.
 - **Recorded.** P1-1, P1-2 and P2-1 to P2-6 are two-way changes. No break needs an architect under [the documentation standard](../tenets/documentation-standard.md#a-break-needs-an-architect).
-- **Recorded.** [The first-publish appendix](1201-shared-network-driver-pieces/ethernet-physical-layer-device-first-publish.md) records condition 3 open with this block as its source, and 5c met.
+- **Recorded.** [The first-publish appendix](1201-shared-network-driver-pieces/ethernet-physical-layer-device-first-publish.md) records condition 3 met with this block as its source, and 5c met.
 
 ## Done when
 
-The review closes once P1-1 and P1-2 read Done or Will not fix, the names round rules the provisional register names, and `script/review-status` lists BUILT.
+P1-1 and P1-2 read Done or Will not fix, and `script/review-status` lists BUILT. The names round rules the provisional register names under condition 2 of [the first-publish appendix](1201-shared-network-driver-pieces/ethernet-physical-layer-device-first-publish.md).
 
 ## BUGS
 
