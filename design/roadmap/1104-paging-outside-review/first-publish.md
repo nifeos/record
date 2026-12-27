@@ -24,7 +24,7 @@ An appendix to [the milestone](../1104-paging-outside-review.md). It lists the f
 
 ## The mutation run
 
-The last full mutation run is green: run [52034166942](https://github.com/partsfoundry/page_tables/actions/runs/52034166942) recorded `full 1107ba28734e5f4b6fbaa6c2605b4542bdb3f00260d71b8ced544944ec4f89fd` on `main` at `c990696` on 2026-12-27 (UTC). Run [52131610061](https://github.com/partsfoundry/page_tables/actions/runs/52131610061) at `6832f25` was deferred and tested nothing. Run [52181580507](https://github.com/partsfoundry/page_tables/actions/runs/52181580507) at `6832f25` recorded `unchanged 1107ba28734e5f4b6fbaa6c2605b4542bdb3f00260d71b8ced544944ec4f89fd since run 52034166942`, because only `.github/` changed since `c990696` and the fingerprint excludes it. The mutation run is no soak end condition.
+The last full mutation run is green: run [52034166942](https://github.com/partsfoundry/page_tables/actions/runs/52034166942) recorded `full 1107ba28734e5f4b6fbaa6c2605b4542bdb3f00260d71b8ced544944ec4f89fd` on `main` at `c990696` on 2026-12-27 (UTC). Run [52131610061](https://github.com/partsfoundry/page_tables/actions/runs/52131610061) at `6832f25` started outside the 08:00-13:00 UTC window, so it tested nothing. Run [52181580507](https://github.com/partsfoundry/page_tables/actions/runs/52181580507) at `6832f25` recorded `unchanged 1107ba28734e5f4b6fbaa6c2605b4542bdb3f00260d71b8ced544944ec4f89fd since run 52034166942`, because only `.github/` changed since `c990696` and the fingerprint excludes it. The mutation run is no soak end condition.
 
 ## What holds the publish
 
