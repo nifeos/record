@@ -70,9 +70,9 @@ confirmation that keeps it or a failure that reverts to the running one.
 4. The chooser tries the slot and the update confirms. `boot_slot` marks the staged slot with
    one try. A boot that reaches the shell confirms it; a boot that exhausts its tries reverts to
    the other slot, as 525 already does.
-5. The first update is the base nife ships. Basalt publishes the system manifest with the
-   packages, so a machine updates from any pinned release to any later one without rebuilding the
-   tree. This is what 607 promised.
+5. The first update is the base nife ships. Milestone 1338 (basalt publishes an installable
+   system) publishes the system manifest with the packages, so a machine updates from any pinned
+   release to any later one without rebuilding the tree. This is what 607 promised.
 
 ## What it does not propose
 
@@ -181,8 +181,8 @@ slot. Every new name here is provisional.
   progenitor package is not listed.
 - **Outstanding.** Part 4: the slot becomes a version 2 header naming members, the kernel, the
   composed archive and the system manifest (ruled 2026-10-31 UTC; the version 1 header stays
-  readable). The chooser loads the kernel and archive itself. Basalt
-  publishes the kernel as a package, which is interim. Milestones 695 (the kernel takes two digests
+  readable). The chooser loads the kernel and archive itself. Milestone 1338 (basalt publishes an
+  installable system) publishes the kernel package, which is interim. Milestones 695 (the kernel takes two digests
   from the loader) and 697 (the trust root leaves the kernel binary) are milestone 607 item 6,
   launched in parallel. They end the kernel's dependence on the base, and the package goes when
   they land. The reasoning and the prior art are in

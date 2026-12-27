@@ -257,8 +257,9 @@ eventually lands on the deepest frame of the deepest thread. Six pages leave abo
 measured worst case, at a cost of two more frames per live thread. The high-water gate in
 `stack.rs` still alarms well before the guard.
 
-Stacks live in their own virtual area, far above the direct map, so a stack address can never
-collide with the virtual name of a physical page. The area is each architecture's
+Kernel thread stacks live in their own virtual area: the top gigabyte on aarch64, and root index
+510 on riscv64. No direct-map address overlaps the stacks, RAM crossing physical 64 GiB maps
+normally, and boot refuses RAM in the reserved gigabyte. The area is each architecture's
 `arch::mmu::THREAD_STACK_AREA`, because on `x86_64` the kernel base already carries the bit a
 portable computation would have set, and every stack would have landed on the kernel image.
 

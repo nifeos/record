@@ -63,7 +63,8 @@ The TH1520 is not.
    dtsi.
 2. Built: a device window. Physical `0xff_c000_0000..0x100_0000_0000` appears at root index 511
    and `phys_to_virt` is piecewise (`arch/riscv64/mmu.rs`, `DEVICE_WINDOW_PA`). The direct map is
-   capped at 255 GiB, and RAM past the cap panics rather than aliasing. Const-asserted.
+   capped at 254 GiB, and the device window keeps the top gigabyte. RAM past the cap panics rather
+   than aliasing. Const-asserted.
 3. Built: a per-machine early console under the `board_th1520` feature (implies `board`; name
    provisional). The address was written three times and now lives once, in
    `arch/riscv64/machine.rs`.

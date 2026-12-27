@@ -18,7 +18,7 @@ kind.
 | boot | the linker symbol `__stack_guard`, below the stack core 0 runs the test suite on |
 | secondary | an offset into the `.bss` array of secondary stacks (`smp.rs`) |
 | interrupt | the low page of a core's slot in `.interrupt_stacks` ([interrupt-stack.md](interrupt-stack.md)) |
-| thread | the bottom page of a slot in the virtual stack area 64 GiB up (`thread::STACK_AREA`) |
+| thread | the bottom page of a slot in the stack area at the top gigabyte on aarch64 and root index 510 on riscv64 (`thread::STACK_AREA`) |
 
 A thread stack is reported by slot index, not by `ThreadId`. Turning a slot back into a thread
 needs the scheduler lock, and the fault handler may not take one. The lookup takes no lock and

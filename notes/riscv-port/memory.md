@@ -12,8 +12,10 @@ design is [notes/riscv-tlb-shootdown.md](../riscv-tlb-shootdown.md).
 
 The kernel lives in the Sv39 high half, `KERNEL_VA_BASE = 0xffff_ffc0_0000_0000` (bits 63:38 all
 one). It is chosen like aarch64's base, so `VA = PA | KERNEL_VA_BASE` is exact and a kernel address
-shares its physical address's page-table indices. Kernel thread stacks live 64 GiB up, far above
-the direct map, so a stack address never collides with a physical address's virtual name.
+shares its physical address's page-table indices. Kernel thread stacks live in root index 510, the
+gigabyte `0xffff_ffff_8000_0000..0xffff_ffff_c000_0000` below the device window. The direct map ends
+at 254 GiB, so no direct-map address overlaps the stacks. RAM crossing physical 64 GiB maps
+normally, and boot refuses RAM past the direct-map limit.
 
 `boot.s` turns paging on with a coarse boot table and jumps to the high half. `mmu::initialize` then
 builds the fine W^X tables and switches `satp` to them. The fine tables map the same kernel
@@ -42,17 +44,18 @@ Under Sv39 the high half is 256 GiB, so `pa + KERNEL_VA_BASE` can name only the 
 physical space. The T-Head TH1520 puts every peripheral at `0xff_d800_0000` and up, 1 TiB up. So
 the kernel names one fixed gigabyte rather than growing a device allocator like Linux's `ioremap`:
 physical `0xff_c000_0000..0x100_0000_0000` appears at `0xffff_ffff_c000_0000`, root index 511.
-The direct map is capped at 255 GiB (`DIRECT_MAP_LIMIT`) so the two cannot meet. Devices in the
-window are mapped page by page exactly as low ones are; the window decides only where they are
-named. A machine with devices in two distant gigabytes would need a different answer.
+The direct map is capped at 254 GiB (`DIRECT_MAP_LIMIT`), one gigabyte below the device window,
+because the stack area occupies the gigabyte between them. Devices in the window are mapped page by
+page exactly as low ones are; the window decides only where they are named. A machine with devices
+in two distant gigabytes would need a different answer.
 
 `phys_to_virt` is one branchless formula for both, because it is inlined all over the IPC fast
 path, and a compare and branch measured +122 bytes on `ipc_call_reply`. The window's physical base
 is 255 GiB modulo 256 GiB, exactly where its virtual base sits above `KERNEL_VA_BASE`. So keeping
-the low 38 bits and OR-ing in the high half maps RAM below 255 GiB to `pa + KERNEL_VA_BASE`, and
+the low 38 bits and OR-ing in the high half maps RAM below 254 GiB to `pa + KERNEL_VA_BASE`, and
 the window to its own virtual base.
 
-That formula rests on every address handed to it being below 255 GiB or inside the window; any
+That formula rests on every address handed to it being below 254 GiB or inside the window; any
 other silently aliases another frame. It is checked where there is no cost per call.
 `refuse_unnameable_ram` runs first in `init` and panics on RAM reaching the limit, and
 `direct_map` asserts every device range. The boot table maps only low gigabytes, so before that
