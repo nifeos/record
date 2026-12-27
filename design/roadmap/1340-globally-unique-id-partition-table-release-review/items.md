@@ -73,28 +73,41 @@ buffer under one entry, one that is not a whole number of 128-byte entries and o
 than `u32::MAX` entries. `TableOverlapsUsable` answers for several causes. A zero block count
 reaches it in `parse_backup`. Address arithmetic that overflows reaches it in `parse_backup` and
 `checked`. So do a primary entry array at or below LBA 1, a primary table that intrudes on the
-usable range, and a usable range that reaches the backup array or header. A disk with fewer blocks
-than the backup array and header need reaches it too. `NameTooLong` answers for an input name over 36 UTF-16 units
-in `with_name` and for an output buffer too small in `name_utf8`. `gpt_disk_types` and `gptman`
+usable range, a usable range that reaches the backup array, and a backup array that runs into the
+backup header. The usable range reaches the backup array where `checked` refuses
+`last_usable_logical_block_address >= block_count - backup_reserved`, and where `parse_backup`
+refuses `entry_array_logical_block_address <= last_usable_logical_block_address`; both name one
+cause. `parse_backup` refuses the backup array that runs into the backup header where
+`array_end > backup.my_logical_block_address`. A disk with fewer blocks than the backup array and
+header need reaches it too. `NameTooLong` answers for an input name over 36 UTF-16 units in
+`with_name` and for an output buffer too small in `name_utf8`. `gpt_disk_types` and `gptman`
 each give a distinct error variant or error type to a distinct cause. Change: split each cause
 onto its own variant, with named fields holding its values. Split block size into too small, too
 large and not a power of two. Split header size into too small and past the block. Split entry
 bytes into too small and not a multiple of 8. Split entry count into zero and overflow. Split
 entry-array shape into too short, not a whole entry and too many entries. Split the table causes
 into zero block count, address overflow, entry array at or below LBA 1, primary table overlap,
-usable range reaching the backup table, disk shorter than the backup and backup table overlap.
-Give the short name buffer its own variant. Rule 6 of §329 asks a refusal with a position for its
-byte offset, so `PartitionRange`, `PartitionOutsideUsable` and `PartitionsOverlap` each gain a named
-`offset` field beside the entry index. For an overlap it is the offset of the second entry. `Revision(u32)` has one cause and holds a raw value
-in a tuple variant, so it becomes `Revision { found: u32 }`. Door: settled by §329 rule 5
-(recorded as D4). Effort: S.
+usable range reaching the backup array, and disk shorter than the backup. A backup array that
+runs into the backup header gets its own variant. Rule 8 of §329 splits an enum when its entry
+points share no variant. `Entry::with_name` and `Entry::name_utf8` share no variant with the
+table's entry points. Give them a new `#[non_exhaustive]` `EntryNameError` with the same traits as
+`Error`, `Display` and `core::error::Error`, and one unit variant each: `NameTooLong` for
+`with_name` and `NameBufferTooSmall` for `name_utf8`, in place of `Error::NameTooLong`.
+`PartitionTable::check_disk_size` returns only `DiskSize`, which no other entry point returns.
+Give it a new `#[non_exhaustive]` struct `DiskSizeError` with `header: u64` and `device: u64`
+fields, the same traits, `Display` and `core::error::Error`, in place of `Error::DiskSize`. Rule 6
+of §329 asks a refusal with a position for its byte offset, so `PartitionRange`,
+`PartitionOutsideUsable` and `PartitionsOverlap` each gain a named `offset` field beside the entry
+index. For an overlap it is the offset of the second entry. `Revision(u32)` has one cause and
+holds a raw value in a tuple variant, so it becomes `Revision { found: u32 }`. Door: settled by
+§329 rules 5, 6 and 8 (recorded as D4). Effort: S.
 
 ### P0-5. Named-field variants of `Error` are exhaustive
 
 Verified in source.
 `Error` is `#[non_exhaustive]`, but none of its named-field variants is: `HeaderCrc`,
-`EntryArrayLen`, `EntryArrayShape`, `EntryArrayCrc`, `NotPrimary`, `NotBackup`, `DiskSize`,
-`UsableRange`, `PartitionRange`, `PartitionOutsideUsable`, `PartitionsOverlap`, `DiskTooSmall` and
+`EntryArrayLen`, `EntryArrayShape`, `EntryArrayCrc`, `NotPrimary`, `NotBackup`, `UsableRange`,
+`PartitionRange`, `PartitionOutsideUsable`, `PartitionsOverlap`, `DiskTooSmall` and
 `TooManyPartitions`. Rule 4 of §329 makes each variant with named fields `#[non_exhaustive]` too,
 so a later field does not break a caller that matches or builds it. The same applies to every named
 field variant P0-4 adds. Change: add `#[non_exhaustive]` to each named-field variant. Door: settled
@@ -115,6 +128,29 @@ block size and returns `BufferTooSmall`. `hadris-part` gives a mismatched block 
 the five table methods, with a new `Error` variant that names the table's size and the block's,
 and list it under `# Errors`. Door: settled by the documentation standard, "A close call takes the
 stricter option" (recorded as D5). Effort: S.
+
+### P0-7. Three public names changed after ratification; one breaks the units rule
+
+Verified in source and the package.
+`Span::buffer_size_bytes` carries `Name: provisional, minted 2026-12-09 (UTC)` in `src/span.rs`.
+The commit `nifeos/nife@f630ab119e` (2026-12-09 UTC, nifeos/nife#4637) renamed `Header::entry_bytes`
+to `Header::entry_size_bytes` and `PartitionTable::block_bytes` to `PartitionTable::block_size_bytes`,
+with `create`'s `block_bytes` parameter alike. Their `Name:` blocks still read
+`ratified 2026-11-20` in `src/header.rs` and `src/table.rs`. The cleared package
+[`notes/crate-reviews/globally-unique-id-partition-table.md`](../../notes/crate-reviews/globally-unique-id-partition-table.md)
+ratified the earlier spellings on 2026-11-20 (UTC), in rows 6 and 7 of its name table, and no ruling
+names the new spellings. [The naming guide](../naming.md#units) says a logical block is
+`logical_block_size_bytes` everywhere and puts a quantity word before `_bytes`.
+`Span::buffer_size_bytes` and `Header::entry_size_bytes` comply. `PartitionTable::block_size_bytes`
+breaks the first rule, as the method's own documentation ("the logical block size") shows.
+`non_volatile_memory_express` made the same rename. The package's name table covers the public
+names that carry no `Name:` block, among them `Span`, `Header`, `Entry`, `DEFAULT_ENTRY_COUNT` and
+`is_block_size_ok`. Change: hold all three names for the names round of D8, and mark the two stale
+`Name:` blocks provisional. Recommend keeping `Span::buffer_size_bytes` and
+`Header::entry_size_bytes`, and renaming `PartitionTable::block_size_bytes` to
+`logical_block_size_bytes`, with `create`'s parameter renamed alike. The rename changes a public
+item 0.1.0 would freeze, so this is a P0 item and waits for the ruling of D8 before it lands. Door:
+one-way naming (D8). Effort: XS.
 
 ## P1: before the first release
 
@@ -175,11 +211,3 @@ so `BackupMismatch` becomes `BackupMismatchError`, provisional for D8. Each of i
 a full statement, such as `the backup header has a different FirstUsableLBA`. Door: settled by
 §329 rules 2, 3 and 10 (recorded as D7). Effort: XS.
 
-### P1-5. One public name is provisional
-
-Verified in the source and the package.
-`Span::buffer_size_bytes` carries `Name: provisional, minted 2026-12-09 (UTC)` in `src/span.rs`.
-Every other public name carries a ratified `Name:` block or the record's 2026-12-03 name ruling for
-the crate. The 2026-12-09 (UTC) naming rule puts a quantity word before `_bytes`, and the spelling
-complies. Change: hold the names round of D8; the review recommends keeping the spelling. Door:
-one-way naming (D8). Effort: XS.

@@ -20,8 +20,8 @@ package
 [`notes/crate-reviews/globally-unique-id-partition-table.md`](../../notes/crate-reviews/globally-unique-id-partition-table.md).
 The package, the decoded total functions, the mixed-endian GUID rule, the inclusive last LBA, the
 backup parser and the seventeen Kani harnesses stay closed. The review reopens the public fields of
-`Header`, `Entry` and `Span`, the refusals that answer `Option`, the error enum's shape, the block
-size a table's write methods check, and one provisional name.
+`Header`, `Entry` and `Span`, the refusals that answer `Option`, the error enum's shape and its
+rule 8 splits, the block size a table's write methods check, and three unratified public names.
 
 Reuse: the prior-art table below, the comparison with the three leading crates, and milestone
 1093's outside-Rust reading.
@@ -47,11 +47,11 @@ Each line reads against `main` at `dcf6916`.
 - P0-4, `Error` folds distinct causes into one variant: Open.
 - P0-5, named-field variants of `Error` are exhaustive: Open.
 - P0-6, table writes and checks accept a block of another size: Open.
+- P0-7, three public names changed after ratification; one breaks the units rule: Open.
 - P1-1, the value types derive no `Hash`: Open.
 - P1-2, the documentation lacks examples and `# Errors` sections: Open.
 - P1-3, the package ships repository files and names no documentation URL: Open.
 - P1-4, the wrapped errors are not chained: Open.
-- P1-5, one public name is provisional: Open.
 - P2-1, no public item is `#[must_use]`: Open.
 - P2-2, block addresses and block sizes are bare values: Open.
 - P2-3, four named GUID types have no public constant: Open.
@@ -163,9 +163,10 @@ forces.
   library crates) rule 1: `Result` with an error
   enum, `#[non_exhaustive]` and one variant per cause. The names `SpanError`, `EntryRangeError` and
   their variants are provisional for D8.
-- D4, the `Error` variants and their attributes (P0-4, P0-5). Ruled by §329 rules 4 and 5: one
-  variant per cause, named fields, and `#[non_exhaustive]` on every named-field variant. The new
-  variant names are provisional for D8.
+- D4, the `Error` variants, their attributes and the splits (P0-4, P0-5). Ruled by §329 rules 4, 5
+  and 8: one variant per cause, named fields, `#[non_exhaustive]` on every named-field variant, and
+  a separate error type where entry points share no variant. The new type and variant names are
+  provisional for D8.
 - D5, the block-size refusal on the table methods (P0-6). Ruled by the documentation standard, "A
   close call takes the stricter option": refuse the mismatched block. "A break needs an architect"
   records that while a crate is unpublished, refusing mistaken input is a fix and not a break.
@@ -176,18 +177,23 @@ forces.
 - D7, the error chain (P1-4). Ruled by §329 rules 2, 3 and 10: `BackupMismatch` implements
   `core::error::Error` as `BackupMismatchError`, and `Error::source` returns the wrapped error that
   `Display` leaves out.
-- D8, the names (P1-5 and the names the findings add). Open. Recommend keeping
-  `Span::buffer_size_bytes` and the accessor spellings, and ratifying the names in
+- D8, the names (P0-7 and the names the findings add). Open. Recommend keeping
+  `Span::buffer_size_bytes` and `Header::entry_size_bytes`, renaming
+  `PartitionTable::block_size_bytes` and `create`'s parameter to `logical_block_size_bytes`,
+  keeping the accessor spellings, and ratifying the names in
   [the appendix](1340-globally-unique-id-partition-table-release-review/provisional-names.md) at
   the names round. B renames any the architect refuses.
 
 ## Names
 
 The crate name of 2026-12-03 (UTC), the names the architect ratified on 2026-11-20 (UTC) and the
-ruling of 2026-12-26 (UTC) that named `MasterBootRecordError` stand. One public name built later is
-provisional: `Span::buffer_size_bytes`, which P1-5 and D8 hold for the names round.
+ruling of 2026-12-26 (UTC) that named `MasterBootRecordError` stand. Three public names the crate
+changed on 2026-12-09 (UTC) are provisional under P0-7: `Span::buffer_size_bytes`,
+`Header::entry_size_bytes`, and `PartitionTable::block_size_bytes`, with `create`'s parameter of
+the same name. The last breaks the units rule, and D8 recommends `logical_block_size_bytes` for
+both.
 [The appendix](1340-globally-unique-id-partition-table-release-review/provisional-names.md) lists
-that name and the names this review adds.
+those names and the names this review adds.
 
 ## Evidence for the shared decisions
 
@@ -205,8 +211,8 @@ this crate's evidence for each shared decision of milestone 1129.
   0.1.0.
 - **Recorded.** The first-publish appendix
   [1093](1093-globally-unique-id-partition-table-outside-review/first-publish.md) records condition
-  3 open with this block as its source, condition 2 open on the provisional name and the names the
-  findings add, and condition 4 open on the empty tag and the open P0 findings.
+  3 open with this block as its source and condition 2 open on the three names of 2026-12-09 and
+  the new names. Condition 4 stays open on the empty tag and the open P0 findings.
 
 ## Done when
 
@@ -228,6 +234,6 @@ the names round ratifies its new names, and `script/review-status` lists BUILT.
 The release review of `globally_unique_id_partition_table` against `gpt` 4.1.0, `gptman` 3.1.1,
 `hadris-part` 3.0.0-rc.5, `gpt_disk_types` 0.16.1, `gpt_disk_io` 0.17.0, `uguid` 2.2.1, `mbrman`
 0.7.0 and `uuid` 1.30.0. It finds that the crate stays standalone: it parses, checks and builds a
-GPT from the caller's bytes with no allocation, no I/O, no `unsafe` and seventeen Kani proofs. Six
-P0 items and five P1 items come before 0.1.0, and four P2 items may follow; D2, D6 and D8 wait for
-the architect.
+GPT from the caller's bytes with no allocation, no I/O, no `unsafe` and seventeen Kani proofs.
+Seven P0 items and four P1 items come before 0.1.0, and four P2 items may follow; D2, D6 and D8
+wait for the architect.

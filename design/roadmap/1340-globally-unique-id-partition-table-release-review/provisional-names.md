@@ -4,13 +4,21 @@ An appendix to [the milestone](../1340-globally-unique-id-partition-table-releas
 lists the names the review holds for the names round or adds as provisional.
 
 [The block](../1340-globally-unique-id-partition-table-release-review.md#names) says which names
-stand. One public name is not yet ratified:
+stand. Three public names the crate built on 2026-12-09 (UTC) await ratification (P0-7):
 
-- `Span::buffer_size_bytes` (P1-5), which carries `Name: provisional, minted 2026-12-09 (UTC)` in
+- `Span::buffer_size_bytes`, which carries `Name: provisional, minted 2026-12-09 (UTC)` in
   `src/span.rs`. The spelling follows the 2026-12-09 naming rule, and D8 recommends keeping it.
+- `Header::entry_size_bytes`, renamed from the ratified `Header::entry_bytes` on 2026-12-09 (UTC),
+  with its `Name:` block still reading ratified. The spelling follows the 2026-12-09 naming rule,
+  and D8 recommends keeping it.
+- `PartitionTable::block_size_bytes`, and `create`'s parameter of the same name, renamed from the
+  ratified `block_bytes` on 2026-12-09 (UTC), with the `Name:` block still reading ratified. The
+  name breaks the units rule in [the naming guide](../naming.md#units) ("A logical block is
+  `logical_block_size_bytes` everywhere"), and D8 recommends `logical_block_size_bytes` for both in
+  its place.
 
-The accessors P0-1 and P0-2 add reuse the ratified field spellings, and only their use as accessors
-is new:
+The accessors P0-1 and P0-2 add take the field spellings, and only their use as accessors is new.
+`entry_size_bytes()` is the unratified spelling of P0-7; the rest reuse ratified spellings:
 
 - `Header`: `my_logical_block_address()`, `alternate_logical_block_address()`,
   `first_usable_logical_block_address()`, `last_usable_logical_block_address()`, `disk_guid()`,
@@ -30,8 +38,11 @@ The refusals P0-3 move to errors add two error types and their variants, provisi
   `OffsetPastUsize`, `BufferOverflow` and `BufferTooLarge`.
 - `EntryRangeError`: `EndsBeforeStart` and `SizeOverflow`.
 
-The splits of P0-4 and the refusal of P0-6 add these variants, provisional for D8:
+The splits of P0-4 and the refusal of P0-6 add these error types and variants, provisional for D8:
 
+- `EntryNameError`, with `NameTooLong` and `NameBufferTooSmall`, in place of `Error::NameTooLong`.
+- `DiskSizeError`, a `#[non_exhaustive]` struct with `header: u64` and `device: u64`, in place of
+  `Error::DiskSize`.
 - In place of `Error::BlockSize`: `BlockSizeTooSmall`, `BlockSizeTooLarge` and
   `BlockSizeNotPowerOfTwo`.
 - In place of `Error::Revision(u32)`: `Revision { found: u32 }`.
@@ -42,8 +53,7 @@ The splits of P0-4 and the refusal of P0-6 add these variants, provisional for D
   `EntryArrayTooManyEntries`.
 - In place of `Error::TableOverlapsUsable`: `ZeroBlockCount`, `AddressOverflow`,
   `EntryArrayAtOrBelowHeader`, `PrimaryTableOverlapsUsable`, `UsableRangeReachesBackup`,
-  `DiskShorterThanBackup` and `BackupTableOverlapsUsable`.
-- Beside `Error::NameTooLong`: `NameBufferTooSmall`.
+  `DiskShorterThanBackup` and `BackupArrayOverlapsHeader`.
 - From P0-6: `BlockSizeMismatch`.
 - From P0-4: the `offset` field on `PartitionRange`, `PartitionOutsideUsable` and `PartitionsOverlap`.
 

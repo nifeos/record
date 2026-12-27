@@ -17,10 +17,11 @@ own variant, mark named-field variants `#[non_exhaustive]`, turn the `Option` re
 `Result` with error types that carry each cause, and chain the wrapped errors through `source`.
 Comparators: `gptman` has one `#[non_exhaustive]` `Error` with `Display` and `std::error::Error`.
 `gpt` has `GptError` and `HeaderError`. `gpt_disk_types` has several error enums with `Display` and
-`core::error::Error`; `hadris-part` keeps a private `TableError` with a `Detail` enum. `uguid`
-gives its parse error the failing byte index. One `Error` covers the crate's shared table entry
-points under rule 8; `Span` and `Entry` get the separate error types their causes share with no
-table entry point.
+`core::error::Error`; `hadris-part` has a public `TableError` with private fields and a public
+`Detail` enum. `uguid` gives its parse error the failing byte index. One `Error` covers the crate's
+shared table entry points under rule 8; `Span`, `Entry::blocks`, the two name functions
+(`EntryNameError`) and `PartitionTable::check_disk_size` (`DiskSizeError`) get separate error types,
+because their causes share no variant with a table entry point.
 
 ## DMA regions
 

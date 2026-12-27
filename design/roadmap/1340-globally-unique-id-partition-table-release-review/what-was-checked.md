@@ -43,8 +43,8 @@ mutation run and the weekly run.
   and is `#[non_exhaustive]`.
 - `hadris-part` 3.0.0-rc.5, for its shape: `src/lib.rs`, `src/gpt_table.rs`, `src/partition.rs`,
   `src/raw.rs` and `src/error.rs`. Its `Gpt` and write paths need `alloc`, its `GptEntry` fields
-  are private behind accessors, its `RawGptHeader` fields are public byte arrays, and its
-  `TableError` carries a private `Detail` enum.
+  are private behind accessors, its `RawGptHeader` fields are public byte arrays, and its public
+  `TableError` has private fields and a public `Detail` enum.
 - `gpt_disk_types` 0.16.1, for its shape: `src/lib.rs`, `src/header.rs`, `src/partition_entry.rs`,
   `src/partition_array.rs`, `src/block.rs` and `src/mbr.rs`. It is `no_std` with `bytemuck` and
   `std` features, re-exports `uguid`, `ucs2` and `crc`, types `Lba`, `LbaLe` and `BlockSize`, keeps
@@ -79,10 +79,10 @@ mutation run and the weekly run.
    `gptman` derives `Display` and `std::error::Error` on a `#[non_exhaustive]` enum with distinct
    variants. `gpt` has `GptError` and `HeaderError`, both `Display` and `std::error::Error`.
    `gpt_disk_types` has several small error enums with `Display` and `core::error::Error`, some
-   without `#[non_exhaustive]`. `hadris-part` returns a `TableError` that keeps its fields private
-   and holds a `Detail` code enum. `uguid` returns a three-variant `GuidFromStrError` with the
-   failing byte index. `gpt_disk_types` and `hadris-part` return `Result` where this crate's
-   `Span` and `Entry::blocks` return `Option` (P0-3).
+   without `#[non_exhaustive]`. `hadris-part` returns a public `TableError` with private fields and
+   a public `Detail` enum. `uguid` returns a three-variant `GuidFromStrError` with the
+   failing byte index. `gptman` and `hadris-part` return `Result` where this crate's `Span` and
+   `Entry::blocks` return `Option` (P0-3).
 3. `no_std` and `alloc`: this crate is `#![no_std]`, sets `#![forbid(unsafe_code)]`, uses no
    allocator and declares no feature; its two dependencies work without `std`. `gpt` and `gptman`
    require `std` and own heap collections. `hadris-part` is `no_std`, but `Gpt`, `Disk` and the
