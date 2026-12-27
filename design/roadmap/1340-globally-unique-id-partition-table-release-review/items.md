@@ -135,7 +135,7 @@ the five table methods, with a new `Error` variant that names the table's size a
 and list it under `# Errors`. Door: settled by the documentation standard, "A close call takes the
 stricter option" (recorded as D5). Effort: S.
 
-### P0-7. Three public names changed after ratification; one breaks the units rule
+### P0-7. Eleven public names wait on the names round under the units rule
 
 Verified in source and the package.
 `Span::buffer_size_bytes` carries `Name: provisional, minted 2026-12-09 (UTC)` in `src/span.rs`.
@@ -148,15 +148,26 @@ ratified the earlier spellings on 2026-11-20 (UTC), in rows 6 and 7 of its name 
 names the new spellings. [The naming guide](../../naming.md#units) says a logical block is
 `logical_block_size_bytes` everywhere and puts a quantity word before `_bytes`.
 `Span::buffer_size_bytes` and `Header::entry_size_bytes` comply. `PartitionTable::block_size_bytes`
-breaks the first rule, as the method's own documentation ("the logical block size") shows.
-`non_volatile_memory_express` made the same rename. The package's name table covers the public
-names that carry no `Name:` block, among them `Span`, `Header`, `Entry`, `DEFAULT_ENTRY_COUNT` and
-`is_block_size_ok`. Change: hold all three names for the names round of D8, and mark the two stale
-`Name:` blocks provisional. Recommend keeping `Span::buffer_size_bytes` and
-`Header::entry_size_bytes`, and renaming `PartitionTable::block_size_bytes` to
-`logical_block_size_bytes`, with `create`'s parameter renamed alike. The rename changes a public
-item 0.1.0 would freeze, so this is a P0 item and waits for the ruling of D8 before it lands. Door:
-one-way naming (D8). Effort: XS.
+breaks the logical-block rule, as the method's own documentation ("the logical block size") shows.
+`non_volatile_memory_express` made the same rename.
+The units rule also reopens eight names the package ratified on 2026-11-20 (UTC) before that rule.
+They are `Error::EntryArrayLen`, the fields `need` and `have` of `EntryArrayLen`, the field `have`
+of `EntryArrayShape`, the field `need` of `Error::DiskTooSmall`, the parameters `byte_offset` and
+`len` of `Span::covering`, and the parameter `len` of `is_block_size_ok`. `DiskTooSmall::need`
+counts blocks, so it takes a block noun and no byte unit. `EntryArrayLen` also breaks the rule for
+a length name. P0-4 adds `EntryArrayTooShort` for a `create` buffer under one entry, which a
+reader would confuse with `EntryArrayLen` for a `parse` buffer that is too short.
+[The names appendix](provisional-names.md) gives each of the eight names and its replacement.
+A parameter name is no part of a Rust signature; the variant fields are what 0.1.0 freezes.
+The accessor `Span::offset()` of P0-2 keeps its spelling, because §329 rule 6 names a byte offset
+`offset`.
+Change: hold all eleven names for the names round of D8, and mark the two stale `Name:` blocks
+provisional. Recommend keeping `Span::buffer_size_bytes` and `Header::entry_size_bytes`, and
+renaming `PartitionTable::block_size_bytes` to `logical_block_size_bytes`, with `create`'s
+parameter renamed alike. Recommend the eight replacements in
+[the names appendix](provisional-names.md), which are provisional for D8. The renames change
+public items 0.1.0 would freeze, so this is a P0 item and waits for the ruling of D8 before it
+lands. Door: one-way naming (D8). Effort: XS.
 
 ## P1: before the first release
 

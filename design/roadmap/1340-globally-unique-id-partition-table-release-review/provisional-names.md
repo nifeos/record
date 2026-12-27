@@ -4,7 +4,8 @@ An appendix to [the milestone](../1340-globally-unique-id-partition-table-releas
 lists the names the review holds for the names round or adds as provisional.
 
 [The block](../1340-globally-unique-id-partition-table-release-review.md#names) says which names
-stand. Three public names the crate built on 2026-12-09 (UTC) await ratification (P0-7):
+stand. Eleven public names await the names round (P0-7). Three are names the crate built on
+2026-12-09 (UTC):
 
 - `Span::buffer_size_bytes`, which carries `Name: provisional, minted 2026-12-09 (UTC)` in
   `src/span.rs`. The spelling follows the 2026-12-09 naming rule, and D8 recommends keeping it.
@@ -21,8 +22,21 @@ The parameter `transfer_size_bytes` of `Span::covering` and `Span::buffer_size_b
 of the ratified `transfer_bytes` on 2026-12-09 (UTC); it follows the units rule, and D8 recommends
 keeping it.
 
+Eight ratified names predate the units rule and wait on the names round too. Each replacement
+below is provisional for D8:
+
+- `EntryArrayTruncated` and its fields `needed_bytes` and `supplied_length_bytes`, in place of
+  `Error::EntryArrayLen { need, have }`.
+- `supplied_length_bytes`, in place of the `have` field of `Error::EntryArrayShape`.
+- `needed_blocks`, in place of the `need` field of `Error::DiskTooSmall`.
+- `offset_bytes`, in place of the `byte_offset` parameter of `Span::covering`.
+- `length_bytes`, in place of the `len` parameter of `Span::covering`.
+- `logical_block_size_bytes`, in place of the `len` parameter of `is_block_size_ok`.
+
 The accessors P0-1 and P0-2 add take the field spellings, and only their use as accessors is new.
-`entry_size_bytes()` is the unratified spelling of P0-7; the rest reuse ratified spellings:
+`entry_size_bytes()` is the unratified spelling of P0-7; the rest reuse ratified spellings.
+`Span::offset()` keeps its spelling under rule 6 of §329 (one error convention for the library
+crates).
 
 - `Header`: `my_logical_block_address()`, `alternate_logical_block_address()`,
   `first_usable_logical_block_address()`, `last_usable_logical_block_address()`, `disk_guid()`,
