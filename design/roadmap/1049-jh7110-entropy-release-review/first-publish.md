@@ -5,8 +5,7 @@ review: open
 names: open
 combine: met
 soak: met
-next: Run the two board questions of 1049 on a VisionFive 2, then ask the architect for the names round
-hold_bench: ../1049-jh7110-entropy-release-review.md#follow-on
+next: Tag and soak the lockup change (partsfoundry/jh7110_entropy#78), then ask for the names round
 ---
 # First publish
 
