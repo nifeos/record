@@ -93,10 +93,11 @@ The packages leave in the order `disk-tools`, `process-tools`, `core-tools`.
 `nifeos/file_system_fixture`, unpublished (nifeos/nife#5035).
 
 **Step 5, milestone 1338 (basalt publishes an installable system).**
-Each x86_64 basalt release carries the base packages, the kernel and loader packages, the system
+NOT-STARTED: a basalt release holds add-on packages only today. When this step is built, each
+x86_64 basalt release carries the base packages, the kernel and loader packages, the system
 manifest that names them by digest, and an install stick made from the composed image. Its gate
-downloads the published release, runs the stick's install under QEMU, boots the installed disk to
-a shell and builds nothing from source. Milestone 568 (the boot file has nowhere to go on a
+will download the published release, run the stick's install under QEMU, boot the installed disk to
+a shell and build nothing from source. Milestone 568 (the boot file has nowhere to go on a
 device-tree machine) and milestone 908 (the kernel is a package: `jig` installs it, the next boot
 runs it, and a failed boot rolls back) carry the other two architectures.
 

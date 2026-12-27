@@ -37,10 +37,10 @@ model puts it.
 `memory::image_start` hands it a linker symbol, and `sched` and `kmem` hand it direct-map pointers.
 
 The other two architectures place their stack area elsewhere: aarch64 uses the top gigabyte of the
-high half, and riscv64 uses root index 510 with a 254 GiB direct map. Here `KERNEL_VA_BASE`
-already has every bit of `0x10_0000_0000` set, the old portable expression's bit, so the OR is the
-identity and every kernel thread stack would land on the image's own base, over `.text`. The stack
-slot holds every stack at once:
+high half, and riscv64 uses root index 510 with a 254 GiB direct map. Both once computed it as
+`KERNEL_VA_BASE | 0x10_0000_0000`. That expression cannot serve here: `KERNEL_VA_BASE` already has
+every bit of `0x10_0000_0000` set, so the OR would be the identity and every kernel thread stack
+would land on the image's own base, over `.text`. The stack slot holds every stack at once:
 `MAXIMUM_THREADS` slots of six stack pages and a guard page is 28 MiB of a 512 GiB slot, and a
 build-time assertion checks it.
 

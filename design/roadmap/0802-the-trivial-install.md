@@ -57,9 +57,8 @@ the second PC.
 - Rungs 1 to 3 pass on a machine that is not xenon, with a USB keyboard, so milestone 242 is
   built.
 - A release exists: milestone 1338 (basalt publishes an installable system) publishes the release.
-  `gh release list` returns nothing today (§157's measurement); the download
-  carries a checksum, and a signature if the trust ruling's key signs it. The Secure Boot ruling
-  creates no key.
+  No release carries an installable system yet; the download carries a checksum, and a signature
+  if the trust ruling's key signs it. The Secure Boot ruling creates no key.
 - The page's first instruction is milestone 500's: turn Secure Boot off, after writing down the
   BitLocker recovery key.
 - Something checks DECISIONS §135's requirement 1 ("no conveyed artifact carries copyleft") for
