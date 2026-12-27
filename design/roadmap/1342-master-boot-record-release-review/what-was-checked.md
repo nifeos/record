@@ -67,7 +67,13 @@ The crate figures came from the crates.io API on 2026-12-27 (UTC) under the User
   `BadSignature(u16)`, and `PartitionEntry` holds public fields and reads one entry from its bytes.
 - `mbr` 0.2.2, read in full: `src/lib.rs` and `src/partition.rs`. It uses `std`, opens a file by
   path in `read_partitions`, returns `std::io::Error`, and exposes `Partition` with public fields.
-- `gptman` 3.1.1: measured and not read; it serves GPT only and is a neighbor.
+- `gptman` 3.1.1, read in part: `src/lib.rs` and `Cargo.toml`. It uses `std` and depends on `crc`,
+  `thiserror` and `wincode`, with an optional `nix` feature for Linux. It serves GPT only, writes a
+  protective MBR through `std` I/O with `write_protective_mbr_into` and
+  `write_bootable_protective_mbr_into`, and has no MBR parser.
+- `gpt` 4.1.0, read in part: `src/mbr.rs`, `src/lib.rs` and `Cargo.toml`. It uses `std` and depends
+  on `bitflags`, `crc`, `simple-bytes` and `uuid`, with optional `log` and `tracing` features. It
+  serves GPT only and has a `ProtectiveMBR` type with `with_lb_size`, `from_bytes` and `to_bytes`.
 
 No integration crate applies. The crate implements `core::error::Error` on its error types and
 takes `[u8; 512]` slices, and it owns no I/O or stream.

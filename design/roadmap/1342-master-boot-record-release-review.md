@@ -80,8 +80,8 @@ commands, comparators and the comparison on each axis.
 Measured from the crates.io API on 2026-12-27 (UTC). A stranger wants to parse, inspect, create or
 repair an MBR partition table in a bare-metal program or a disk-image tool. Three Rust crates solve
 the same problem and rank by 90-day downloads; `mbrs`, `mbr-partition-core` and `mbr` sit below the
-third and do not rank. `gptman` serves the neighboring GPT problem and does not rank. No integration
-crate applies: the crate takes raw sector arrays and owns no I/O, so `embedded-io` and
+third and do not rank. `gptman` and `gpt` serve the neighboring GPT problem and do not rank. No
+integration crate applies: the crate takes raw sector arrays and owns no I/O, so `embedded-io` and
 `embedded-hal` have no intersection with it.
 
 | crate | role | version read | total | 90 days | reverse dependencies | updated |
@@ -92,23 +92,24 @@ crate applies: the crate takes raw sector arrays and owns no I/O, so `embedded-i
 | `mbrs` | measured and read, not ranked: MBR parser, tool and serializer | 0.3.1 | 40,501 | 2,506 | 0 | 2023-09-26 |
 | `mbr-partition-core` | measured and read, not ranked: read-only forensic MBR parser | 0.6.3 | 3,973 | 496 | 1 | 2026-07-16 |
 | `mbr` | measured and read, not ranked: legacy file-reading MBR parser | 0.2.2 | 8,050 | 69 | 0 | 2017-07-25 |
-| `gptman` | neighbor: GPT only, measured and not read | 3.1.1 | 1,103,227 | 196,905 | 5 | 2026-04-28 |
+| `gptman` | neighbor: GPT only, writes a protective MBR, measured and read in part | 3.1.1 | 1,103,227 | 196,905 | 5 | 2026-04-28 |
+| `gpt` | neighbor: GPT only, with a `ProtectiveMBR` type, measured and read in part | 4.1.0 | 2,735,031 | 720,667 | 28 | 2025-03-16 |
 
 `updated` is the publish date.
 
 ### What `master_boot_record` does better
 
-- Than `mbrman`: it is `no_std` with no allocator or dependency and parses `&[u8; 512]` into a
-  `Copy` value. It computes the scratch range, writes and validates the protective MBR, and has
-  three Kani proofs. `mbrman` needs `alloc`, owns `Vec<LogicalPartition>`, uses `std` I/O and treats
-  a protective MBR as another `sys` byte.
+- Than `mbrman`: it adds the scratch range, the protective MBR write and check, and three Kani
+  proofs. `mbrman`'s `MBRHeader::from_bytes` is also `no_std` and allocation-free, but `MBR` needs
+  `alloc`, owns `Vec<LogicalPartition>`, uses `std` I/O and treats a protective MBR as another
+  `sys` byte.
 - Than `mbr-nostd`: it has no dependency, accepts every type byte, writes and validates the
   protective MBR, computes the scratch range, and proves its invariants. `mbr-nostd` depends on
   `byteorder`, refuses an unknown tag and has no proof.
 - Than `hadris-part`: it is a small pure-computation crate with no dependency or allocator, parses a
-  512-byte slice, computes the scratch range, writes and validates the protective MBR, and has
-  three Kani proofs. `hadris-part` edits MBR, GPT and hybrid tables over block devices, needs
-  `alloc`, and has several dependencies.
+  512-byte slice, computes the scratch range, validates the protective MBR, and has three Kani
+  proofs. `hadris-part` edits MBR, GPT and hybrid tables over block devices, writes the protective
+  record as part of a GPT disk, needs `alloc`, and has several dependencies.
 - Than `mbrs`: it has no dependency or allocator, accepts any type byte, writes and validates the
   protective MBR, computes the scratch range, and proves its invariants. `mbrs` depends on three
   crates, enables `std` by default, and enumerates a fixed type set.
@@ -118,7 +119,11 @@ crate applies: the crate takes raw sector arrays and owns no I/O, so `embedded-i
 - Than `mbr`: it works on `&[u8; 512]` with no file I/O or allocation and typed errors, and adds
   the protective writer, validator, scratch range and Kani proofs. `mbr` reads a path with
   `std::io::Error` and has no proof.
-- Than `gptman`: it serves the MBR and protective MBR, while `gptman` serves GPT only.
+- Than `gptman`: it parses an ordinary MBR partition table, computes the scratch range and
+  validates the protective MBR, while `gptman` serves GPT only, writes a protective MBR through
+  `std` I/O and has no MBR parser.
+- Than `gpt`: it parses an ordinary MBR partition table, computes the scratch range and validates
+  the protective MBR, while `gpt` serves GPT only, has a `ProtectiveMBR` type and uses `std`.
 
 ## The items
 
@@ -209,11 +214,10 @@ applies it, and this review names `DuplicateRecord`. Change: mark `DuplicateReco
 `found: [u8; 2]`, and give `StartLogicalBlockAddress` and `SizeBlocks` the named field `found: u32`.
 Keep `NoProtectiveRecord` a unit variant, the enum `#[non_exhaustive]`, and `Debug`, `Display`,
 `core::error::Error`, `Clone`, `Copy`, `PartialEq` and `Eq`. Update the Display messages, tests,
-protective harness and patch, the pattern matches in
-`partsfoundry/globally_unique_id_partition_table` and nife, and that crate's
-`src/error.rs` `Display` test that builds `Signature`, which cannot build a `#[non_exhaustive]`
-variant outside the crate. Door: settled by §329 rules 4 and 5
-(D5). Effort: S.
+protective harness and patch, and the tests of `partsfoundry/globally_unique_id_partition_table`
+that build a variant (`src/error.rs`, `tests/table.rs` and `tests/real_disks.rs`); such a test can
+match the variant or get the value from `validate`, since another crate cannot build a
+`#[non_exhaustive]` variant. Door: settled by §329 rules 4 and 5 (D5). Effort: S.
 
 ### P1: before the first release
 
@@ -314,7 +318,7 @@ review marks no measurement and estimates none.
 The names that the ruling of 2026-12-18 (UTC) on
 [nifeos/nife#5056](https://github.com/nifeos/nife/pull/5056#issuecomment-7826426917) ratified stand.
 The rulings of 2026-12-26 (UTC) on
-[partsfoundry/master_boot_record#24](https://github.com/partsfoundry/master_boot_record/issues/24#issuecomment-8081082186)
+[partsfoundry/master_boot_record#24](https://github.com/partsfoundry/master_boot_record/issues/24#issuecomment-8081082186) and
 [partsfoundry/master_boot_record#26](https://github.com/partsfoundry/master_boot_record/issues/26#issuecomment-8100517379)
 renamed `Problem` to `ValidateError` and `ExtraRecord` to `DuplicateRecord`, and
 [partsfoundry/master_boot_record#25](https://github.com/partsfoundry/master_boot_record/pull/25) and
@@ -358,7 +362,8 @@ names round ratifies its new names, and `script/review-status` lists BUILT.
 
 The release review of `master_boot_record` against `mbrman` 0.7.0, `mbr-nostd` 0.1.0,
 `hadris-part` 3.0.0-rc.5, `mbrs` 0.3.1, `mbr-partition-core` 0.6.3, `mbr` 0.2.2 and the `gptman`
-3.1.1 neighbor. It finds that the crate stays standalone: it is `no_std`, allocates nothing, has no
-dependency or `unsafe`, writes and validates the protective MBR, names the scratch range, and proves
-its invariants with three Kani harnesses. Five P0 items and five P1 items come before 0.1.0, and
-three P2 items may follow; D1, D2, D3 and D5 have rulings, and D4 and D6 wait for the architect.
+3.1.1 and `gpt` 4.1.0 neighbors. It finds that the crate stays standalone: it is `no_std`, allocates
+nothing, has no dependency or `unsafe`, writes and validates the protective MBR, names the scratch
+range, and proves its invariants with three Kani harnesses. Five P0 items and five P1 items come
+before 0.1.0, and three P2 items may follow; D1, D2, D3 and D5 have rulings, and D4 and D6 wait for
+the architect.
