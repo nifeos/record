@@ -11,6 +11,11 @@ nothing. A separate Claude Opus judge read the reviews of one case with names re
 shuffled, and rated each problem against the code. A problem counts as raised when the review
 calls it blocking or should-fix.
 
+Every DeepSeek V4.1 Flash 1214 review in these sets used the model's default effort, so no score
+here covers its `max` setting. The
+[trial on nifeos/agent_workflow#762](https://github.com/nifeos/agent_workflow/issues/762) reviews
+at `max`; its scored result belongs in this decision.
+
 ## Results
 
 ### The main table and its limits
