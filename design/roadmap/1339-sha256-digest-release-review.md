@@ -34,7 +34,7 @@ throughput where hardware instructions exist and on the breadth of the SHA-2 fam
 0.17.14 is a general cryptography library with assembly and C backends. `hmac-sha256` 1.1.17 is
 a dependency-free `no_std` SHA-256 with HMAC and HKDF and no text form. `sha256` 1.6.0 is a
 `std`-only wrapper that returns a hex `String`, and `digest` 0.11.3 defines traits without an
-implementation. None replaces this crate or shares its text form. [The prior art](#prior-art)
+implementation. None replaces this crate or offers its paired formatter and parser. [The prior art](#prior-art)
 gives each difference.
 
 ## Finding status
@@ -103,8 +103,8 @@ The `updated` column gives the publish date of the version read.
   `hmac-sha256` returns a bare `[u8; 32]`, makes one volatile read in `unsafe`, and adds HMAC,
   HKDF and constant-time verification, which this crate does not offer.
 - Than `ring`: it has no C or assembly, no build script, no dependency and no `unsafe`, and it
-  proves its text codec. `ring` builds assembly and C backends, links a runtime and formats no
-  labeled text.
+  proves its text codec. `ring` builds assembly and C backends and links a runtime. Its `Debug`
+  output for a digest reads `SHA256:<hex>`, and it has no parser for that text.
 - Than `sha256`: it works in `no_std` without allocation and has a public incremental hasher. `sha256` is `std`-only, allocates a `String` for every digest, has no public
   incremental hasher and depends on `sha2` 0.10, `bytes`, `hex`, `async-trait` and `tokio`.
 - Than `digest`: it is an implementation a caller can use directly, with the text form and the
@@ -129,8 +129,10 @@ the same type as the SHA-512/256 output, and
 `ring::digest::Digest` is an opaque struct that carries its algorithm. Change: make `Digest` a
 struct with a private `[u8; DIGEST_BYTES]` field, deriving `Clone`, `Copy`, `Debug`, `Default`,
 `Eq`, `Hash`, `Ord`, `PartialEq` and `PartialOrd`, implementing `AsRef<[u8]>`, `From<[u8; DIGEST_BYTES]>` and
-`From<Digest> for [u8; DIGEST_BYTES]`, and keep the name `Digest`. Door: one-way (D1). Recommend
-A, the newtype; alternative B keeps the alias. Effort: S.
+`From<Digest> for [u8; DIGEST_BYTES]`, and keep the name `Digest`. The derived `Debug` prints the
+32 bytes as decimal numbers; a hand-written hex `Debug`, `Display` and `FromStr` over the labeled
+form can be added later without a break. Door: one-way (D1). Recommend A, the newtype; alternative
+B keeps the alias. Effort: S.
 
 #### P0-2. `DigestTextError::NotHex` folds two causes
 
@@ -201,8 +203,9 @@ SHA2 instructions `sha2` dispatches to hardware and this crate has no accelerati
 | streaming 4 MiB in 64 KiB chunks | 26,469,839 ns (151.1 MiB/s) | 25,619,652 ns (156.1 MiB/s) |
 | one 64-byte message | 757.0 ns | 799.8 ns |
 
-On the same portable scalar path the crate takes about six percent longer than `sha2` on 4 MiB
-and is slightly faster on a 64-byte message. No `bitcoin_hashes`, `ring`, `hmac-sha256` or `sha256` benchmark ran; not run.
+On the same portable scalar path the two are close: this run shows the crate 3 to 6 percent slower
+on 4 MiB and 5 percent faster on a 64-byte message. Repeated runs on a shared host changed the
+order, so the figures do not rank them. No `bitcoin_hashes`, `ring`, `hmac-sha256` or `sha256` benchmark ran; not run.
 
 ## One-way doors
 
