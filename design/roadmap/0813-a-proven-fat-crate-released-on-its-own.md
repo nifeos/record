@@ -195,7 +195,7 @@ tree's build, so nothing about it can work on one target and not another.
    `partsfoundry/file_allocation_table` repository is created when the crate moves, for the soak (step 5),
    on the shared CI template (Kani through `kani-github-action`, lint, release). Its release
    workflow refuses to publish unless the proof job is green.
-5. Soak, as its own repository, until the [soak's five end conditions](../../notes/crate-move.md#the-soaks-five-end-conditions)
+5. Soak, as its own repository, until the [soak's end conditions](../../notes/crate-move.md#the-soaks-end-conditions)
    in the runbook hold.
 6. Publish and consume the release by version, by the runbook's
    [publication steps](../../notes/crate-move.md#publication-and-consumption-by-version).
@@ -225,7 +225,7 @@ their recorded hashes, writes the tree above on FAT12, FAT16 and FAT32, and has 
 `fsck_msdos` (or `fsck.fat`) accept each. It formats a FAT32 EFI system partition holding
 `\EFI\BOOT\BOOTRISCV64.EFI`, a name that needs long-name entries. `script/verify` proves the four
 properties, `script/falsifications` reports every harness `replayable`, and the crate builds for all
-three targets. Publication is the last step and not the exit. The five soak criteria of release step 5
+three targets. Publication is the last step and not the exit. The soak's end conditions of release step 5
 held before it published.
 
 The name check of release step 1 passes first, by Fork 5 of milestone 857. Before the move,

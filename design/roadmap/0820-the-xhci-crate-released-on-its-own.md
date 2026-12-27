@@ -95,7 +95,7 @@ and port decoders (`context`, `port`). The report words left with the handoff fo
    refuses to publish unless the proof job is green. No harness here reads `target_arch`, so stock
    Kani proves them. §218 (prove riscv64 with a pinned Kani fork) applies only if a harness comes
    to need riscv64. Milestone 589 (Kani can prove riscv64 from the hosts we already have) built it.
-5. Soak, as its own repository, until the [soak's five end conditions](../../notes/crate-move.md#the-soaks-five-end-conditions)
+5. Soak, as its own repository, until the [soak's end conditions](../../notes/crate-move.md#the-soaks-end-conditions)
    in the runbook hold.
 6. Publish and consume the release by version, by the runbook's
    [publication steps](../../notes/crate-move.md#publication-and-consumption-by-version).
@@ -136,7 +136,7 @@ to `v0.1.x` from crates.io with a checksum in `Cargo.lock`,
 `crates/extensible_host_controller_interface` no longer exists, and the tree builds for all three
 targets. In `partsfoundry/extensible_host_controller_interface`, the run that published 0.1.0 shows the
 Kani job green ahead of the publish job, and every harness's falsification patch makes its proof
-fail. The five soak criteria of release step 5 hold before it publishes.
+fail. The soak's end conditions of release step 5 hold before it publishes.
 
 The name check of release step 1 passes first, by Fork 5 of milestone 857. Before the move,
 `script/crate-standalone extensible_host_controller_interface` exits 0 in nife, and every row of
@@ -174,9 +174,7 @@ links it carried, by milestone 857's provenance rule.
   by `rev`, at a landed commit where its `main` is green. The verify table, the Kani peaks table, the mutation
   exclusions, the crate's fuzz workspace and its package entry no longer list it; the repository's
   own `proofs` jobs prove the harnesses.
-- End condition 1 holds once nife's merge queue is green at the pin. Condition 2 waits on the
-  first weekly run, 3 on a release dry run, 4 on a recorded stranger run, and 5 on
-  [its three checks](../../notes/crate-move.md#the-soaks-five-end-conditions) from the tag nife pins.
+- [The first-publish appendix](1060-extensible-host-controller-interface-outside-review/first-publish.md) records which end conditions hold.
 - A bump of the pin is a separate pull request citing the landed commit as
   `partsfoundry/extensible_host_controller_interface@<sha>`.
 
@@ -201,9 +199,9 @@ links it carried, by milestone 857's provenance rule.
 
 ## Follow-on
 
-- **Outstanding.** The tag `v0.1.0`, the pin moved to that tag's commit, the soak's end conditions
-  1 to 5 and the publication. Checked by `gh api repos/partsfoundry/extensible_host_controller_interface/tags`,
-  which lists no tag.
+- **Outstanding.** The tag `v0.1.0`, the soak's end conditions and the publication. Checked
+  2026-12-26 (UTC) by `gh api repos/partsfoundry/extensible_host_controller_interface/tags`,
+  which lists `v0.1.0-pre.1` to `v0.1.0-pre.9` and no `v0.1.0`.
 - **Recorded.** The crate's mutation baseline row stays in `.cargo/mutants-baseline.txt` until the
   repository's first weekly mutation run names each survivor.
 
