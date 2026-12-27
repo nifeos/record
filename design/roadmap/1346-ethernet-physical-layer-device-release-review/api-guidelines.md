@@ -17,7 +17,7 @@ An appendix to [the milestone](../1346-ethernet-physical-layer-device-release-re
 | C-SERDE | not applicable | no serialized form |
 | C-SEND-SYNC | met | every public type holds a word or address, so all are `Send` and `Sync` |
 | C-GOOD-ERR | not applicable | no error type of the crate; every fallible function returns the caller's bus error, bounded `Debug` by door G5b group 1 |
-| C-NUM-FMT | not applicable | the newtypes are bus and register values with no decimal display |
+| C-NUM-FMT | not applicable | the register values offer no `|` or `&`, and `to_bits` gives the integer, which prints in hexadecimal and binary |
 | C-RW-VALUE | not applicable | no reader or writer over a caller buffer |
 | C-EVOCATIVE | not applicable | no macro |
 | C-MACRO-ATTR | not applicable | no macro |
