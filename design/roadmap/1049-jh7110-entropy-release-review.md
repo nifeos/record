@@ -63,10 +63,15 @@ Each line was checked against `partsfoundry/jh7110_entropy` at `2bf731c`, the he
 - The twelve names added since the last ratification: Done,
   [#3769](https://github.com/nifeos/nife/pull/3769).
 - The measured poll times in the README: Done, `partsfoundry/jh7110_entropy#34`.
-- Whether a reseed clears `LFSR_LOCKUP`: Waiting on a board run. No lockup appeared in either run.
-- `STATUS_SEEDED`, `LAST_RESEED` and `BCONF` bit 3 at the silicon's reset state: Waiting on a board
-  run. Both runs read the state the bootloader leaves. The same read settles which value of
-  `BUILD_CONFIGURATION_OUTPUT_WIDTH_AFTER_RESET` means 256 bits.
+- Whether a reseed clears `LFSR_LOCKUP`: Waiting. No lockup appeared in any run, the latest of
+  1,048,576 generations at `v0.3.0-pre.4` on a VisionFive 2 (2026-12-27 UTC), so the question is
+  still unobserved.
+- `STATUS_SEEDED`, `LAST_RESEED` and `BCONF` bit 3 at the silicon's reset state: Done, on a
+  VisionFive 2 at `v0.3.0-pre.4` (2026-12-27 UTC). After the block's reset line was asserted and
+  released, `STATUS_SEEDED` read 0, `LAST_RESEED` read 4 and `STATUS_256_BIT_OUTPUT` read 1, with
+  `BCONF` `0x0000003d`. So bit 3 set means 256 bits, the value of
+  `BUILD_CONFIGURATION_OUTPUT_WIDTH_AFTER_RESET` asked about. The state the bootloader leaves is
+  different (`SEEDED` 1), after a warm reset and after a power-on alike.
 
 ## The items
 
@@ -277,8 +282,8 @@ The review claims none of the hardware checks.
 
 - **Outstanding.** Items 1 to 3, on the publishing hold; checked on the crate's `main`, where
   `Cargo.toml` still carries `publish = false` and crates.io has no such crate.
-- **Outstanding.** Two questions on a board run, under *Finding status*; checked against both
-  board runs, which saw no lockup and read only the state the bootloader leaves.
+- **Outstanding.** Whether a reseed clears `LFSR_LOCKUP`, under *Finding status*; checked against
+  the board runs, which saw no lockup.
 
 ## First publish
 

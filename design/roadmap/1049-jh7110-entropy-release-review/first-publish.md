@@ -5,7 +5,7 @@ review: open
 names: open
 combine: met
 soak: met
-next: Run the two board questions of 1049 on a VisionFive 2, then ask the architect for the names round
+next: Settle the LFSR_LOCKUP question of 1049, then ask the architect for the names round
 hold_bench: ../1049-jh7110-entropy-release-review.md#follow-on
 ---
 # First publish
