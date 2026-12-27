@@ -99,14 +99,16 @@ integration crate applies: the crate takes raw sector arrays and owns no I/O, so
 
 ### What `master_boot_record` does better
 
-Against each comparator below, `master_boot_record` is `no_std`, has no dependency or allocator,
-parses a 512-byte slice and accepts every type byte. It writes and validates the protective MBR,
-computes the scratch range, gives typed errors and proves its invariants with three Kani proofs.
+`master_boot_record` is `no_std`, has no dependency or allocator, parses a 512-byte slice and
+accepts every type byte. It writes and validates the protective MBR, computes the scratch range,
+gives typed errors and has three Kani proofs. Some comparators share some of these; each entry
+gives the difference.
 
 - Than `mbrman`: `mbrman`'s `MBRHeader::from_bytes` is also `no_std` and allocation-free, but `MBR`
   needs `alloc`, owns `Vec<LogicalPartition>`, uses `std` I/O and treats a protective MBR as
   another `sys` byte.
-- Than `mbr-nostd`: `mbr-nostd` depends on `byteorder`, refuses an unknown tag and has no proof.
+- Than `mbr-nostd`: `mbr-nostd` is also `no_std` and allocation-free, but depends on `byteorder`,
+  refuses an unknown tag and has no proof.
 - Than `hadris-part`: `hadris-part` edits MBR, GPT and hybrid tables over block devices, writes the
   protective record as part of a GPT disk, needs `alloc`, and has several dependencies.
 - Than `mbrs`: `mbrs` depends on three crates, enables `std` by default, and enumerates a fixed type
