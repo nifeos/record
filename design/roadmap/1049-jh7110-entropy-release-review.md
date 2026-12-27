@@ -63,15 +63,16 @@ Each line was checked against `partsfoundry/jh7110_entropy` at `2bf731c`, the he
 - The twelve names added since the last ratification: Done,
   [#3769](https://github.com/nifeos/nife/pull/3769).
 - The measured poll times in the README: Done, `partsfoundry/jh7110_entropy#34`.
-- Whether a reseed clears `LFSR_LOCKUP`: Proposed: leave unmeasured (in force once the architect
-  approves this change). No lockup appeared in any run. The latest was 1,048,576 generations at
-  `v0.3.0-pre.4` on a VisionFive 2 (2026-12-27 UTC). One attempt then tried to force it, with a nonce
-  reseed (`CTRL` command 3) from chosen seeds. That run ended `NOT_FORCED_SEED_UNCONFIRMED`. No nonce
-  reseed reported `SEED_DONE`, so the nonce path was not shown to run. The run does not show that a
-  zero seed cannot set the bit. We know of no other software trigger. We checked the crate's register
-  definitions and notes on the manual, not the manual itself. The crate's `sequence::reseed` clears
-  the bit itself and fails if the bit comes back. So nothing relies on the answer, and the crate's
-  `BUGS` says it is unknown.
+- Whether a reseed clears `LFSR_LOCKUP`: Done, left unmeasured (ruled by calef, 2026-12-27 07:28
+  UTC). The publish condition does not wait on it. No lockup appeared in any run. The latest was
+  1,048,576 generations at `v0.3.0-pre.4` on a VisionFive 2 (2026-12-27 UTC). One attempt then
+  tried to force it, with a nonce reseed (`CTRL` command 3) from chosen seeds. That run ended
+  `NOT_FORCED_SEED_UNCONFIRMED`. No nonce reseed reported `SEED_DONE`, so the nonce path was not
+  shown to run. The run does not show that a zero seed cannot set the bit. We know of no other
+  software trigger. We checked the crate's register definitions and notes on the manual, not the
+  manual itself. From `partsfoundry/jh7110_entropy#78`, `sequence::reseed` clears the bit itself
+  and fails if the bit comes back. So nothing relies on the answer, and the crate's `BUGS` says it
+  is unknown.
 - `STATUS_SEEDED`, `LAST_RESEED` and `BCONF` bit 3 at the silicon's reset state: Done, on a
   VisionFive 2 at `v0.3.0-pre.4` (2026-12-27 UTC). After the block's reset line was asserted and
   released, `STATUS_SEEDED` read 0, `LAST_RESEED` read 4 and `STATUS_256_BIT_OUTPUT` read 1, with

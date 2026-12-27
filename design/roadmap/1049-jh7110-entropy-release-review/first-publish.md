@@ -5,7 +5,7 @@ review: open
 names: open
 combine: met
 soak: met
-next: Land the lockup change in the crate, then ask the architect for the names round
+next: Tag and soak the lockup change (partsfoundry/jh7110_entropy#78), then ask for the names round
 ---
 # First publish
 
