@@ -42,7 +42,7 @@ purpose) removes that coupling: the loader hands over two digests, and the
 progenitor checks the base set. Until it lands, no device can
 assemble a bootable slot from packages, because only a host that builds the kernel can produce a
 kernel that vouches for the new base. And basalt does not yet publish the kernel as a package at
-all (milestone 909's `BUGS`: the kernel is built, not packaged).
+all.
 
 ## The decision: what the inactive slot receives
 
@@ -75,8 +75,8 @@ What B touches that two programs agree on, and therefore what the ruling covers:
   readable, because installed disks carry it (§244 ratified version 1's bytes).
 - The archive writer moves from `xtask/src/archive.rs` into a crate, since the host composer and the
   device updater must write identical bytes (AGENTS.md rule 7).
-- The kernel package: `packages/kernel.package.toml` declares crates and no programs, and gains a
-  member that is the built kernel.
+- The kernel package: its definition names the built kernel as a program, and the package carries
+  it as a member.
 
 The ruling chooses neither A nor C. Part 4 therefore writes version 2 slots, not basalt's composed
 boot file, and does not wait on item 6.
