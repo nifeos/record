@@ -329,7 +329,7 @@ prior art.
 
 ## First publish
 
-- `ethernet_link_state`: [its first-publish appendix](1201-shared-network-driver-pieces/ethernet-link-state-first-publish.md). Condition 1 reads met: [milestone 1337 (what an outside maintainer would fix before its first release)](1337-ethernet-link-state-outside-review.md) reads BUILT, with items 1 to 5 Done and item 6 At the release.
+- `ethernet_link_state`: [its first-publish appendix](1201-shared-network-driver-pieces/ethernet-link-state-first-publish.md). Condition 1 reads met: [milestone 1337 (what an outside maintainer would fix before its first release)](1337-ethernet-link-state-outside-review.md) reads BUILT, with items 1 to 5 Done and item 6 At the release. Condition 3 open: [1344](1344-ethernet-link-state-release-review.md) reads PARTIAL.
 - `ethernet_physical_layer_device`: [its first-publish appendix](1201-shared-network-driver-pieces/ethernet-physical-layer-device-first-publish.md).
 
 ## Index row

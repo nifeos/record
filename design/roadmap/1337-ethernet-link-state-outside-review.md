@@ -99,8 +99,10 @@ closest comparable, and it answers a PHY decoder; a decoder could report in thes
 [The measured demand](1201-shared-network-driver-pieces/prior-art.md#measured-demand) in the 1201
 appendix is a reading of 2026-12-08. Milestone
 [1129](1129-crate-interfaces-best-in-class.md) (the combine review: each crate's interface against
-the best in its space) has not read this crate yet, so condition 3 of its first-publish appendix
-stays open.
+the best in its space) read this crate in [release review
+1344](1344-ethernet-link-state-release-review.md). That review finds that the crate stays
+standalone and lists open P1 and P2 findings, and condition 3 of its first-publish appendix stays
+open with that block as its source.
 
 ## The items
 
@@ -151,6 +153,11 @@ item 1 first, and item 6 is the release commit's own. They are in
 
 Each condition of [the publishing rule](../../notes/first-publish.md), met or open, with its source:
 [the first-publish appendix](1201-shared-network-driver-pieces/ethernet-link-state-first-publish.md).
+
+- The release review is [1344](1344-ethernet-link-state-release-review.md), under [milestone 1129
+  (the combine review: each crate's interface against the best in its space)](1129-crate-interfaces-best-in-class.md).
+  It reads PARTIAL, and its P1 and P2 findings stay open. Condition 3 of the appendix stays open
+  with the block as its source.
 
 ## Index row
 
