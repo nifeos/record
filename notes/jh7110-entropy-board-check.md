@@ -76,8 +76,9 @@ gh api repos/partsfoundry/jh7110_entropy/commits/main --jq .sha
 ```
 
 If an open pull request changes `src/`, stop and ask whether to wait for it. Otherwise record the
-40-digit commit; it is row R1. The payload's `Cargo.toml` pins a release tag and its `Cargo.lock`
-records the commit this page last ran against, and `--crate-commit` overrides it for one build.
+40-digit commit; it is row R1. The payload's `Cargo.toml` pins a release tag, its `Cargo.lock`
+records that tag's commit, and `--crate-commit` overrides it for one build. The commit that last ran
+on a board is under [What has run, and what has not](#what-has-run-and-what-has-not).
 
 ### Step 2: build the payload
 
