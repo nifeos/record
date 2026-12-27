@@ -14,14 +14,16 @@ needs_person: no
 Raised by the outside review of `partsfoundry/ethernet_link_state` at `9b994ac`, the head of its
 `main` on 2026-12-22, under
 [partsfoundry/ethernet_link_state#25](https://github.com/partsfoundry/ethernet_link_state/issues/25),
-as step 11a of [the crate move](../../notes/crate-move.md) (run the outside review). The review stayed
-read-only on the crate repository and left it as it found it. Later lanes built its items in the crate repository, and [Finding status](#finding-status) says where each stands. At `9b994ac`, `check` (run
+as step 11a of [the crate move](../../notes/crate-move.md) (run the outside review). The review
+stayed read-only on the crate repository and left it as it found it. Later lanes built items 1 to 5
+in the crate repository, and [Finding status](#finding-status) says where each stands. At `9b994ac`,
+`check` (run
 [51005949249](https://github.com/partsfoundry/ethernet_link_state/actions/runs/51005949249)) and
 `proofs` (run
 [51005949320](https://github.com/partsfoundry/ethernet_link_state/actions/runs/51005949320)) are
-green. `src/lib.rs` and `Cargo.toml` are identical to the tag `v0.1.0-pre.1` at `d608c86`. Since
-the tag, `src/tests.rs` only renames loop variables, and the other changes are to repository files:
-the template pins, the workflows, the git hooks and the contributor documents.
+green. `src/lib.rs` and `Cargo.toml` are identical to the tag `v0.1.0-pre.1` at `d608c86`. Since the
+tag, `src/tests.rs` only renames loop variables, and the other changes are to repository files: the
+template pins, the workflows, the git hooks and the contributor documents.
 
 The baseline is the independent interface review and doors appendix of milestone
 [1201](1201-shared-network-driver-pieces.md) (the shared network-driver pieces), not its verdict.
