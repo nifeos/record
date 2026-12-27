@@ -5,7 +5,7 @@ review: met
 names: open
 combine: open
 soak: open
-next: Build the P0 and P1 findings of release review 1340, rule D2, D6 and D8, hold the names round, and cut the first pre-release tag and pin nife to it (partsfoundry/globally_unique_id_partition_table#29)
+next: Build the P0 and P1 findings of release review 1340, rule D2, D6 and D8, hold the names round, and cut the first pre-release tag (partsfoundry/globally_unique_id_partition_table#29)
 hold_dependency: ../1326-master-boot-record-outside-review/first-publish.md
 ---
 # First publish

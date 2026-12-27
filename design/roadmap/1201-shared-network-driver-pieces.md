@@ -329,7 +329,7 @@ prior art.
 
 ## First publish
 
-- `ethernet_link_state`: [its first-publish appendix](1201-shared-network-driver-pieces/ethernet-link-state-first-publish.md).
+- `ethernet_link_state`: [its first-publish appendix](1201-shared-network-driver-pieces/ethernet-link-state-first-publish.md). Condition 3 open: [1344](1344-ethernet-link-state-release-review.md) reads PARTIAL.
 - `ethernet_physical_layer_device`: [its first-publish appendix](1201-shared-network-driver-pieces/ethernet-physical-layer-device-first-publish.md).
 
 ## Index row

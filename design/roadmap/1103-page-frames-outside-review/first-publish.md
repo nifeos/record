@@ -5,7 +5,7 @@ review: met
 names: open
 combine: open
 soak: open
-next: Build the release review's P0 and P1 findings, rule its one-way doors and names, and cut the first pre-release tag and pin nife to it (partsfoundry/page_frames#17)
+next: Build the release review's P0 and P1 findings, rule its one-way doors and names, and cut the first pre-release tag (partsfoundry/page_frames#17)
 hold_dependency: ../0200-address-kinds-are-types/first-publish.md
 ---
 # First publish
