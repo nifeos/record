@@ -121,9 +121,10 @@ maintainer, not by a ruling.
 | 44 | 1109 | | *Provisional.* `test_and_set_lock`: [its first publish](../roadmap/1109-spin-lock-outside-review/first-publish.md) |
 | 45 | 1201 | | *Provisional.* `ethernet_physical_layer_device`: [its first publish](../roadmap/1201-shared-network-driver-pieces/ethernet-physical-layer-device-first-publish.md) |
 
-Where nife pins a commit that is not a tag's, the next step is a pre-release tag on that `main`,
-then a pull request that moves nife's pins from `rev` to the release tag and cites its commit as
-`partsfoundry/<repository>@<commit>`.
+Where nife pins a commit that is not a tag's, the crate's next step is a pre-release tag on that
+`main`. A separate pull request moves nife's pins from `rev` to the release tag and cites its
+commit as `partsfoundry/<repository>@<commit>`; the publish does not wait for it (ruled 2026-12-26
+UTC).
 
 ## Remaining tasks
 
