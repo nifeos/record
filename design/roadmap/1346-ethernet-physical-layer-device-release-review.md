@@ -87,7 +87,7 @@ The crate page in `src/lib.rs` carries only the intro and the BSD notice. The RE
 
 ### P2: may follow
 
-The P2 items are in [the appendix](1346-ethernet-physical-layer-device-release-review/later-items.md). Each is a two-way addition.
+The P2 items are in [the appendix](1346-ethernet-physical-layer-device-release-review/later-items.md). Each is two-way, and all but P2-4 are additions.
 
 ### Measured performance
 
