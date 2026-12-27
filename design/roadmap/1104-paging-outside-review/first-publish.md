@@ -2,10 +2,10 @@
 crate: page_tables
 repository: partsfoundry/page_tables
 review: met
-names: met
+names: open
 combine: open
 soak: open
-next: Turn the release dry run green (partsfoundry/page_tables#43), cut the first pre-release tag (partsfoundry/page_tables#38), and settle the combine review (partsfoundry/page_tables#39)
+next: Get a green weekly run (partsfoundry/page_tables#49), rerun the release dry run, build the release review's P0 and P1 findings, and tag the first pre-release (partsfoundry/page_tables#38)
 hold_dependency: https://github.com/nifeos/moho_abi
 ---
 # First publish
@@ -13,14 +13,14 @@ hold_dependency: https://github.com/nifeos/moho_abi
 An appendix to [the milestone](../1104-paging-outside-review.md). It lists the four conditions of [the publishing rule](../../../notes/first-publish.md), each met or open with its source.
 
 1. The outside review has closed: met. [The milestone](../1104-paging-outside-review.md) reads BUILT.
-2. The names stand ratified: met. The architect ruled the published name on 2026-11-14 (UTC), ratified the public names as built on 2026-11-20 (UTC) and cleared the review, all in [the milestone](../1104-paging-outside-review.md).
-3. The crate stays standalone, or its combine question has settled: open. [partsfoundry/page_tables#39](https://github.com/partsfoundry/page_tables/issues/39) asks for its release review under milestone 1129 (the combine review: each crate's interface against the best in its space), recorded as [nifeos/record#955](https://github.com/nifeos/record/issues/955), and [the block](../1129-crate-interfaces-best-in-class.md) has no verdict for it.
+2. The names stand ratified: open. The architect ruled the published name on 2026-11-14 (UTC) and ratified the public names as built on 2026-11-20 (UTC), in [the milestone](../1104-paging-outside-review.md). The public names that [1335](../1335-page-tables-release-review.md#names) lists as provisional wait for a names round.
+3. The crate stays standalone, or its combine question has settled: open. The release review under milestone [1129](../1129-crate-interfaces-best-in-class.md) (the combine review: each crate's interface against the best in its space) is [1335](../1335-page-tables-release-review.md). Its one-way doors D1 to D9 each have a ruling; it reads PARTIAL, has open P0 and P1 findings, and finds that the crate stays standalone.
 4. The pre-release tag has soaked: open. The crate has no tag, and its manifest reads `0.1.0-pre.1`. The [end conditions](../../../notes/crate-move.md#the-soaks-end-conditions):
-   - 2, the weekly workflow green: met. Weekly run [52015460828](https://github.com/partsfoundry/page_tables/actions/runs/52015460828) passed on `main` at `38cc819` on 2026-12-26 (UTC).
-   - 3, a green dry run: open. Release run [52016259309](https://github.com/partsfoundry/page_tables/actions/runs/52016259309) failed at `38cc819` on 2026-12-26 (UTC), and [partsfoundry/page_tables#43](https://github.com/partsfoundry/page_tables/issues/43) carries the repair.
+   - 2, the weekly workflow green: open. Weekly run [52034163950](https://github.com/partsfoundry/page_tables/actions/runs/52034163950) failed on `main` at `c990696` on 2026-12-27 (UTC) in `settings drift`, and [partsfoundry/page_tables#49](https://github.com/partsfoundry/page_tables/issues/49) tracks the green run.
+   - 3, a green dry run: open. Release run [52016259309](https://github.com/partsfoundry/page_tables/actions/runs/52016259309) failed at `38cc819` on 2026-12-26 (UTC), and [partsfoundry/page_tables#43](https://github.com/partsfoundry/page_tables/issues/43) carried the repair.
    - 4, the stranger test dated: met. The crate's `docs/stranger-test.md` reads `Last run: 2026-12-22`, and the 2026-12-22 report sits in `docs/stranger-test-runs/`.
    - 5b, the semver check against the tag: open. No tag exists to measure from.
-   - 5c, no proposed break: open. No release review under milestone 1129 has read the interface of `page_tables` yet.
+   - 5c, no proposed break: open. The open interface findings of [1335](../1335-page-tables-release-review.md) propose breaks.
 
 ## What holds the publish
 
