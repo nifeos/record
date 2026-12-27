@@ -55,10 +55,9 @@ with an allocator, `mbr-nostd` depends on `byteorder`, and the forensic parsers 
 - P2-2, no iterator over used partitions: Open.
 - P2-3, no writer for a partition entry or a record: Open.
 
-## Open decisions
+## Decisions
 
-D1, D2, D3 and D5 have rulings. D4 and D6 are open, each with its recommendation under
-[One-way doors](#one-way-doors).
+All six one-way doors have rulings, each recorded under [One-way doors](#one-way-doors).
 
 ## Goal
 
@@ -185,7 +184,7 @@ Verified in source.
 count that a caller can swap. `hadris-part` returns named `Partition` and `Run` values with
 accessors, and `mbrs` returns `PartInfo` with named accessors. Change: a `ScratchRange` type with
 private `first_logical_block_address: u32` and `logical_block_count: u32` fields and `const`
-accessors of those names; `scratch_logical_block_range` returns it under D4's recommended A. Update
+accessors of those names; `scratch_logical_block_range` returns it under the D4 ruling. Update
 the doctests, README, tests, scratch harness, its patch and the fuzz target, and nife's pattern
 matches. Door:
 one-way (D4). Effort: S.
@@ -292,21 +291,19 @@ review marks no measurement and estimates none.
   with a variant for each cause. Rules 2, 4, 5 and 9 set its traits, non-exhaustiveness, named
   fields and `Copy`; rule 8 keeps it apart from the other error types, whose causes these entry
   points cannot return.
-- D4, the scratch range type (P0-4). Open. Recommend A, a `ScratchRange` type with private
-  `first_logical_block_address` and `logical_block_count` fields and `const` accessors of those
-  names. B keeps `(u32, u32)`. A breaks the pattern match in nife and the crate's harness; B leaves
-  a pair a caller can swap. `hadris-part` and `mbrs` use named types.
+- D4, the scratch range type (P0-4). Ruled 2026-12-27 (UTC), option A: a `ScratchRange` type with
+  private `first_logical_block_address` and `logical_block_count` fields and `const` accessors of
+  those names, as [comment 8127166366](https://github.com/partsfoundry/master_boot_record/pull/33#issuecomment-8127166366)
+  records.
 - D5, the `ValidateError` variants (P0-5). Settled by §329 rules 4 and 5: a `#[non_exhaustive]`
   variant with named fields for each variant that carries data, a unit variant for
   `NoProtectiveRecord`, and the stricter choice to carry the two signature bytes. The ruling of
   2026-12-26 (UTC) on
   [partsfoundry/master_boot_record#26](https://github.com/partsfoundry/master_boot_record/issues/26#issuecomment-8100517379)
   settles the variant's name, `DuplicateRecord`.
-- D6, the names (P0-1 to P0-5, P1-4). Open. Recommend A, keep the names this review proposes: the
-  new accessors, `SignatureError` and its `found` field and accessor, `ScratchRange` and
-  `ScratchRangeError` with its variants, the `found` fields of `ValidateError`, and the parameter
-  `maximum_logical_blocks`. B renames some of them; the names round weighs each. [The
-  appendix](1342-master-boot-record-release-review/provisional-names.md) lists them.
+- D6, the names (P0-1 to P0-5, P1-4). Ruled 2026-12-27 (UTC), option A: the names round keeps every
+  name this review proposes for those findings, as [comment 8127245373](https://github.com/partsfoundry/master_boot_record/pull/33#issuecomment-8127245373)
+  records. [The appendix](1342-master-boot-record-release-review/provisional-names.md) lists them.
 
 ## Names
 
@@ -318,8 +315,8 @@ The rulings of 2026-12-26 (UTC) on
 renamed `Problem` to `ValidateError` and `ExtraRecord` to `DuplicateRecord`, and
 [partsfoundry/master_boot_record#25](https://github.com/partsfoundry/master_boot_record/pull/25) and
 [partsfoundry/master_boot_record#29](https://github.com/partsfoundry/master_boot_record/pull/29)
-apply them. No ratified name fails a naming rule in force at release. The findings add new public
-names, all provisional for the names round of D6; [the
+apply them. No ratified name fails a naming rule in force at release. The findings add new public names. The ruling of 2026-12-27 (UTC) on D6 ratified those of the P0
+and P1 findings, and those of the P2 items stay provisional; [the
 appendix](1342-master-boot-record-release-review/provisional-names.md) lists them.
 
 ## Evidence for the shared decisions
@@ -329,8 +326,7 @@ evidence for each shared decision.
 
 ## Follow-on
 
-- **Outstanding.** The open P0 and P1 findings, the P2 items, rulings for D4 and D6, and the names
-  round.
+- **Outstanding.** The open P0 and P1 findings, the P2 items and the names of the P2 items.
 - **Recorded.** The P0 changes break the interface of a crate that `nifeos/nife` and
   `partsfoundry/globally_unique_id_partition_table` pin, so the pull request that makes them in
   `partsfoundry/master_boot_record` carries the `needs-architect` label, under [the documentation
@@ -342,8 +338,8 @@ evidence for each shared decision.
 
 ## Done when
 
-The review closes once its P0 to P2 items read Done or Will not fix, D4 and D6 have rulings, the
-names round ratifies its new names, and `script/review-status` lists BUILT.
+The review closes once its P0 to P2 items read Done or Will not fix, the names of each P2 item it
+builds are ratified, and `script/review-status` lists BUILT.
 
 ## BUGS
 
@@ -351,7 +347,7 @@ names round ratifies its new names, and `script/review-status` lists BUILT.
   2026-12-23 stranger run carried them.
 - The review read pre-release `hadris-part` `3.0.0-rc.5`; `2.5.0` is its newest stable.
 - The crates.io figures move after the measurement date.
-- The crate has no tag and no published archive; the review read `main` at the commit above.
+- The crate had no tag and no published archive at the review, which read `main` at the commit above. `v0.1.0-pre.1` was cut at `e7dbc30` on 2026-12-27 (UTC).
 
 ## Index row
 
@@ -360,5 +356,4 @@ The release review of `master_boot_record` against `mbrman` 0.7.0, `mbr-nostd` 0
 3.1.1 and `gpt` 4.1.0 neighbors. It finds that the crate stays standalone: it is `no_std`, allocates
 nothing, has no dependency or `unsafe`, writes and validates the protective MBR, names the scratch
 range, and proves its invariants with three Kani harnesses. Five P0 items and five P1 items come
-before 0.1.0, and three P2 items may follow; D1, D2, D3 and D5 have rulings, and D4 and D6 wait for
-the architect.
+before 0.1.0, and three P2 items may follow; D1 to D6 have rulings.
