@@ -21,7 +21,9 @@ At the review, every `Name:` block read provisional except `PROTECTIVE_OPERATING
 ratified 2026-10-27 in [nifeos/nife#2797](https://github.com/nifeos/nife/pull/2797), and
 `verification`, which the standing-module rule ratifies. The error type's block now reads
 `ValidateError`, ratified 2026-12-26 in
-[partsfoundry/master_boot_record#24](https://github.com/partsfoundry/master_boot_record/issues/24#issuecomment-8081082186).
+[partsfoundry/master_boot_record#24](https://github.com/partsfoundry/master_boot_record/issues/24#issuecomment-8081082186),
+and its second-record variant reads `DuplicateRecord`, ratified 2026-12-26 in
+[partsfoundry/master_boot_record#26](https://github.com/partsfoundry/master_boot_record/issues/26#issuecomment-8100517379).
 
 ## Identity
 
@@ -65,7 +67,7 @@ nife's ledger. No function here needs hardware: every one is pure computation ov
 |---|---|
 | root | `MasterBootRecord`, with public field `entries: [PartitionEntry; 4]`; `parse(sector: &[u8; 512]) -> Option<MasterBootRecord>`; `scratch_sector_range(&self, want: u32) -> Option<(u32, u32)>` |
 | entry | `PartitionEntry`, with public fields `kind: u8`, `start: u32`, `sectors: u32`; `is_used(&self) -> bool`; `contains(&self, sector: u64) -> bool`; `Default` |
-| protective | `PROTECTIVE_OPERATING_SYSTEM_TYPE: u8 = 0xEE`; `write(sector: &mut [u8; 512], block_count: u64)`; `validate(sector: &[u8; 512], block_count: u64) -> Result<(), ValidateError>`; `ValidateError`, `#[non_exhaustive]`, with variants `Signature`, `NoProtectiveRecord`, `ExtraRecord { index: usize }`, `StartLogicalBlockAddress(u32)` and `SizeBlocks(u32)`; `Display` and `core::error::Error` |
+| protective | `PROTECTIVE_OPERATING_SYSTEM_TYPE: u8 = 0xEE`; `write(sector: &mut [u8; 512], block_count: u64)`; `validate(sector: &[u8; 512], block_count: u64) -> Result<(), ValidateError>`; `ValidateError`, `#[non_exhaustive]`, with variants `Signature`, `NoProtectiveRecord`, `DuplicateRecord { index: usize }`, `StartLogicalBlockAddress(u32)` and `SizeBlocks(u32)`; `Display` and `core::error::Error` |
 
 No public signature names a type from another crate. `MasterBootRecord` and `PartitionEntry`
 derive `Debug`, `Clone`, `Copy`, `PartialEq` and `Eq`; `PartitionEntry` also derives `Default`. No
@@ -83,9 +85,9 @@ What a stranger may find surprising:
   512-byte sectors.
 - `validate` accepts the saturated size `0xFFFFFFFF` on any disk, and not only on a disk too large
   for 32 bits. A host test pins that choice, and the documentation says "either size".
-- `ValidateError::ExtraRecord` carries the zero-based index of the extra record among the four.
-  The variant fields of `StartLogicalBlockAddress` and `SizeBlocks` show the value the sector
-  holds.
+- `ValidateError::DuplicateRecord` carries the zero-based index of the second record among the
+  four. Its documentation states that the two records need not be equal. The variant fields of
+  `StartLogicalBlockAddress` and `SizeBlocks` show the value the sector holds.
 - The `Display` message for `StartLogicalBlockAddress` prints `LBA` ("the protective record starts
   at LBA {n}, not 1").
 
@@ -116,10 +118,10 @@ Two read ratified: `verification` by the standing-module rule (2026-11-20 (UTC))
 `PROTECTIVE_OPERATING_SYSTEM_TYPE` on 2026-10-27 in
 [nifeos/nife#2797](https://github.com/nifeos/nife/pull/2797). The other 16 read provisional, among
 them `Problem`, which the table below lists under its ruled name, `ValidateError`.
-The draft table has no row for a public field or an enum variant, because neither carries a
-`Name:` block. Those names follow here too: `entries`; `kind`, `start` and `sectors`;
-`Signature`, `NoProtectiveRecord`, `ExtraRecord { index }`, `StartLogicalBlockAddress` and
-`SizeBlocks`.
+The draft table has no row for a public field or for an enum variant without a ruling, because
+neither carries a `Name:` block. The other names follow here too: `entries`; `kind`, `start` and
+`sectors`; `Signature`, `NoProtectiveRecord`, `DuplicateRecord { index }`,
+`StartLogicalBlockAddress` and `SizeBlocks`.
 
 Two names fail a mechanical naming check on the staged tree: the package name `master_boot_record`
 ends in `d` in the template's service-model check, and the private fuzz constant
@@ -135,6 +137,7 @@ root docs state the kept form for the package name, and the constant becomes
 | `verification` | module | ratified standing | no action |
 | `PROTECTIVE_OPERATING_SYSTEM_TYPE` | item | ratified 2026-10-27 | no action; the `0xEE` constant |
 | `ValidateError` | item | ratified 2026-12-26 | the error of `protective`; [the ruling](https://github.com/partsfoundry/master_boot_record/issues/24#issuecomment-8081082186) |
+| `DuplicateRecord` | item (variant) | ratified 2026-12-26 | the second-record variant of `protective::ValidateError`; it keeps its `index` field and the two records need not be equal; [the ruling](https://github.com/partsfoundry/master_boot_record/issues/26#issuecomment-8100517379) |
 | `SIZE_BLOCKS` | item (private) | provisional | ratify; the move strips the block |
 | `START_LOGICAL_BLOCK_ADDRESS` | item (private) | provisional | ratify; the move strips the block |
 | `SizeBlocks` | item | ratified 2026-12-18 | no action |
@@ -149,7 +152,7 @@ root docs state the kept form for the package name, and the constant becomes
 | `scratch_logical_block_range` | item | ratified 2026-12-18 | no action; with P1-4's unit sentence |
 
 The fields and variants take the same pass: `entries`, `kind`, `first_logical_block_address`,
-`logical_block_count`, `Signature`, `NoProtectiveRecord`, `ExtraRecord`, `index`,
+`logical_block_count`, `Signature`, `NoProtectiveRecord`, `DuplicateRecord`, `index`,
 `StartLogicalBlockAddress` and `SizeBlocks`. The ruling adds P1-4's unit sentence to
 `first_logical_block_address` and `logical_block_count`.
 
@@ -167,6 +170,14 @@ ruling also renames the name `MasterBootRecordProblem` that
 `partsfoundry/globally_unique_id_partition_table` gives this type to `MasterBootRecordError`, and
 ratifies both `ValidateError` and `MasterBootRecordError`
 ([partsfoundry/globally_unique_id_partition_table#27](https://github.com/partsfoundry/globally_unique_id_partition_table/issues/27)).
+
+The ruling of 2026-12-26 18:43 UTC on
+[partsfoundry/master_boot_record#26](https://github.com/partsfoundry/master_boot_record/issues/26#issuecomment-8100517379)
+renames `protective::ValidateError::ExtraRecord` to `DuplicateRecord` before the first publish, under
+the naming rule of 2026-12-25 (UTC) in [design/naming.md](../../design/naming.md) ("Shapes"). The
+variant keeps its `index` field, and its documentation says the two records need not be equal. The
+rename leaves no alias for the old name
+([partsfoundry/master_boot_record#29](https://github.com/partsfoundry/master_boot_record/pull/29)).
 
 ## Identity values
 
@@ -231,7 +242,8 @@ None.
 No decision is open. The ruling of 2026-12-18 (UTC) on
 [nifeos/nife#5056](https://github.com/nifeos/nife/pull/5056#issuecomment-7826426917) ruled Decision 1
 of [milestone 1326](../../design/roadmap/1326-master-boot-record-outside-review.md#decisions-for-the-architect),
-and the Names section above records the ruling of 2026-12-26 (UTC) on `ValidateError`. Clearing
+and the Names section above records the rulings of 2026-12-26 (UTC) on `ValidateError` and
+`DuplicateRecord`. Clearing
 this package is [not the architect's decision](../crate-reviews.md#clearing-a-package).
 
 ## Recommendation
