@@ -46,9 +46,9 @@ An appendix to [the milestone](../1322-jh7110-watchdog-outside-review.md). It li
 `jh7110_watchdog` is on crates.io at 0.1.0 and 0.2.0. 0.1.0 was published on 2026-12-15 (UTC) with
 the first-publish token, from the version that
 [partsfoundry/jh7110_watchdog#14](https://github.com/partsfoundry/jh7110_watchdog/pull/14) set.
-0.2.0 carries the ratified names and the other breaks of 1332. It was published on 2026-12-27 (UTC)
-by release run [52106248054](https://github.com/partsfoundry/jh7110_watchdog/actions/runs/52106248054)
-at `1484b7d` through trusted publishing, from the version that
+0.2.0 carries the ratified names and the other breaks of 1332. Release run
+[52106248054](https://github.com/partsfoundry/jh7110_watchdog/actions/runs/52106248054) published it
+on 2026-12-27 (UTC) at `1484b7d` through trusted publishing, from the version that
 [partsfoundry/jh7110_watchdog#54](https://github.com/partsfoundry/jh7110_watchdog/pull/54) set.
 `github:partsfoundry:crate-maintainers` is its owner beside calef. nife takes 0.2.0 by version:
 `kernel`, its one consumer, states `jh7110_watchdog = "0.2.0"`, and `Cargo.lock` records its
