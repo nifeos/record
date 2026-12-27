@@ -46,6 +46,7 @@ these formats, so no fold has a subject.
 - P0-5, `MapError::WrongHalf` folds three causes and caps the IOMMU range: Open.
 - P0-6, the encoders silently mask a physical address outside the format's field: Open.
 - P0-7, the AMD-Vi device-table constructors answer `Option` for a refusal: Open.
+- P0-8, a safe `PageFormat` implementation can break memory safety: Open.
 - P1-1, common traits are missing: Open.
 - P1-2, the crate page and most public items have no example: Open.
 - P1-3, no fallible function has an `# Errors` section: Open.
@@ -55,7 +56,7 @@ these formats, so no fold has a subject.
 
 ## Open decisions
 
-§329 settles D1, D2 and D7, and the refusals in D5 and D6. The rest of D3 to D6 and D8 is open, each
+§329 settles D1, D2 and D7, and the refusals in D5 and D6. The rest of D3 to D6, D8 and D9 is open, each
 with its recommendation in [the door list](#one-way-doors). A names round follows their rulings.
 
 ## Goal
@@ -81,39 +82,8 @@ as a neighbor. `x86_64`
 released a 0.16.0 release candidate on 2026-09-24; the review reads its newest stable version,
 0.15.5.
 
-| crate or system | role | version read | total | 90 days | reverse dependencies | version read released |
-|---|---|---|---|---|---|---|
-| `x86_64` | ranked 1: IA-32e paging, addresses and registers | 0.15.5 | 6,634,763 | 1,269,472 | 86 | 2026-07-11 |
-| `aarch64-paging` | ranked 2: the AArch64 VMSA, stage 1 and stage 2 | 0.12.3 | 253,943 | 18,772 | 3 | 2026-10-22 |
-| `page_table_entry` | ranked 3: entry encodings and a generic entry trait for five architectures | 0.6.2 | 144,800 | 8,695 | 13 | 2026-10-19 |
-| `page_table_multiarch` | neighbor: the generic walk over those entry types, with a cursor | 0.6.2 | 121,673 | 6,955 | 3 | 2026-10-19 |
-| `memory_address_kinds` | integration: the three address types every signature names, not on crates.io | 0.1.0-pre.1 | | | | 2026-12-09 |
-| `moho_abi` | integration: the cross-check development dependency, not on crates.io | 0.1.0-pre.4 | | | | 2026-12-26 |
-| `embedded-hal` | integration: measured, no page-table trait | 1.0.0 | 45,181,922 | 12,180,886 | 1,939 | 2024-01-09 |
-| Linux `arch/*/include/asm/pgtable*.h`, `mm/memory.c` | outside Rust: read in milestone 1104 | v6.12 | | | | |
-| OpenBSD and FreeBSD `pmap(9)` | outside Rust: read in milestone 1104 | as 1104 names | | | | |
-
-### What `page_tables` does better
-
-- Than `x86_64`: one walk serves six formats, two of them IOMMU formats. `x86_64` covers IA-32e
-  alone. Its mapping call is `unsafe`, its flags are arbitrary bitflags, and its `MapperFlush` has
-  a safe `ignore()`. This crate's `map` is safe, its constructors cannot form a writable and
-  executable mapping, and its flush token panics if dropped.
-- Than `aarch64-paging`: it covers six formats and two IOMMU formats with no `alloc` feature and no
-  dependency beyond `memory_address_kinds`. Kani proves the aarch64, Sv39, IA-32e and VT-d leaf
-  encodings; P2-2 names the encodings without a harness. A removed mapping returns a token the caller
-  must discharge.
-- Than `page_table_entry`: it includes the walk, the allocator seam and the TLB obligation, not the
-  entry words alone. It types addresses, refuses writable and executable constructors, and encodes
-  the two IOMMU formats.
-- Than `page_table_multiarch`: it encodes VT-d and AMD-Vi as well as four CPU formats, types the
-  three address kinds, and proves the address arithmetic and the encodings P2-2 does not list.
-  `page_table_multiarch`'s cursor flushes the TLB on drop, so a caller cannot forget the flush
-  either, and this crate's token panics on drop. The comparator has a frame callback and range
-  remapping; this crate's `BUGS` records no range walk or iterator.
-- Than Linux v6.12 and the BSD `pmap(9)`: it is a reusable `no_std` library with one interface for
-  six formats and machine-checked proofs. Those kernels implement one interface per architecture
-  inside the kernel itself.
+[The appendix](1335-page-tables-release-review/what-was-checked.md#the-comparators-ranked) holds the
+ranked table and what `page_tables` does better than each.
 
 ## The items
 
@@ -129,8 +99,8 @@ Verified in source (C-GOOD-ERR).
 `MapError` has ten variants and no `#[non_exhaustive]`, so a new variant breaks every match. Rule 4
 of §329 (one error convention for the library crates) marks every public error enum and each
 variant with named fields. The crate's other public enums are value sets or result kinds;
-`MapError` is its one error enum. `WalkEnd` and `NextMapped` can grow, so D8 asks whether they
-take `#[non_exhaustive]`. Change: add `#[non_exhaustive]` to `MapError`. Door:
+`MapError` is its one error enum. `WalkEnd`, `NextMapped` and `PageSize` can grow, so D8 asks
+whether they take `#[non_exhaustive]`. Change: add `#[non_exhaustive]` to `MapError`. Door:
 settled by §329 rule 4 (recorded as D1). Effort: S.
 
 #### P0-2. `MapError` does not follow rule 10 of §329
@@ -223,6 +193,23 @@ variant of P0-6 for one that is too wide, and add an `# Errors` section to each.
 `Mapper::unlink_table` keeps its `Option`: the walk never passes through `table`. Door: settled by
 §329 rule 1 (recorded as D7). Effort: S.
 
+#### P0-8. A safe `PageFormat` implementation can break memory safety
+
+Verified in source and by a run (C-SEALED).
+`PageFormat` is public, neither `unsafe` nor sealed. `Mapper::map` dereferences the address that
+`F::entry_physical_address` returns. The type's contract and the `# Safety` section of
+`Mapper::new` cover the root, the allocator and the pointer transform, and say nothing about the
+format. In the final review of this block, a format with no `unsafe` whose
+`entry_physical_address` answers `0x1000` made the safe `map` end in SIGSEGV. The crate's six
+formats stay sound. `x86_64` 0.15.5 declares `PageTableFrameMapping` and `FrameAllocator`
+as `unsafe trait`. Making the trait `unsafe` or sealing it breaks outside implementers after
+publish. So does each required item added later, and P0-6 adds one. The defect is
+[partsfoundry/page_tables#46](https://github.com/partsfoundry/page_tables/issues/46).
+Change: seal `PageFormat`, as `VirtualAddressKind` is sealed. Door: one-way (D9). Recommend
+sealing, which settles soundness and growth, and unsealing later is compatible; alternative: an
+`unsafe trait` with a `# Safety` section; alternative: state the format's duty in the contract of
+`Mapper::new`. Effort: S.
+
 ### P1 and P2
 
 The P1 and P2 items are in [the appendix](1335-page-tables-release-review/later-items.md). Each P1
@@ -254,10 +241,16 @@ Not run. [Axis 9](1335-page-tables-release-review/what-was-checked.md#the-compar
   Open: whether `PageFormat` exposes the mask. Recommend A, expose it, so a caller can check an
   address first. B keeps it private and compares the decoded address with the one given.
 - D7, the device-table constructors (P0-7). Ruled by §329 rule 1.
-- D8, the exhaustive result enums (P0-1, P0-5). Open. `WalkEnd` and `NextMapped` are public result
-  kinds with no `#[non_exhaustive]`, and P0-5 adds a variant to `WalkEnd`. Recommend A, mark both
-  `#[non_exhaustive]`. B keeps them exhaustive and accepts a break on a new variant. `Half` and
-  `PageSize` stay exhaustive: closed sets of the two halves and the page sizes hardware defines.
+- D8, the exhaustive public enums (P0-1, P0-5). Open. `WalkEnd`, `NextMapped` and `PageSize` have
+  no `#[non_exhaustive]`, and P0-5 adds a variant to `WalkEnd`. Recommend A, mark all three
+  `#[non_exhaustive]`. B keeps them exhaustive and accepts a break on a new variant. For
+  `PageSize`, A leaves room for a size: AMD-Vi encodes other sizes, and `page_table_multiarch`
+  0.6.2 has `Size1M`. B lets a caller, or an outside format's `block_entry`, match every size.
+  `Half` stays exhaustive: a closed set of the two halves.
+- D9, the open `PageFormat` trait (P0-8). Open. Recommend A, seal it, which also lets the crate add a later
+  item without a break. B makes it an `unsafe trait` with a `# Safety` section. C states
+  the format's duty in the contract of `Mapper::new`. B and C keep outside formats, and each new
+  required item breaks them.
 
 ## Names
 
@@ -276,8 +269,8 @@ each shared decision of milestone 1129.
 
 ## Follow-on
 
-- **Outstanding.** The seven P0 and four P1 findings, and rulings for D3 to D6 and D8, before the
-  first publish.
+- **Outstanding.** The eight P0 and four P1 findings, and rulings for D3 to D6, D8 and D9, before
+  the first publish.
 - **Outstanding.** The names round that ratifies the provisional public names and the names D3 to
   D6 add.
 - **Recorded.** The limits the crate's README `BUGS` names: no permission change on a live mapping,
@@ -292,7 +285,7 @@ each shared decision of milestone 1129.
 
 ## Done when
 
-The review is done once its P0, P1 and P2 items read Done or Will not fix, D1 to D8 have rulings,
+The review is done once its P0, P1 and P2 items read Done or Will not fix, D1 to D9 have rulings,
 the names round has ratified its new names, and `script/review-status` lists BUILT.
 
 ## BUGS
@@ -309,9 +302,10 @@ the names round has ratified its new names, and `script/review-status` lists BUI
 The release review of `page_tables` against `x86_64` 0.15.5, `aarch64-paging` 0.12.3,
 `page_table_entry` 0.6.2 and `page_table_multiarch` 0.6.2, with `memory_address_kinds`, `moho_abi`
 and `embedded-hal` in the table and Linux v6.12 and BSD `pmap(9)` reused from 1104. It finds that
-the crate stays standalone. Seven P0 findings block 0.1.0. `MapError` is exhaustive and named
+the crate stays standalone. Eight P0 findings block 0.1.0. `MapError` is exhaustive and named
 against rule 10, `WrongHalf` folds three causes and caps the IOMMU range, and two device-table
-constructors answer `Option` for a refusal. Seven compile-time check constants are public, three
+constructors answer `Option` for a refusal. A safe `PageFormat`
+implementation can break memory safety. Seven compile-time check constants are public, three
 public structs expose fields, and the encoders silently mask a too-wide address. Four P1 and two P2
-items follow. §329 settles D1, D2 and D7; D3 to D6 and D8 wait for the architect, and the block reads
+items follow. §329 settles D1, D2 and D7; D3 to D6, D8 and D9 wait for the architect, and the block reads
 PARTIAL.

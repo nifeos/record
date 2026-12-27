@@ -55,11 +55,11 @@ of the 54 items of the
 | C-DTOR-BLOCK | not applicable | no destructor blocks |
 | C-DEBUG | not met | the six format marker types and `PageTable` derive no `Debug` (P1-1) |
 | C-DEBUG-NONEMPTY | met | each derived output names its type and fields |
-| C-SEALED | met | `VirtualAddressKind` is sealed to the two address kinds; `PageFormat` stays open for a new format |
+| C-SEALED | not met | `VirtualAddressKind` is sealed; `PageFormat` is open and safe, and the safe `Mapper` methods trust its answers (P0-8) |
 | C-STRUCT-PRIVATE | not met | `DirectMemoryAccessRegion`, `WalkStep` and `PageTable` have public fields and cannot grow (P0-4) |
 | C-NEWTYPE-HIDE | met | `Flags` keeps its word private behind constructors and predicates; `Mapper`, `Walk` and the flush token keep their fields private |
 | C-STRUCT-BOUNDS | met | the bounds on `Mapper` are on the allocator, pointer transform, format and address kind its fields use |
 | C-STABLE | not met | the interface names types from `memory_address_kinds` 0.1.0-pre.1 (P2-1) |
 | C-PERMISSIVE | met | MIT OR Apache-2.0, with both texts at the crate root |
 
-Totals: 21 met, 14 not met, 19 not applicable.
+Totals: 20 met, 15 not met, 19 not applicable.

@@ -32,9 +32,46 @@ repository, on a Linux x86_64 host with rustc 1.100.1 and cargo 1.100.1.
 - `cargo package --list --allow-dirty`: 112 files, including `.githooks/`, `.github/`, `CODEOWNERS`, `CONTRIBUTING.md`, `SECURITY.md`, `_typos.toml`, `deny.toml`, `rustfmt.toml` and `docs/` (P1-4).
 - `grep -c '#\[kani::proof\]'` over `src/`: 40; `ls falsifications | wc -l`: 40; `ls host-test-falsifications | wc -l`: 5.
 - `git rev-parse HEAD` printed the commit above.
+- In the final review of the block, a test gave `Mapper` a format with no `unsafe` whose `entry_physical_address` returns `0x1000`. `Mapper::new` was called within its contract, and the safe `map` ended in SIGSEGV (P0-8).
 
 Not run: Kani, mutation testing, fuzzing, the three bare-metal builds, the falsification replay
 and a benchmark.
+
+## The comparators ranked
+
+| crate or system | role | version read | total | 90 days | reverse dependencies | version read released |
+|---|---|---|---|---|---|---|
+| `x86_64` | ranked 1: IA-32e paging, addresses and registers | 0.15.5 | 6,634,763 | 1,269,472 | 86 | 2026-07-11 |
+| `aarch64-paging` | ranked 2: the AArch64 VMSA, stage 1 and stage 2 | 0.12.3 | 253,943 | 18,772 | 3 | 2026-10-22 |
+| `page_table_entry` | ranked 3: entry encodings and a generic entry trait for five architectures | 0.6.2 | 144,800 | 8,695 | 13 | 2026-10-19 |
+| `page_table_multiarch` | neighbor: the generic walk over those entry types, with a cursor | 0.6.2 | 121,673 | 6,955 | 3 | 2026-10-19 |
+| `memory_address_kinds` | integration: the three address types every signature names, not on crates.io | 0.1.0-pre.1 | | | | 2026-12-09 |
+| `moho_abi` | integration: the cross-check development dependency, not on crates.io | 0.1.0-pre.4 | | | | 2026-12-26 |
+| `embedded-hal` | integration: measured, no page-table trait | 1.0.0 | 45,181,922 | 12,180,886 | 1,939 | 2024-01-09 |
+| Linux `arch/*/include/asm/pgtable*.h`, `mm/memory.c` | outside Rust: read in milestone 1104 | v6.12 | | | | |
+| OpenBSD and FreeBSD `pmap(9)` | outside Rust: read in milestone 1104 | as 1104 names | | | | |
+
+## What `page_tables` does better
+
+- Than `x86_64`: one walk serves six formats, two of them IOMMU formats. `x86_64` covers IA-32e
+  alone. Its mapping call is `unsafe`, its flags are arbitrary bitflags, and its `MapperFlush` has
+  a safe `ignore()`. This crate's `map` is safe with its own six formats (P0-8), its constructors cannot form a writable and
+  executable mapping, and its flush token panics if dropped.
+- Than `aarch64-paging`: it covers six formats and two IOMMU formats with no `alloc` feature and no
+  dependency beyond `memory_address_kinds`. Kani proves the aarch64, Sv39, IA-32e and VT-d leaf
+  encodings; P2-2 names the encodings without a harness. A removed mapping returns a token the caller
+  must discharge.
+- Than `page_table_entry`: it includes the walk, the allocator seam and the TLB obligation, not the
+  entry words alone. It types addresses, refuses writable and executable constructors, and encodes
+  the two IOMMU formats.
+- Than `page_table_multiarch`: it encodes VT-d and AMD-Vi as well as four CPU formats, types the
+  three address kinds, and proves the address arithmetic and the encodings P2-2 does not list.
+  `page_table_multiarch`'s cursor flushes the TLB on drop, so a caller cannot forget the flush
+  either, and this crate's token panics on drop. The comparator has a frame callback and range
+  remapping; this crate's `BUGS` records no range walk or iterator.
+- Than Linux v6.12 and the BSD `pmap(9)`: it is a reusable `no_std` library with one interface for
+  six formats and machine-checked proofs. Those kernels implement one interface per architecture
+  inside the kernel itself.
 
 ## The comparators read
 
@@ -49,7 +86,7 @@ version, 0.15.5.
   `src/structures/paging/mapper/mod.rs`. It wraps `VirtAddr` and `PhysAddr` over `u64`, checks
   canonicality and the 52-bit physical field at construction, has `PhysAddrNotValid` and
   `VirtAddrNotValid` error structs, and has a `Mapper` trait for `OffsetPageTable`,
-  `RecursivePageTable` and `MappedPageTable`. It has an `unsafe` `map_to`, `MapToError` with data,
+  `RecursivePageTable` and `MappedPageTable`. It has an `unsafe` `map_to`, `unsafe` `PageTableFrameMapping` and `FrameAllocator` traits, `MapToError` with data,
   and `MapperFlush` with `flush`, `ignore` and `page`. Its page-table flags are bitflags. It
   defaults to nightly features `nightly` and `instructions`.
 - `aarch64-paging` 0.12.3, read from its crates.io archive: `src/lib.rs`, `src/paging.rs` and
@@ -89,7 +126,8 @@ comparison below cites that reading and was not re-read.
 1. Misuse made unrepresentable: the address types cannot take one another's place, and `Flags`
    keeps its word private behind eleven named constructors with no writable-and-executable
    combination. `TranslationLookasideBufferFlush` panics if dropped, the crate seals
-   `VirtualAddressKind`, and `Mapper`, `Walk` and `PageSize` keep their state private. `MapError`
+   `VirtualAddressKind`, and `Mapper`, `Walk` and `PageSize` keep their state private. `PageFormat`
+   is open and safe, so an outside format can break memory safety (P0-8). `MapError`
    is exhaustive (P0-1), the three structs have public fields (P0-4), and seven compile-time check
    constants are public (P0-3). `x86_64` and `page_table_entry` use arbitrary flag bitflags;
    `x86_64`'s `MapperFlush` is only `#[must_use]`, so a dropped one is a compiler warning.
@@ -123,8 +161,8 @@ comparison below cites that reading and was not re-read.
    and `PageTable` derives only `Clone` (P1-1). `DirectMemoryAccessRegion` has no constructor
    (P0-4). The interface names `memory_address_kinds` 0.1.0-pre.1 types (P2-1). No
    `embedded-hal`, `embedded-io` or `core::fmt::Write` trait applies.
-7. The API Guidelines checklist: [the table](api-guidelines.md) marks all 54 items, with 21 met,
-   14 not met and 19 not applicable.
+7. The API Guidelines checklist: [the table](api-guidelines.md) marks all 54 items, with 20 met,
+   15 not met and 19 not applicable.
 8. Documentation shape: the README gives a worked example, the build, test, proof and patch
    commands, the minimum Rust version, the license and a `BUGS` section. The crate page and most
    public items have no example (P1-2), and no fallible function has an `# Errors` section (P1-3).
