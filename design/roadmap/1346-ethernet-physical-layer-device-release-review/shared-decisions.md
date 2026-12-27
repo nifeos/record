@@ -4,7 +4,7 @@ An appendix to [the release review of `ethernet_physical_layer_device`](../1346-
 
 ## Errors
 
-The crate exports no error type. Every fallible function returns the bus's `B::Error`, bounded `core::fmt::Debug` by door G5b group 1 (amendment A, 2026-12-09 UTC) of milestone 1201. The bound means that adding a bound later cannot break an implementor. Each `# Errors` section states the failing call. `read_link` answers `Link::Down` or an unknown speed instead of a refusal. `ieee802_3_miim`'s bus cannot fail, and its `LinkStateError` has no `Display` or `core::error::Error`. `mdio` leaves `type Error` unbounded. `eth-mdio-phy`'s `PhyError<E>` implements `Debug` only. The evidence supports decision 0329 for crates that own errors and does not reopen door G5b group 1.
+The crate exports no error type. Every fallible function returns the bus's `B::Error`, bounded `core::fmt::Debug` by door G5b group 1 (amendment A, 2026-12-09 UTC) of milestone 1201 (the shared network-driver pieces). The bound means that adding a bound later cannot break an implementor. Each `# Errors` section states the failing call. `read_link` answers `Link::Down` or an unknown speed instead of a refusal. `ieee802_3_miim`'s bus cannot fail, and its `LinkStateError` has no `Display` or `core::error::Error`. `mdio` leaves `type Error` unbounded. `eth-mdio-phy`'s `PhyError<E>` implements `Debug` only. The evidence supports decision 0329 for crates that own errors and does not reopen door G5b group 1.
 
 ## DMA regions, doorbells and tails
 
