@@ -139,8 +139,9 @@ The x86_64 path runs these milestones, in order:
 - 1338 (basalt publishes an installable system)
 - 802 (the trivial install that makes a second customer possible: a web page a stranger follows)
 
-Milestone 515 has enough built for a QEMU install (`cargo xtask install-boot`). What its block
-still has open that the path needs is the installer installing a release image. Step 4, milestone
+Milestone 515 (the installer: a stick that puts itself on the machine's disk and is then not
+needed) has enough built for a QEMU install (`cargo xtask install-boot`). What its block still has
+open that the path needs is the installer installing a release image. Step 4, milestone
 756 (`process-tools`, `core-tools` and `disk-tools` are the first code to leave this repository),
 stays a step of this journey and its done condition. The x86_64 install path does not wait on it.
 
