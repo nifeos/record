@@ -56,8 +56,8 @@ these formats, so no fold has a subject.
 
 ## Open decisions
 
-§329 settles D1, D2 and D7, and the refusals in D5 and D6. The rest of D3 to D6, D8 and D9 is open, each
-with its recommendation in [the door list](#one-way-doors). A names round follows their rulings.
+None. §329 settles D1 and D7, and the architect ruled D2 to D6, D8 and D9 on 2026-12-27 (UTC); [the
+door list](#one-way-doors) records each. A names round follows.
 
 ## Goal
 
@@ -99,8 +99,9 @@ Verified in source (C-GOOD-ERR).
 `MapError` has ten variants and no `#[non_exhaustive]`, so a new variant breaks every match. Rule 4
 of §329 (one error convention for the library crates) marks every public error enum and each
 variant with named fields. The crate's other public enums are value sets or result kinds;
-`MapError` is its one error enum. `WalkEnd`, `NextMapped` and `PageSize` can grow, so D8 asks
-whether they take `#[non_exhaustive]`. Change: add `#[non_exhaustive]` to `MapError`. Door:
+`MapError` is its one error enum. `WalkEnd`, `NextMapped` and `PageSize` can grow, and D8 rules that
+they take `#[non_exhaustive]`. Change: add `#[non_exhaustive]` to `MapError`, `WalkEnd`,
+`NextMapped` and `PageSize`. Door:
 settled by §329 rule 4 (recorded as D1). Effort: S.
 
 #### P0-2. `MapError` does not follow rule 10 of §329
@@ -112,7 +113,7 @@ review lists it under the recheck rule of milestone 1129. `aarch64-paging` names
 `MapError`, while `x86_64` uses value names such as `VirtAddrNotValid`. The crate has no module
 that makes `Map` plain. Change: rename `MapError` to `Error` in the crate root, `src/mapper.rs`,
 the documentation, examples, tests and `README.md`, with no alias for the old name. Door: settled
-by §329 rule 10 (recorded as D2). The rename needs one line from the architect to confirm it.
+by §329 rule 10 (recorded as D2), confirmed 2026-12-27 (UTC).
 Effort: S.
 
 #### P0-3. Seven compile-time check constants are public
@@ -128,8 +129,8 @@ names. Each exists only so a compile-time `assert_share_no_bit!` runs, and no ot
 accepts it. `flags.rs` keeps its twin `THE_ACCESS_BITS_SHARE_NO_BIT` as `pub(crate)`. These seven
 are public and documented. Change: make all seven `pub(crate)`,
 as the `flags.rs` constant is. Either way `design/naming.md` ends each name `_DO_NOT_OVERLAP` with
-no leading `THE_`. A private one needs `#[allow(dead_code)]`. Door: one-way at publish (D3). Recommend making them crate-private;
-alternative: keep them public under a names-round ruling. Effort: XS.
+no leading `THE_`. A private one needs `#[allow(dead_code)]`. Door: one-way at publish (D3), ruled 2026-12-27 (UTC):
+make them crate-private. Effort: XS.
 
 #### P0-4. `DirectMemoryAccessRegion`, `WalkStep` and `PageTable` expose public fields
 
@@ -145,8 +146,8 @@ reason is C-STRUCT-PRIVATE and the stricter choice.
 Change: private fields with const accessors for `DirectMemoryAccessRegion` (`base`, `size`,
 `writable`) and a constructor `DirectMemoryAccessRegion::new(base, size, writable)`; private fields
 with const accessors on `WalkStep` (`table`, `index`, `entry`); private `PageTable::entries` with
-`entries(&self) -> &[u64; ENTRIES]`. Door: one-way (D4). Recommend private fields with accessors;
-alternative: add `#[non_exhaustive]` and keep the fields public; alternative: keep them. Effort: S.
+`entries(&self) -> &[u64; ENTRIES]`. Door: one-way (D4), ruled 2026-12-27 (UTC): private
+fields with accessors. Effort: S.
 
 #### P0-5. `MapError::WrongHalf` folds three causes and caps the IOMMU range
 
@@ -162,8 +163,7 @@ For a CPU format `NotCanonical` covers an address between the halves; for `Vtd` 
 covers an address at or above `LOW_HALF_MAPPING_END`. One variant covers both: each is an address
 outside the format's range. Add `NotCanonical` to `WalkEnd` too, which answers
 `OtherHalf` for both today. `next_mapped` answers `WrongHalf` for an address inside `Ia32e`'s reserved page, where `map` answers `ReservedPage`; make it answer `ReservedPage` too. The page's first address is the end of the listing and keeps `End`. `Misaligned` folds four causes: the virtual address, the physical address, the span length and the allocator's frame. `BadRegion` folds the virtual and the physical overflow, and `AlreadyMapped` a mapping and a leftover table. `next_mapped` answers `WrongHalf` for every address on a high-half mapper. Give each cause its own variant. Door: §329 rule 5 settles the split (recorded as D5); the IOMMU
-ceiling stays open. Recommend setting `SPLIT_SHIFT` to 48 for `Vtd` and `AmdVi`; alternative:
-keep 47 and document the limit. Effort: S.
+ceiling takes the ruling of 2026-12-27 (UTC): `SPLIT_SHIFT` 48 for `Vtd` and `AmdVi`. Effort: S.
 
 #### P0-6. The encoders silently mask a physical address outside the format's field
 
@@ -181,11 +181,11 @@ then dereferences it. With an allocator and transform that meet the `# Safety` s
 [partsfoundry/page_tables#51](https://github.com/partsfoundry/page_tables/issues/51). The `x86_64` crate's `PhysAddr::new` panics and
 `try_new` returns `PhysAddrNotValid` for a bit in 63 to 52, and this crate's own IOMMU
 device-table constructors answer `None` for a root outside their mask (P0-7). Change: expose the
-field as a `PageFormat` item, for example `PHYSICAL_ADDRESS_MASK`, and add a `MapError` variant
+field as the `PageFormat` item `PHYSICAL_ADDRESS_MASK`, and add a `MapError` variant
 such as `PhysicalAddressOutOfRange`. Check each physical address and each allocator frame before
 encoding it. Door: §329 rule 1 settles that a too-wide address is refused (recorded as D6);
-whether `PageFormat` exposes the mask stays open. Recommend exposing the mask; alternative: keep it
-private. Effort: M.
+the architect ruled on
+2026-12-27 (UTC) that `PageFormat` exposes the mask. Effort: M.
 
 #### P0-7. The AMD-Vi device-table constructors answer `Option` for a refusal
 
@@ -210,10 +210,8 @@ formats decode the address they encoded, so only the table frame of P0-6 breaks 
 as `unsafe trait`. Making the trait `unsafe` or sealing it breaks outside implementers after
 publish. So does each required item added later, and P0-6 adds one. The defect is
 [partsfoundry/page_tables#46](https://github.com/partsfoundry/page_tables/issues/46).
-Change: seal `PageFormat`, as `VirtualAddressKind` is sealed. Door: one-way (D9). Recommend
-sealing, which with P0-6 settles soundness and growth, and unsealing later is compatible; alternative: an
-`unsafe trait` with a `# Safety` section; alternative: state the format's duty in the contract of
-`Mapper::new`. Effort: S.
+Change: seal `PageFormat`, as `VirtualAddressKind` is sealed. Door: one-way (D9), ruled 2026-12-27 (UTC): seal it,
+which with P0-6 settles soundness and growth, and unsealing later is compatible. Effort: S.
 
 ### P1 and P2
 
@@ -229,44 +227,47 @@ Not run. [Axis 9](1335-page-tables-release-review/what-was-checked.md#the-compar
 - D1, the error enum's growth (P0-1). Ruled by §329 rule 4: every public error enum is
   `#[non_exhaustive]`.
 - D2, the error type's name (P0-2). Ruled by §329 rule 10 (2026-12-25 UTC): a crate's one error
-  family is `Error`. The rename needs one line from the architect to confirm it.
-- D3, the compile-time check constants (P0-3). Open. Recommend A, make the seven constants
-  `pub(crate)`, as `THE_ACCESS_BITS_SHARE_NO_BIT` already is. B keeps them public and sends their
-  names to the names round. Removing a public item after publish breaks; before publish it is
-  free.
-- D4, the public fields (P0-4). Open. Recommend A, private fields with accessors and a constructor
-  for `DirectMemoryAccessRegion`. B adds `#[non_exhaustive]` to the three structs and keeps the
-  fields public. C keeps them. A follows the stricter choice. A and B both stop literal
-  construction and change current call sites; before 0.1.0 the change is cheapest.
+  family is `Error`. Confirmed 2026-12-27 (UTC) on
+  [nifeos/record#1015](https://github.com/nifeos/record/issues/1015): `MapError` becomes `Error`,
+  with no alias.
+- D3, the compile-time check constants (P0-3). Ruled 2026-12-27 (UTC) on
+  [nifeos/record#1009](https://github.com/nifeos/record/issues/1009): option A, the seven constants
+  become `pub(crate)`, each with `#[allow(dead_code)]` and the name `design/naming.md` settles,
+  ending `_DO_NOT_OVERLAP` with no leading `THE_`.
+- D4, the public fields (P0-4). Ruled 2026-12-27 (UTC) on
+  [nifeos/record#1010](https://github.com/nifeos/record/issues/1010): option A, private fields with
+  const accessors on all three structs, a constructor
+  `DirectMemoryAccessRegion::new(base, size, writable)`, and private `PageTable::entries` with
+  `entries(&self) -> &[u64; ENTRIES]`.
 - D5, the `WrongHalf` causes and the IOMMU ceiling (P0-5). §329 rule 5 decides the splits of
-  `WrongHalf` and `Misaligned`. The architect confirms the end of the ratified name `Misaligned`.
-  Open: the IOMMU ceiling. Recommend A, set `SPLIT_SHIFT` to 48
-  for `Vtd` and `AmdVi`, and let `NotCanonical` cover an address at or above
-  `LOW_HALF_MAPPING_END`. B keeps 47 and documents the limit.
+  `WrongHalf`, `Misaligned`, `BadRegion` and `AlreadyMapped`. Confirmed 2026-12-27 (UTC) on
+  [nifeos/record#1016](https://github.com/nifeos/record/issues/1016): `Misaligned` ends and each
+  cause gets its own variant. Ruled 2026-12-27 (UTC) on
+  [nifeos/record#1011](https://github.com/nifeos/record/issues/1011): option A, `SPLIT_SHIFT` 48
+  for `Vtd` and `AmdVi` and `LOW_HALF_MAPPING_END` `1 << 48`.
 - D6, the physical address width (P0-6). §329 rule 1 decides that a too-wide address is refused.
-  Open: whether `PageFormat` exposes the mask. Recommend A, expose it, so a caller can check an
-  address first. B keeps it private and compares the decoded address with the one given.
+  Ruled 2026-12-27 (UTC) on [nifeos/record#1012](https://github.com/nifeos/record/issues/1012):
+  option A, `PageFormat` exposes `PHYSICAL_ADDRESS_MASK`.
 - D7, the device-table constructors (P0-7). Ruled by §329 rule 1.
-- D8, the exhaustive public enums (P0-1, P0-5). Open. `WalkEnd`, `NextMapped` and `PageSize` have
-  no `#[non_exhaustive]`, and P0-5 adds a variant to `WalkEnd`. Recommend A, mark all three
-  `#[non_exhaustive]`. B keeps them exhaustive and accepts a break on a new variant. For
-  `PageSize`, A leaves room for a size: AMD-Vi encodes other sizes, and `page_table_multiarch`
-  0.6.2 has `Size1M`. B lets a caller, or an outside format's `block_entry`, match every size.
-  `Half` stays exhaustive: a closed set of the two halves.
-- D9, the open `PageFormat` trait (P0-8). Open. Recommend A, seal it, which also lets the crate add a later
-  item without a break. B makes it an `unsafe trait` with a `# Safety` section. C states
-  the format's duty in the contract of `Mapper::new`. B and C keep outside formats, and each new
-  required item breaks them.
+- D8, the exhaustive public enums (P0-1, P0-5). Ruled 2026-12-27 (UTC) on
+  [nifeos/record#1013](https://github.com/nifeos/record/issues/1013): option A, `WalkEnd`,
+  `NextMapped` and `PageSize` take `#[non_exhaustive]`. `Half` stays exhaustive: a closed set of
+  the two halves.
+- D9, the open `PageFormat` trait (P0-8). Ruled 2026-12-27 (UTC) on
+  [nifeos/record#1014](https://github.com/nifeos/record/issues/1014): option A, seal `PageFormat`
+  as the crate seals `VirtualAddressKind`, so the crate can add a required item later without a
+  break.
 
 ## Names
 
-The names ratified as built on 2026-11-20 (UTC) stand, except `MapError`, which rule 10 of §329
-reopens (D2), and `MapError::Misaligned`, which rule 5 splits (D5). The seven compile-time check constants were never ratified, and P0-3 recommends
-making them crate-private. The public names added after the ratification are provisional and wait for a names
-round: `MapError::ReservedPage`, `PageFormat::LOW_HALF_MAPPING_END`, `PageSize::size_bytes`,
-`NextMapped`, `Mapper::next_mapped` and `VirtualAddressKind` with its methods `new` and `get`.
-[The appendix](1335-page-tables-release-review/provisional-names.md) lists them and the names the
-recommended changes add.
+The names ratified as built on 2026-11-20 (UTC) stand, except `MapError`, renamed `Error` under rule
+10 of §329 as confirmed on 2026-12-27 (UTC) (D2), and `MapError::Misaligned`, which rule 5 splits as
+confirmed on 2026-12-27 (UTC) (D5). The seven compile-time check constants become crate-private
+under D3, so they add no public name. The public names added after the ratification are provisional
+and wait for a names round: `MapError::ReservedPage`, `PageFormat::LOW_HALF_MAPPING_END`,
+`PageSize::size_bytes`, `NextMapped`, `Mapper::next_mapped` and `VirtualAddressKind` with its methods
+`new` and `get`. [The appendix](1335-page-tables-release-review/provisional-names.md) lists them and
+the names the changes add.
 
 ## Evidence for the shared decisions
 
@@ -275,10 +276,14 @@ each shared decision of milestone 1129.
 
 ## Follow-on
 
-- **Outstanding.** The eight P0 and four P1 findings, and rulings for D3 to D6, D8 and D9, before
+- **Outstanding.** The eight P0 and four P1 findings, which
+  [partsfoundry/page_tables#53](https://github.com/partsfoundry/page_tables/issues/53) builds before
   the first publish.
-- **Outstanding.** The names round that ratifies the provisional public names and the names D3 to
+- **Outstanding.** The names round that ratifies the provisional public names and the names D4 to
   D6 add.
+- **Recorded.** The rulings of 2026-12-27 (UTC) on D2 to D6, D8 and D9, confirmed on
+  [nifeos/record#1009](https://github.com/nifeos/record/issues/1009) to
+  [nifeos/record#1016](https://github.com/nifeos/record/issues/1016).
 - **Recorded.** The limits the crate's README `BUGS` names: no permission change on a live mapping,
   no `unmap_block`, no range walk and no reclamation of an emptied table. It also names the public
   raw table words, the Sv39 and IOMMU limits, and the five host-test patches replayed by hand.
@@ -313,5 +318,5 @@ against rule 10, `WrongHalf` folds three causes and caps the IOMMU range, and tw
 constructors answer `Option` for a refusal. A safe `PageFormat`
 implementation can break memory safety. Seven compile-time check constants are public, three
 public structs expose fields, and the encoders silently mask a too-wide address. Four P1 and two P2
-items follow. §329 settles D1, D2 and D7; D3 to D6, D8 and D9 wait for the architect, and the block reads
-PARTIAL.
+items follow. §329 settles D1 and D7; the architect ruled D2 to D6, D8 and D9 on 2026-12-27 (UTC),
+and the block reads PARTIAL.
