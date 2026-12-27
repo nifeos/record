@@ -31,3 +31,19 @@ corrected comparison of `get_mut` and `into_inner` with `std::sync::Mutex`. A st
 text. Change: update the example revision to the current `main` commit, or replace the literal
 with a placeholder that says to name a commit of `main`. The first release issue replaces it with
 the version line. Door: two-way. Effort: XS.
+
+## P2-3. The wait loop has no backoff
+
+Verified in source and by a run.
+`SpinLock::lock` spins on a Relaxed load and calls `pause()` once per iteration. Under `not(loom)`,
+`pause` calls `core::hint::spin_loop()` once. The benchmark under *Measured performance* matches
+the crate against `spin` 0.12.3 and `spinning_top` 0.4.0. The crate matches the default spin loops
+in that run, but `spinning_top`'s `BackoffSpinlock` is about 3 to 9 times faster per lock under two
+and four contending threads. That gap comes from the wait loop, not the public interface. The
+second benchmark shows the cost: one thread retakes the lock about 1,500 times in a row, and the
+handoff to a waiting thread is 8 to 10 times slower. Change: consider exponential backoff only if
+a smaller cap measured for handoff and fairness improves throughput without those costs; keep the
+current loop otherwise. A local step starts at 0, performs `1 << step` `spin_loop` hints, and then
+grows while it is at most 10, as `spinning_top::relax::Backoff` does. One wait is at most 2,048
+hints. Keep one `loom::thread::yield_now()` per wait under `--cfg loom`, so the five models and the
+falsification patch replay unchanged. No public item changes. Door: two-way. Effort: S.

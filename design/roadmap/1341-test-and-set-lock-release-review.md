@@ -44,9 +44,9 @@ model-checked proof. [The prior art](#prior-art) gives each difference.
 
 - P1-1, the package ships repository files: Open.
 - P1-2, the crate page and public items lack examples: Open.
-- P1-3, the wait loop has no backoff: Open.
 - P2-1, the guard cannot be mapped or leaked: Open.
 - P2-2, the README's dependency revision is stale: Open.
+- P2-3, the wait loop has no backoff: Open.
 
 ## Open decisions
 
@@ -58,7 +58,8 @@ one-way door: each P1 change is two-way, and P2-1 is an additive change that may
 A stranger who needs one small spinlock on a bare-metal target picks this crate over `spin`,
 `spinning_top`, `lock_api` or a kernel lock. The crate holds one flag and its data, needs no
 runtime dependency or feature, and offers a `const fn new` for statics, the standard library's
-method spellings, a loom-checked memory ordering, and a wait loop as fast as the best comparator.
+method spellings, a loom-checked memory ordering, and a wait loop level with the default spin loops
+under contention.
 
 ## What the review read and ran
 
@@ -71,7 +72,7 @@ commands, comparators and the comparison on each axis.
 Measured from the crates.io API on 2026-12-27 (UTC). A stranger wants one test-and-set spinlock
 that guards its data on a bare-metal target. Two Rust crates solve the same problem and rank by
 90-day downloads; `spin-lock` sits below 10,000 in 90 days and is measured and not ranked.
-`lock_api` is the trait and guard layer that `spin` and `spinning_top` build on, and
+`lock_api` is the trait and guard layer that `spinning_top` builds on and `spin` offers, and
 `std::sync::Mutex` is the standard library neighbor, so neither ranks.
 
 | crate or system | role | version read | total | 90 days | reverse dependencies | updated |
@@ -89,10 +90,10 @@ The `updated` column gives the publish date of the version read.
 - Than `spin`: it holds one lock, with no runtime dependency and no feature. With default features
   `spin` pulls `lock_api` and ships `RwLock`, `Once`, `LazyLock` and `Barrier`, with ticket and
   fair locks behind features. The crate proves its ordering with five loom models and a falsification patch, where
-  `spin` has host tests only.
+  `spin` runs its tests under Miri and has no model-checked proof.
 - Than `spinning_top`: it needs no `lock_api` dependency and builds on Rust 1.88, where
   `spinning_top` needs 1.95, and it proves its ordering with loom models and a falsification patch.
-  `spinning_top` offers mapped and leaked guards (P2-1) and a backoff variant (P1-3).
+  `spinning_top` offers mapped and leaked guards (P2-1) and a backoff variant (P2-3).
 - Than `spin-lock`: it has a model-checked proof, current maintenance and users. `spin-lock` last
   published on 2024-03-29, holds 24 downloads in 90 days and has no reverse dependency. Its name
   pair `spin_lock` and `spin-lock` collides on crates.io.
@@ -117,8 +118,8 @@ public item 0.1.0 would freeze. P1 lands before the first release, and P2 may fo
 Verified by a run (C-METADATA).
 The manifest has no `include` list and no `documentation` key. `cargo package --list --allow-dirty`
 names 44 files. They include `.github/`, `.githooks/`, `.gitignore`, `CODEOWNERS`,
-`CONTRIBUTING.md`, `SECURITY.md`, `_typos.toml`, `deny.toml`, `docs/`, `rustfmt.toml` and
-`Cargo.toml.orig`. `jh7110_watchdog` names both keys, and `page_frames` names `documentation` alone.
+`CONTRIBUTING.md`, `SECURITY.md`, `_typos.toml`, `deny.toml`, `docs/` and `rustfmt.toml`.
+`jh7110_watchdog` names both keys, and `page_frames` names `documentation` alone.
 Change: an `include` list naming `/src/**`, `/falsifications/**`, `/README.md`, `/CHANGELOG.md`,
 `/LICENSE-APACHE` and `/LICENSE-MIT`, and `documentation = "https://docs.rs/test_and_set_lock"`.
 Door: two-way. Effort: XS.
@@ -135,20 +136,6 @@ gives examples on `Spinlock`, `SpinlockGuard`, `BackoffSpinlock` and `RawSpinloc
 `src/lib.md`, add an `# Examples` section to each of the six methods and to `SpinLockGuard`, and
 avoid `unwrap` with `?` where an example returns a `Result`. Link each standard type that the docs
 name. Door: two-way. Effort: S.
-
-#### P1-3. The wait loop has no backoff
-
-Verified in source and by a run.
-`SpinLock::lock` spins on a Relaxed load and calls `pause()` once per iteration. Under `not(loom)`,
-`pause` calls `core::hint::spin_loop()` once. The benchmark under *Measured performance* matches
-the crate against `spin` 0.12.3 and `spinning_top` 0.4.0. The crate matches or beats their default
-loops, but `spinning_top`'s `BackoffSpinlock` is about 3 to 9 times faster per lock under two and four
-contending threads. That gap comes from the wait loop, not the public interface. Change: give the
-loop exponential backoff. A local step starts at 0, performs `1 << step` `spin_loop` hints, and
-then grows while it is at most 10, as `spinning_top::relax::Backoff` does. One wait is at most
-2,048 hints. Keep one `loom::thread::yield_now()`
-per wait under `--cfg loom`, so the five models and the falsification patch replay unchanged. No
-public item changes. Door: two-way. Effort: S.
 
 ### P2: may follow
 
@@ -170,11 +157,26 @@ comparator carries its own guard type.
 | contended, two threads | 47.57 ns | 57.03 ns | 63.84 ns | 16.14 ns | 69.33 ns |
 | contended, four threads | 138.27 ns | 195.07 ns | 166.58 ns | 16.13 ns | 99.00 ns |
 
-The crate matches the default spin loops uncontended and beats both under contention in this run.
-`std::sync::Mutex` is slower uncontended and at two threads, and faster than the plain spin loops
-at four threads. `spinning_top`'s exponential backoff variant is fastest under contention (P1-3).
-The uncontended figures vary by about a nanosecond between sessions, and the contended rows vary
-with the host's scheduler.
+A second run on a loaded host compared the crate with `spinning_top` 0.4.0's `BackoffSpinlock`.
+It measured throughput, the longest run of acquisitions by one thread, and the median time from a
+release to the next acquire after a hold.
+
+| measure | `test_and_set_lock` | `spinning_top` `BackoffSpinlock` |
+|---|---|---|
+| throughput, two threads | 132.81 ns | 16.18 ns |
+| throughput, four threads | 180.65 ns | 13.35 ns |
+| acquisitions in a row by one thread, two threads | 68 | 1,676 |
+| acquisitions in a row by one thread, four threads | 20 | 1,441 |
+| release to next acquire after a 20 µs hold, median | 1,383 ns | 13,955 ns |
+| release to next acquire after a 200 µs hold, median | 1,539 ns | 12,633 ns |
+
+The throughput gain of backoff comes with a slower handoff and a less fair lock: one thread
+retakes the lock about 1,500 times in a row, and the handoff to a waiting thread is 8 to 10 times
+slower. P2-3 records this cost. The crate matches the default spin loops uncontended and is level
+with them under contention in this run. `std::sync::Mutex` is slower uncontended and at two
+threads, and faster than the plain spin loops at four threads. `spinning_top`'s exponential backoff
+variant is fastest under contention (P2-3). The uncontended figures vary by about a nanosecond
+between sessions, and the contended rows vary with the host's scheduler.
 
 ## One-way doors
 
@@ -198,9 +200,9 @@ evidence for each shared decision.
 
 ## Follow-on
 
-- **Outstanding.** The P1 findings, which land before the first release, and the two P2 items that
+- **Outstanding.** The P1 findings, which land before the first release, and the three P2 items that
   may follow 0.1.0.
-- **Recorded.** P1-1 to P1-3 and P2-1 to P2-2 are two-way; no break needs an architect under
+- **Recorded.** P1-1 to P1-2 and P2-1 to P2-3 are two-way; no break needs an architect under
   [the documentation standard](../tenets/documentation-standard.md#a-break-needs-an-architect).
 - **Recorded.** [The first-publish appendix](1109-spin-lock-outside-review/first-publish.md)
   records condition 3 open with this block as its source, and 5c met.
@@ -214,8 +216,8 @@ BUILT.
 
 - The review ran no Kani, mutation, fuzz, bare-metal build or hardware litmus. The crate has no
   Kani harness, and its five loom models and falsification patch carry the proof.
-- The crate's five models cover two and three takers at a preemption bound of one under C11, not
-  the silicon, as the crate's BUGS section says.
+- Four of the crate's five models run two threads with no preemption bound, and the three-taker
+  model has a bound of one. All of them check C11, not the silicon, as the crate's BUGS section says.
 - The benchmark compares crates with different guard types and contracts. Each row shows that
   crate's own call shape, not a drop-in replacement.
 - The crates.io figures move after the measurement date.
@@ -227,5 +229,5 @@ BUILT.
 The release review of `test_and_set_lock` against `spin` 0.12.3 and `spinning_top` 0.4.0, with
 `spin-lock` 0.2.1, `lock_api` 0.5.0 and `std::sync::Mutex` in the table. It finds that the crate
 stays standalone: it holds one flag and its data, is `no_std` with no runtime dependency, and five
-loom models replay its source. Three P1 items come before the first release, and two P2 items may
+loom models replay its source. Two P1 items come before the first release, and three P2 items may
 follow; the review opens no one-way door.

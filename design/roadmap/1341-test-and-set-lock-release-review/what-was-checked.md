@@ -25,7 +25,7 @@ rustc 1.101.0 and cargo 1.101.0.
 - `RUSTDOCFLAGS="-D warnings" cargo doc --no-deps --quiet`: exit 0.
 - `RUSTFLAGS="--cfg loom" cargo test --release --lib`: five loom models pass, in 0.02 s.
 - The falsification patch, applied with `patch -p1 --no-backup-if-mismatch < falsifications/interleavings.two_takers_are_exclusive_and_ordered.patch`, made `interleavings::two_takers_are_exclusive_and_ordered` fail. It printed `Causality violation: Concurrent read and write accesses.` and `test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 4 filtered out; finished in 0.00s`. The review then reverted it with `patch -R -p1 --no-backup-if-mismatch`.
-- `cargo package --list --allow-dirty`: 44 files, including `.github/`, `.githooks/`, `.gitignore`, `CODEOWNERS`, `CONTRIBUTING.md`, `SECURITY.md`, `_typos.toml`, `deny.toml`, `docs/`, `rustfmt.toml` and `Cargo.toml.orig` (P1-1).
+- `cargo package --list --allow-dirty`: 44 files, including `.github/`, `.githooks/`, `.gitignore`, `CODEOWNERS`, `CONTRIBUTING.md`, `SECURITY.md`, `_typos.toml`, `deny.toml`, `docs/` and `rustfmt.toml` (P1-1).
 - The benchmark crate, `cargo run --release --quiet`: the table under *Measured performance* in the block.
 - `git rev-parse HEAD` printed the commit above.
 
@@ -75,7 +75,8 @@ and `/api/v1/crates/<name>/reverse_dependencies`. The searches were `spinlock`, 
    feature. Its only manifest dependency is `loom` 0.7 under `cfg(loom)`. No normal build compiles
    it, but a consumer's `Cargo.lock` resolves its tree of about thirty packages, as the README says
    and milestone 1109 (`test_and_set_lock`: what an outside maintainer would fix before it leaves)
-   item 15 accepts. `spin` defaults to `lock_api` and several features;
+   item 15 accepts. `spin` builds on Rust 1.71 and supports targets without native atomics through
+   `portable-atomic`; this crate does neither. `spin` defaults to `lock_api` and several features;
    `spinning_top` needs `lock_api` 0.5; `lock_api` is `no_std`; `std::sync::Mutex` needs the
    standard library. `spin-lock` was measured and not read.
 4. Borrowing against owning: the lock owns its `T`, and the guard borrows the lock for its
@@ -108,4 +109,4 @@ and `/api/v1/crates/<name>/reverse_dependencies`. The searches were `spinlock`, 
    63.84 ns for `spinning_top`; `BackoffSpinlock` takes 16.14 ns. Under four contending threads
    the crate takes 138.27 ns, against 195.07 ns for `spin`, 166.58 ns for `spinning_top` and
    16.13 ns for `BackoffSpinlock`. The command, machine and what each row includes are under
-   *Measured performance* in the block. The gap under contention is P1-3.
+   *Measured performance* in the block. The gap under contention is P2-3.

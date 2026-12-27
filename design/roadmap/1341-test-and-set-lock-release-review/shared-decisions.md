@@ -26,7 +26,7 @@ Not applicable: the crate has no byte sink or source trait and no `embedded-io` 
 
 ## Feature names
 
-None declared. `cfg(loom)` is a build condition, not a Cargo feature, and P1-3 adds no feature.
+None declared. `cfg(loom)` is a build condition, not a Cargo feature, and P2-3 adds no feature.
 
 ## Simulators
 
