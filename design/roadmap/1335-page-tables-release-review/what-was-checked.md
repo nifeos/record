@@ -127,7 +127,7 @@ comparison below cites that reading and was not re-read.
 1. Misuse made unrepresentable: the address types cannot take one another's place, and `Flags`
    keeps its word private behind eleven named constructors with no writable-and-executable
    combination. `TranslationLookasideBufferFlush` panics if dropped, the crate seals
-   `VirtualAddressKind`, and `Mapper`, `Walk` and `PageSize` keep their state private. `PageFormat`
+   `VirtualAddressKind`, and `Mapper` and `Walk` keep their state private. `PageFormat`
    is open and safe, so an outside format can break memory safety (P0-8). `MapError`
    is exhaustive (P0-1), the three structs have public fields (P0-4), and seven compile-time check
    constants are public (P0-3). `x86_64` and `page_table_entry` use arbitrary flag bitflags;

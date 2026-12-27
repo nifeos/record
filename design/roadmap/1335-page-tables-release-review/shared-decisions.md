@@ -6,7 +6,7 @@ interface against the best in its space)](../1129-crate-interfaces-best-in-class
 
 ## Errors
 
-§329 (one error convention for the library crates) decides P0-1, P0-2, P0-5, P0-7 and P1-3. The crate has
+§329 (one error convention for the library crates) decides P0-1, P0-2, P0-5, P0-6, P0-7 and P1-3. The crate has
 one error enum, `MapError`, for every operation. It implements `Debug`, `Display` and
 `core::error::Error`, and derives `Clone`, `Copy`, `PartialEq` and `Eq`. It is exhaustive (P0-1),
 its name departs from rule 10 (P0-2), `WrongHalf` folds three causes (P0-5), and its fallible

@@ -30,7 +30,7 @@ of the 54 items of the
 | C-CRATE-DOC | not met | the crate page gives no example (P1-2) |
 | C-EXAMPLE | not met | most public items carry no example (P1-2) |
 | C-QUESTION-MARK | not met | the README example calls `unwrap` and no example returns a `Result` with `?` (P1-2) |
-| C-FAILURE | not met | eight fallible functions have no `# Errors` section (P1-3); no public function panics except the deliberate `Drop` of the flush token |
+| C-FAILURE | not met | eight fallible functions have no `# Errors` section (P1-3); `PageFormat::index` and `AmdVi::table_entry` panic in a debug build for a `level` at or above `LEVELS`, with no `# Panics` section |
 | C-LINK | met | items link to each other, to the format types and to the design documents |
 | C-METADATA | not met | description, license, repository, readme, keywords and categories are set; `documentation` and an `include` list are not (P1-4) |
 | C-RELNOTES | met | `CHANGELOG.md` has a `0.1.0-pre.1` section |

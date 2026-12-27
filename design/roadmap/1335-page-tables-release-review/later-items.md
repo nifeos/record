@@ -41,8 +41,9 @@ Eight public functions return a `Result`: `Mapper::map`, `Mapper::map_block`, `M
 fallible function's `# Errors` section to list the variants it returns. `aarch64-paging` documents
 each refusal in its `# Errors` section, and the release review of 1334 found the same gap in
 `jh7110_clock_and_reset` before that crate added them.
+`PageFormat::index` and `AmdVi::table_entry` panic in a debug build for a `level` at or above `LEVELS`, with no `# Panics` section.
 Change: add `# Errors` to each of the eight, listing the `MapError` variants it returns, and say
-which input causes each. Door: two-way. Effort: S.
+which input causes each. Add `# Panics` to `index` and `table_entry`. Door: two-way. Effort: S.
 
 ### P1-4. The package ships the repository's own files
 
