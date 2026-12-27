@@ -111,7 +111,7 @@ row left with `serve` on 2026-10-25: its harness is `designware_mobile_storage::
    publish unless the proof job is green. No harness here reads `target_arch`, so stock Kani proves
    them. §218 (prove riscv64 with a pinned Kani fork) applies only if a harness comes to need
    riscv64. Milestone 589 (Kani can prove riscv64 from the hosts we already have) built it.
-6. Soak, as its own repository, until the [soak's five end conditions](../../notes/crate-move.md#the-soaks-five-end-conditions)
+6. Soak, as its own repository, until the [soak's end conditions](../../notes/crate-move.md#the-soaks-end-conditions)
    in the runbook hold.
 7. Publish and consume the release by version, by the runbook's
    [publication steps](../../notes/crate-move.md#publication-and-consumption-by-version).
@@ -186,7 +186,7 @@ A check proves it. In nife, `cargo tree --locked -i designware_mobile_storage` r
 from crates.io with a checksum in `Cargo.lock`, `crates/designware_mobile_storage` no longer exists,
 and the tree builds for all three targets. In `partsfoundry/designware_mobile_storage`, the run that
 published 0.1.0 shows the Kani job green ahead of the publish job, and every harness's falsification
-patch makes its proof fail. The five soak criteria of release step 6 hold before it publishes.
+patch makes its proof fail. The soak's end conditions of release step 6 hold before it publishes.
 
 The name check of release step 1 passes first, by Fork 5 of milestone 857. Before the move,
 `script/crate-standalone designware_mobile_storage` exits 0 in nife, and every row of *What is

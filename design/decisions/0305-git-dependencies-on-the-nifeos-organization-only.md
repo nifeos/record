@@ -13,6 +13,10 @@ as its own repository, consumed by nife from that repository, until evidence sho
 cut are settled. A crate that has left this tree is a dependency of nife that no registry serves, so
 `deny.toml`'s `unknown-git = "deny"` with an empty `allow-git` had to give way.
 
+Since 2026-12-26 (UTC) the soak does not need nife as a consumer: a version may publish before nife
+builds against it (calef's ruling,
+[nifeos/measured_boot#18 (comment)](https://github.com/nifeos/measured_boot/pull/18#issuecomment-8100363184)).
+
 ## The decision
 
 A dependency of this tree may be a git dependency when all three hold:
