@@ -40,7 +40,7 @@ Verified in source and by a run.
 the crate against `spin` 0.12.3 and `spinning_top` 0.4.0. The crate matches the default spin loops
 in that run, but `spinning_top`'s `BackoffSpinlock` is about 3 to 9 times faster per lock under two
 and four contending threads. That gap comes from the wait loop, not the public interface. The
-second, separate benchmark shows the cost: one thread averages about 1,500 acquisitions in a row,
+second, separate benchmark shows the cost: one thread took the lock about 1,500 times in a row,
 and the handoff to a waiting thread is 8 to 10 times slower. Change: consider exponential backoff
 only if a smaller cap measured for handoff and fairness improves throughput without those costs;
 keep the current loop otherwise. `spinning_top::relax::Backoff`, whose wait grows to 2,048

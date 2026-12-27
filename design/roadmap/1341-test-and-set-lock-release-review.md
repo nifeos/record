@@ -159,20 +159,20 @@ comparator carries its own guard type.
 
 A second, separate benchmark compared the crate with `spinning_top` 0.4.0's `BackoffSpinlock` on
 the same CPU model with rustc 1.101.0, at a load average of about 20. It measured time per lock,
-the mean number of acquisitions in a row by one thread, and the median time from a release to the
+the number of acquisitions in a row by one thread, and the median time from a release to the
 next acquire after a hold.
 
 | measure | `test_and_set_lock` | `spinning_top` `BackoffSpinlock` |
 |---|---|---|
 | time per lock, two threads | 132.81 ns | 16.18 ns |
 | time per lock, four threads | 180.65 ns | 13.35 ns |
-| mean acquisitions in a row by one thread, two threads | 68 | 1,676 |
-| mean acquisitions in a row by one thread, four threads | 20 | 1,441 |
+| acquisitions in a row by one thread, two threads | 68 | 1,676 |
+| acquisitions in a row by one thread, four threads | 20 | 1,441 |
 | release to next acquire after a 20 µs hold, median | 1,383 ns | 13,955 ns |
 | release to next acquire after a 200 µs hold, median | 1,539 ns | 12,633 ns |
 
 The faster time per lock of backoff comes with a slower handoff and a less fair lock: one thread
-averages about 1,500 acquisitions in a row. The handoff to a waiting thread is 8 to 10 times
+took the lock about 1,500 times in a row. The handoff to a waiting thread is 8 to 10 times
 slower. P2-3 records this cost. The crate matches the default spin loops uncontended. It leads them
 under contention in the first table, but their order changes between runs, so this review calls
 them level. `std::sync::Mutex` is slower uncontended and at two threads, and faster than the plain
@@ -223,7 +223,8 @@ BUILT.
 - The benchmark compares crates with different guard types and contracts. Each row shows that
   crate's own call shape, not a drop-in replacement.
 - The second, separate benchmark was not run by the review, and its program is not kept, so its
-  figures cannot be repeated.
+  figures cannot be repeated. Whether its acquisitions in a row are means or medians is not
+  recorded.
 - The crates.io figures move after the measurement date.
 - The review reuses the outside review's reading of Linux `qspinlock`, FreeBSD `mtx_lock_spin` and
   OpenBSD `mtx_enter` and did not re-read them.
