@@ -8,4 +8,4 @@ The names that appendix leaves provisional are every name in its [Register types
 
 The review finds that none contradicts the naming rules in force, recommends keeping all of them, and sends them to the names round.
 
-The names the P2 items would add stay provisional for the same round: the re-export adds none; P2-2 adds a public decode name; P2-3 adds reset, probe and advertisement helper names.
+The names the P2 items would add stay provisional for the same round: the re-export adds none. P2-2 adds a public decode name. P2-3 adds reset, probe and advertisement helper names. P2-4 and P2-6 add no public item name. P2-5 adds the optional feature name `defmt`, which waits for the shared ruling of 2026-11-29 (UTC).

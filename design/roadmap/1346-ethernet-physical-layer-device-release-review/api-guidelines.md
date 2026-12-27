@@ -12,7 +12,7 @@ An appendix to [the milestone](../1346-ethernet-physical-layer-device-release-re
 | C-FEATURE | not applicable | no features |
 | C-WORD-ORDER | met | `PhysicalLayerDeviceBusAddress`, `ClauseTwentyTwoRegister`, `ManageableDeviceAddress`, `ClauseFortyFiveRegister` and the register types put the subject first |
 | C-COMMON-TRAITS | met | every public type derives `Debug`, `Clone`, `Copy`, `PartialEq`, `Eq` and `Hash` |
-| C-CONV-TRAITS | not applicable | no conversion between the crate's own types |
+| C-CONV-TRAITS | not met | the register values and `PhysicalLayerDeviceId` have no conversion to or from their integer (P2-6) |
 | C-COLLECT | not applicable | no collection |
 | C-SERDE | not applicable | no serialized form |
 | C-SEND-SYNC | met | every public type holds a word or address, so all are `Send` and `Sync` |
@@ -56,7 +56,7 @@ An appendix to [the milestone](../1346-ethernet-physical-layer-device-release-re
 | C-STRUCT-PRIVATE | met | every register value and `PhysicalLayerDeviceId` keeps its field private |
 | C-NEWTYPE-HIDE | met | each newtype keeps its single field private behind constructors and accessors |
 | C-STRUCT-BOUNDS | not applicable | no generic struct with bounds |
-| C-STABLE | met | one dependency, the ruled `ethernet_link_state` crate |
+| C-STABLE | not met | the interface names `Link` and `MegabitsPerSecond` from `ethernet_link_state` 0.1.0-pre.1, a 0.x crate (P2-4) |
 | C-PERMISSIVE | met | `(MIT OR Apache-2.0) AND BSD-2-Clause` |
 
-Totals: 27 met, 5 not met, 22 not applicable.
+Totals: 26 met, 7 not met, 21 not applicable.

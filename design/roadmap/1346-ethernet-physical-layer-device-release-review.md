@@ -30,10 +30,13 @@ The verdict of the combine question is that the crate stays standalone. Only thi
 - P2-1, the crate does not re-export `ethernet_link_state`: Open.
 - P2-2, the decode cannot be called on registers a caller already read: Open.
 - P2-3, no soft reset, PHY probe or autonegotiation advertisement helper: Open.
+- P2-4, a 0.x dependency appears in the public interface: Open.
+- P2-5, the crate has no optional `defmt` formatting: Open.
+- P2-6, the register values and `PhysicalLayerDeviceId` have no integer conversion: Open.
 
 ## Open decisions
 
-None; the review opens no one-way door.
+None; the review opens no one-way door. The `defmt` feature name in P2-5 is provisional and waits for the shared ruling of 2026-11-29 (UTC).
 
 ## Goal
 
@@ -92,7 +95,7 @@ Not run: the interface does not shape performance. The accessors and the decode 
 
 ## One-way doors
 
-None open. No finding changes a public item of 0.1.0 or renames a public name. P2-1 to P2-3 are additive and may follow 0.1.0; the names they add stay provisional for the names round.
+None open. No finding changes a public item of 0.1.0 or renames a public name. P2-1 to P2-3, P2-5 and P2-6 are additive and may follow 0.1.0; P2-4 is two-way until the 1.0 rule applies. `TestMode` and `SpeedSelection` stay exhaustive because the standard settles each field and a reserved value reads as `None`; `Role` and `PortType` name both values of a one-bit field. The names P2-2 and P2-3 add stay provisional for the names round.
 
 ## Names
 
@@ -104,9 +107,9 @@ The crate and package name `ethernet_physical_layer_device` stands ratified on 2
 
 ## Follow-on
 
-- **Outstanding.** P1-1 and P1-2, which land before the first release, the three P2 additions that may follow 0.1.0, and the names round.
+- **Outstanding.** P1-1 and P1-2, which land before the first release, the P2 items that may follow 0.1.0, and the names round.
 - **Outstanding.** The `documentation` key, which the pull request of step 16 adds, since docs.rs has no page before the first publish.
-- **Recorded.** P1-1, P1-2 and P2-1 to P2-3 are two-way changes. No break needs an architect under [the documentation standard](../tenets/documentation-standard.md#a-break-needs-an-architect).
+- **Recorded.** P1-1, P1-2 and P2-1 to P2-6 are two-way changes. No break needs an architect under [the documentation standard](../tenets/documentation-standard.md#a-break-needs-an-architect).
 - **Recorded.** [The first-publish appendix](1201-shared-network-driver-pieces/ethernet-physical-layer-device-first-publish.md) records condition 3 open with this block as its source, and 5c met.
 
 ## Done when
@@ -122,4 +125,4 @@ The review closes once P1-1 and P1-2 read Done or Will not fix, the names round 
 
 ## Index row
 
-The release review of `ethernet_physical_layer_device` against `ieee802_3_miim` 0.10.0, with `mdio` 0.1.2, `eth-mdio-phy` 0.3.0, `xarxa-driver` 0.2.0, `embassy-net-driver` 0.2.0, `smoltcp` 0.14.0 and `ethernet_link_state` in the table. It finds that the crate stays standalone for the combination above. Two P1 items come before the first release, and three P2 items may follow. The review opens no one-way door.
+The release review of `ethernet_physical_layer_device` against `ieee802_3_miim` 0.10.0, with `mdio` 0.1.2, `eth-mdio-phy` 0.3.0, `xarxa-driver` 0.2.0, `embassy-net-driver` 0.2.0, `smoltcp` 0.14.0 and `ethernet_link_state` in the table. It finds that the crate stays standalone for the combination above. Two P1 items come before the first release, and six P2 items may follow. The review opens no one-way door.

@@ -16,3 +16,18 @@ Verified in source.
 
 Verified in source and in the README BUGS.
 `ieee802_3_miim` offers `reset`, `blocking_reset` and `set_autonegotiation_advertisement`; `eth-mdio-phy` offers `soft_reset` and `enable_auto_negotiation`; the 1201 Follow-on lists a soft reset, a PHY probe that refuses an identifier of all zeros or all ones, and an advertisement helper. Change: after 0.1.0, add additive helpers with provisional names, or record in `BUGS` why one stays out. Door: two-way (additions). Effort: M.
+
+## P2-4. A 0.x dependency appears in the public interface
+
+Verified in source (C-STABLE).
+`read_link` returns `ethernet_link_state::Link`, and `SpeedSelection::megabits_per_second` returns `MegabitsPerSecond`, both from `ethernet_link_state` 0.1.0-pre.1, which is a git tag and not on crates.io. A breaking release of that dependency changes this crate's public interface. Rule 3 of the 1.0.0 section of [the first-publish note](../../../notes/first-publish.md#from-0x-to-100) holds it for the 1.0 release. Change: none before 0.1.0; revisit when `ethernet_link_state` reaches 1.0. Door: two-way until the 1.0 rule applies. Effort: S.
+
+## P2-5. The crate has no optional `defmt` formatting
+
+Verified in source and in the comparators.
+`Cargo.toml` declares no feature, so the public types cannot log through `defmt`. `ieee802_3_miim` 0.10.0 and `eth-mdio-phy` 0.3.0 each derive `defmt::Format` behind an optional `defmt` feature. Change: add an optional `defmt` 1 dependency and a `defmt` feature, derive `defmt::Format` for every public type under it, and state in the README that the default build keeps its one dependency. The name needs the shared ruling of 2026-11-29 (UTC) before the build. That ruling defers the rule for feature names until a second adapter feature exists. Door: two-way (an optional addition after 0.1.0). Effort: XS.
+
+## P2-6. The register values and `PhysicalLayerDeviceId` have no integer conversion
+
+Verified in source (C-CONV-TRAITS).
+Each register value and `PhysicalLayerDeviceId` offers `from_bits` and `to_bits` as inherent `const` methods and implements no `From<u16>`, `From<u32>` or reverse conversion. `ieee802_3_miim` 0.10.0 implements `From<u16>` and its reverse for its registers. Change: implement `From<u16>` and its reverse for each register value, and `From<u32>` and its reverse for `PhysicalLayerDeviceId`, keeping `from_bits` and `to_bits`. Door: two-way (an addition after 0.1.0). Effort: XS.
