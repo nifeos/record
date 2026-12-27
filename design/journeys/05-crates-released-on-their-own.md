@@ -39,9 +39,10 @@ The journey covers every crate that something outside nife could consume (ruled 
 (UTC), recorded in milestone 857). Every move goes bottom-up. A crate's first publish depends on its own readiness alone, under the four
 conditions of [the first-publish note](../../notes/first-publish.md), and each first publish
 still needs the architect's go, which also ratifies the crate's name. The architect reads each
-crate by hand once, at that first publish, and not before it moves (ruled 2026-12-10 (UTC)). The fourth condition is the soak, which ends when its
-[five end conditions](../../notes/crate-move.md#the-soaks-five-end-conditions) hold: 1, 2, 3, 4,
-5a, 5b and 5c. A lane reads the next unbuilt step from the table.
+crate by hand once, at that first publish, and not before it moves (ruled 2026-12-10 (UTC)). The
+fourth condition is the soak, which ends when its
+[end conditions](../../notes/crate-move.md#the-soaks-end-conditions) hold. A lane reads the next
+unbuilt step from the table.
 
 ## Contract crates fold into `moho_abi`
 
@@ -57,7 +58,7 @@ For this journey, ruled 2026-12-01 (UTC):
   `INTERFACE_ID` and `VERSION`, no `partsfoundry` repository holds one, and no nife manifest names
   one, so nife takes each from `moho_abi`. A fold milestone that reads PARTIAL holds release-review
   findings that the module carries on in `moho_abi`, not the fold. The soak in `partsfoundry` and
-  its five end conditions do not apply to these crates.
+  its end conditions do not apply to these crates.
 - Publishing `moho_abi` is outside these steps and needs its own go.
 - `file_system_fixture` leaves as `nifeos/file_system_fixture`, unpublished (nifeos/nife#5035),
   and `boot_ladder` and `grant_plan` stay in nife unpublished; they have no row here.
@@ -120,9 +121,10 @@ maintainer, not by a ruling.
 | 44 | 1109 | | *Provisional.* `test_and_set_lock`: [its first publish](../roadmap/1109-spin-lock-outside-review/first-publish.md) |
 | 45 | 1201 | | *Provisional.* `ethernet_physical_layer_device`: [its first publish](../roadmap/1201-shared-network-driver-pieces/ethernet-physical-layer-device-first-publish.md) |
 
-Where nife pins a commit that is not a tag's, the next step is a pre-release tag on that `main`,
-then a pull request that moves nife's pins from `rev` to the release tag and cites its commit as
-`partsfoundry/<repository>@<commit>`.
+Where nife pins a commit that is not a tag's, the crate's next step is a pre-release tag on that
+`main`. A separate pull request moves nife's pins from `rev` to the release tag and cites its
+commit as `partsfoundry/<repository>@<commit>`; the publish does not wait for it (ruled 2026-12-26
+UTC).
 
 ## Remaining tasks
 
@@ -134,12 +136,12 @@ owns the work. A blocked issue names its blockers in `Blocked-by:` lines. An iss
 |---|---|---|
 | 1 | nothing; built |  |
 | 2, 4, 10, 14, 15 and 16 | nothing; published, and nife takes each by version |  |
-| 3 | the hardware checks of 1060 (bench), the `memory_address_kinds` release, a later tag that nife pins, the publish, nife by version | partsfoundry/extensible_host_controller_interface#67, partsfoundry/memory_address_kinds#19, partsfoundry/extensible_host_controller_interface#69, nifeos/nife#5111 |
-| 5 | the `FLBAS` bench row (bench), the `memory_address_kinds` release, the names round and a later tag that nife pins, the publish, nife by version; not the interrupt parameters of milestone 1123 (the NVMe driver learns of a completion by interrupt, not by polling), which wait for a later release as ruled provisionally on partsfoundry/non_volatile_memory_express#98 | partsfoundry/non_volatile_memory_express#76, partsfoundry/memory_address_kinds#19, partsfoundry/non_volatile_memory_express#78, partsfoundry/non_volatile_memory_express#79, nifeos/nife#5114 |
+| 3 | the hardware checks of 1060 (bench), the `memory_address_kinds` release, a later tag, the publish, nife by version | partsfoundry/extensible_host_controller_interface#67, partsfoundry/memory_address_kinds#19, partsfoundry/extensible_host_controller_interface#69, nifeos/nife#5111 |
+| 5 | the `FLBAS` bench row (bench), the `memory_address_kinds` release, the names round and a later tag, the publish, nife by version; not the interrupt parameters of milestone 1123 (the NVMe driver learns of a completion by interrupt, not by polling), which wait for a later release as ruled provisionally on partsfoundry/non_volatile_memory_express#98 | partsfoundry/non_volatile_memory_express#76, partsfoundry/memory_address_kinds#19, partsfoundry/non_volatile_memory_express#78, partsfoundry/non_volatile_memory_express#79, nifeos/nife#5114 |
 | 6 | the receive tail on the I219 (bench), the combine findings, the releases of `memory_address_kinds`, `ethernet_link_state` and `ethernet_physical_layer_device`, the publish, nife by version | partsfoundry/e1000e_ethernet#87, partsfoundry/e1000e_ethernet#88, partsfoundry/memory_address_kinds#19, partsfoundry/e1000e_ethernet#90, nifeos/nife#5119 |
-| 7 | item 16 of 1074 (bench), the dependency pins by release tag and a later tag that nife pins, the releases of `memory_address_kinds`, `ethernet_link_state` and `ethernet_physical_layer_device`, the publish, nife by version | partsfoundry/designware_ethernet_quality_of_service#60, partsfoundry/designware_ethernet_quality_of_service#94, nifeos/nife#5402, partsfoundry/memory_address_kinds#19, partsfoundry/designware_ethernet_quality_of_service#59, nifeos/nife#5120 |
-| 8 | the eMMC run (bench), the `memory_address_kinds` release, the names round and a later tag that nife pins, the publish, nife by version | partsfoundry/designware_mobile_storage#80, partsfoundry/memory_address_kinds#19, partsfoundry/designware_mobile_storage#105, nifeos/nife#5112 |
-| 9 | the two board questions (bench), the names round and a later tag that nife pins, the publish, nife by version | partsfoundry/jh7110_entropy#69, partsfoundry/jh7110_entropy#70, partsfoundry/jh7110_entropy#71, nifeos/nife#5115 |
+| 7 | item 16 of 1074 (bench), the dependency pins by release tag and a later tag, the releases of `memory_address_kinds`, `ethernet_link_state` and `ethernet_physical_layer_device`, the publish, nife by version | partsfoundry/designware_ethernet_quality_of_service#60, partsfoundry/designware_ethernet_quality_of_service#94, nifeos/nife#5402, partsfoundry/memory_address_kinds#19, partsfoundry/designware_ethernet_quality_of_service#59, nifeos/nife#5120 |
+| 8 | the eMMC run (bench), the `memory_address_kinds` release, the names round and a later tag, the publish, nife by version | partsfoundry/designware_mobile_storage#80, partsfoundry/memory_address_kinds#19, partsfoundry/designware_mobile_storage#105, nifeos/nife#5112 |
+| 9 | the two board questions (bench), the names round and a later tag, the publish, nife by version | partsfoundry/jh7110_entropy#69, partsfoundry/jh7110_entropy#70, partsfoundry/jh7110_entropy#71, nifeos/nife#5115 |
 | 11 to 13 and 25 to 32 | nothing; each contract has folded into `moho_abi` |  |
 | 17, 18, 20 and 21 | nothing; not published, as ruled |  |
 | 22 | nothing; trusted publishing only, and the first-publish token is deleted (done) | partsfoundry/capability_table#53 |
@@ -149,15 +151,15 @@ owns the work. A blocked issue names its blockers in `Blocked-by:` lines. An iss
 | 34 | the fold is built; the combined crate names round, its next release and nife's version pin; each device on a board (bench); `jh7110_clock_and_reset_devices` does not publish on its own | partsfoundry/jh7110_clock_and_reset#69, partsfoundry/jh7110_clock_and_reset#71, partsfoundry/jh7110_clock_and_reset#73, nifeos/nife#5267, partsfoundry/jh7110_clock_and_reset_devices#25 |
 | 35 | nothing; trusted publishing only (done) | partsfoundry/jh7110_pci_express#30 |
 | 36 | the soak, the combine review, the playback run (bench), the publish, nife by version | partsfoundry/jh7110_audio_output#23, partsfoundry/jh7110_audio_output#24, partsfoundry/jh7110_audio_output#25, partsfoundry/jh7110_audio_output#26, nifeos/nife#5113 |
-| 37 | the release-tag pin, the open findings of its outside review ([1337](../roadmap/1337-ethernet-link-state-outside-review.md)), the combine review, the publish, nife by version | nifeos/nife#5402, partsfoundry/ethernet_link_state#25, partsfoundry/ethernet_link_state#24, nifeos/record#970 |
-| 38 | a first tag that nife pins and the soak judged at it, the combine review, the publish, nife by version | partsfoundry/globally_unique_id_partition_table#29, partsfoundry/globally_unique_id_partition_table#30, nifeos/record#963 |
-| 39 | the review package's entry for the `DuplicateRecord` ruling, a first tag that nife pins and the soak judged at it, the combine review, the publish, nife by version | partsfoundry/master_boot_record#26, nifeos/record#967, partsfoundry/master_boot_record#27, partsfoundry/master_boot_record#28, nifeos/record#965 |
-| 40 | a first tag that nife pins and the soak judged at it, the combine review, the publish, nife by version | partsfoundry/network_time_protocol#28, partsfoundry/network_time_protocol#29, nifeos/record#961 |
-| 41 | the `memory_address_kinds` release, a green weekly run at the release commit, a first tag that nife pins and the soak judged at it, the combine review (the open findings, one-way doors and names of [1336](../roadmap/1336-page-frames-release-review.md)), the publish, nife by version | partsfoundry/memory_address_kinds#19, partsfoundry/page_frames#17, partsfoundry/page_frames#18 |
-| 42 | a green release dry run, the `moho_abi` release or a manifest without the version, the `memory_address_kinds` release, a first tag that nife pins (with a weekly run at its commit) and the soak judged at it, the combine review, the publish, nife by version | nifeos/moho_abi#108, partsfoundry/memory_address_kinds#19, partsfoundry/page_tables#38, partsfoundry/page_tables#39, partsfoundry/page_tables#43, nifeos/record#955 |
-| 43 | a first tag that `measured_boot` pins and nife's pin of `measured_boot`, the soak, the combine review, the publish, nife by version | partsfoundry/sha256_digest#34, partsfoundry/sha256_digest#35, nifeos/record#968 |
-| 44 | the hardware litmus run (bench), a first tag that nife pins and the soak judged at it, the combine review, the publish, nife by version | partsfoundry/test_and_set_lock#27, partsfoundry/test_and_set_lock#28, nifeos/record#969; the bench hold is in [the review package](../../notes/crate-reviews/test-and-set-lock.md#what-still-blocks) |
-| 45 | its move check and release dry run, a first tag, nife's pin at the tag, the soak, an outside review, the names round, the combine review, the publish, nife by version | partsfoundry/ethernet_physical_layer_device#19, partsfoundry/ethernet_physical_layer_device#20, partsfoundry/ethernet_physical_layer_device#21, nifeos/record#973; none for the names round, which follows the release review |
+| 37 | the release-tag pin, the combine review (the open findings of [1344](../roadmap/1344-ethernet-link-state-release-review.md)), the publish, nife by version | nifeos/nife#5402, partsfoundry/ethernet_link_state#24, nifeos/record#970 |
+| 38 | a first tag and the soak judged at it, the combine review (the open findings, one-way doors and names of [1340](../roadmap/1340-globally-unique-id-partition-table-release-review.md)), the publish, nife by version | partsfoundry/globally_unique_id_partition_table#29, partsfoundry/globally_unique_id_partition_table#30 |
+| 39 | the review package's entry for the `DuplicateRecord` ruling, a first tag and the soak judged at it, the combine review (the open findings, one-way doors and names of [1342](../roadmap/1342-master-boot-record-release-review.md)), the publish, nife by version | partsfoundry/master_boot_record#26, nifeos/record#967, partsfoundry/master_boot_record#27, partsfoundry/master_boot_record#28, nifeos/record#965 |
+| 40 | a first tag and the soak judged at it, the combine review (the open findings, one-way doors and names of [1345](../roadmap/1345-network-time-protocol-release-review.md)), the publish, nife by version | partsfoundry/network_time_protocol#28, partsfoundry/network_time_protocol#29 |
+| 41 | the `memory_address_kinds` release, a green weekly run at the release commit, a first tag and the soak judged at it, the combine review (the open findings, one-way doors and names of [1336](../roadmap/1336-page-frames-release-review.md)), the publish, nife by version | partsfoundry/memory_address_kinds#19, partsfoundry/page_frames#17, partsfoundry/page_frames#18 |
+| 42 | a green release dry run, the `moho_abi` release or a manifest without the version, the `memory_address_kinds` release, a first tag (with a weekly run at its commit) and the soak judged at it, the combine review, the publish, nife by version | nifeos/moho_abi#108, partsfoundry/memory_address_kinds#19, partsfoundry/page_tables#38, partsfoundry/page_tables#39, partsfoundry/page_tables#43, nifeos/record#955 |
+| 43 | a first tag that `measured_boot` pins, the soak, the combine review (the open findings, the one-way door and the provisional names of [1339](../roadmap/1339-sha256-digest-release-review.md)), the publish, nife by version | partsfoundry/sha256_digest#34, partsfoundry/sha256_digest#35, nifeos/record#968 |
+| 44 | the hardware litmus run (bench), a first tag and the soak judged at it, the combine review (the open findings of [1341](../roadmap/1341-test-and-set-lock-release-review.md)), the publish, nife by version | partsfoundry/test_and_set_lock#27, partsfoundry/test_and_set_lock#28, nifeos/record#969; the bench hold is in [the review package](../../notes/crate-reviews/test-and-set-lock.md#what-still-blocks) |
+| 45 | its move check and release dry run, a first tag, the soak, an outside review, the names round, the combine review (the open findings of [1346](../roadmap/1346-ethernet-physical-layer-device-release-review.md)), the publish, nife by version | partsfoundry/ethernet_physical_layer_device#19, partsfoundry/ethernet_physical_layer_device#20, partsfoundry/ethernet_physical_layer_device#21, nifeos/record#973; none for the names round, which follows the release review |
 
 ## Order, and what has no row
 

@@ -91,7 +91,7 @@ out.
    `kani-github-action`, lint, release. Its release workflow refuses to publish unless the proof job
    is green. No harness here reads `target_arch`, so stock Kani proves them. §218 (prove riscv64 with a pinned Kani fork) applies only if a harness comes to need riscv64. Milestone 589 (Kani
    can prove riscv64 from the hosts we already have) built it.
-6. Soak, as its own repository, until the [soak's five end conditions](../../notes/crate-move.md#the-soaks-five-end-conditions)
+6. Soak, as its own repository, until the [soak's end conditions](../../notes/crate-move.md#the-soaks-end-conditions)
    in the runbook hold. This crate is the pilot and soaks first: it is the smallest crate with a real cut, and
    the cut is where refactor lessons show up.
 7. Publish and consume the release by version, by the runbook's
@@ -131,8 +131,7 @@ harness.
   depend on `partsfoundry/jh7110_entropy` by `rev` `df37dc9` (§305), a commit 6 commits past its tag `v0.3.0-pre.1`. The
   verify table, the Kani reach list and the trust-boundary table no longer list it; the repository's
   own `proofs / kani` and `proofs / falsify` jobs prove the four harnesses.
-- End condition 1 holds: nife builds against the repository at that commit and its `main` is green.
-  Condition 2 holds: the first scheduled weekly run, on 2026-11-02 (UTC), is green. Condition 4
+- Condition 2 holds: the first scheduled weekly run, on 2026-11-02 (UTC), is green. Condition 4
   holds: `docs/stranger-test.md` there records a run on 2026-10-31. Condition 3 holds: the
   `release` workflow's gate and rehearse jobs passed at `522b98b` on 2026-11-11 (UTC), run
   42997968584. Condition 5, measured 2026-11-26 (UTC) at the crate's `main` `eac91ef`: check 5b
@@ -144,7 +143,7 @@ harness.
   `components` and `machine_discovery` pin `df37dc9`, 6 commits past `v0.3.0-pre.1` with the same
   source (only the README differs), and the board check pins `ee0bde8`, an untagged commit between
   `v0.2.0` and `v0.3.0-pre.1`, with `version = "0.2.0"`. No `[patch]` names the crate. The soak
-  ends when one nife pull request moves all four pins to a tag's commit and 5b holds from that tag.
+  no longer waits for those pins (ruled 2026-12-26 UTC).
 - A bump of the pin is a separate pull request citing the landed commit as
   `partsfoundry/jh7110_entropy@<sha>`.
 
@@ -171,7 +170,7 @@ A check proves it. In nife, `cargo tree --locked -i jh7110_entropy` resolves to 
 crates.io with a checksum in `Cargo.lock`, `crates/jh7110_entropy` no longer exists, and the tree
 builds for all three targets. In `partsfoundry/jh7110_entropy`, the run that published 0.1.0 shows the
 Kani job green ahead of the publish job, and every harness's falsification patch makes its proof
-fail. The five soak criteria of release step 6 hold before it publishes.
+fail. The soak's end conditions of release step 6 hold before it publishes.
 
 Two checks of the shared template (milestone 887) are this crate's, because it publishes first.
 Ruled A, 2026-10-22 (UTC): the first-publish and semver-baseline checks of the template move to
@@ -230,9 +229,9 @@ links it carried, by milestone 857's provenance rule.
 
 ## Follow-on
 
-- **Outstanding.** The soak's end condition 5 and release step 7. Checked 2026-11-26 (UTC):
-  conditions 1 to 4 hold, checks 5b and 5c hold, and 5a waits on nife's pins moving to a tag's
-  commit (*The soak* above); nothing has published.
+- **Outstanding.** Release step 7. Checked 2026-11-26 (UTC): conditions 2 to 4 hold, checks 5b and
+  5c hold, and nothing has published. The nife pin that 5a waited on no longer holds the soak
+  (ruled 2026-12-26 UTC).
 - **Recorded.** Ruled 2026-11-02 UTC: until `jh7110_entropy` reaches crates.io, nife depends on
   `partsfoundry/jh7110_entropy` by git revision (`rev = "df37dc91383c4226b0266499c48de7e5e92ecb99"`, with `version = "0.3.0-pre.1"`).
   A crates.io version replaces the pin after the soak release dry run.

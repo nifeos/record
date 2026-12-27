@@ -70,7 +70,10 @@ harness's comment, where the template reads it, so those records pass `falsify.p
 
 ## Creating the repository
 
-5. Create it (lane).
+5. Post the one-line confirmation (`skills/writing/SKILL.md` in nifeos/agent_workflow, "Asking for a
+   ruling"), and create it after the architect confirms (lane). Creating a repository is an outward
+   step, so the confirmation is still needed when a ruling already sent the move there ([ruled on
+   nifeos/agent_workflow#758 (comment)](https://github.com/nifeos/agent_workflow/pull/758#issuecomment-8114821987)).
 
    ```sh
    gh repo create partsfoundry/<crate> --public --description "<one line from the manifest>"
@@ -226,21 +229,23 @@ harness's comment, where the template reads it, so those records pass `falsify.p
 
 Dependabot opens a later bump of the pin; the lane that takes it sets `version` to the new tag's.
 
-## The soak's five end conditions
+## The soak's end conditions
 
 Every crate soaks as its own repository before it publishes (ruled 2026-10-17 UTC; §305 (git
 dependencies are allowed on `nifeos/*` only, pinned to a landed commit)). The soak ends, with no
-duration, when all five conditions hold (condition 5 ruled 2026-11-26 UTC, nifeos/record#48).
-Condition 5 does not read `weekly / semver`, which succeeds whatever it finds.
+duration, when all four conditions hold (condition 5 ruled 2026-11-26 UTC, nifeos/record#48).
+Conditions 1 and 5a ended on 2026-12-26 (UTC): nife no longer has to build against a version of a
+crate before that version publishes, for first publishes and updates alike
+([nifeos/measured_boot#18 (comment)](https://github.com/nifeos/measured_boot/pull/18#issuecomment-8100363184)).
+Condition 5 has two checks, 5b and 5c, and does not read `weekly / semver`, which succeeds
+whatever it finds.
 
 | condition | check | who |
 |---|---|---|
-| 1. nife builds and passes CI against the pinned commit, with no path dependency left | `git grep -n 'path = .*crates/<crate>' -- '*.toml'` is empty, and `gh run list -R nifeos/nife --branch main --workflow ci.yml --limit 1` shows success at or after the step 14 merge | lane |
 | 2. the template's weekly run is green | `gh run list -R partsfoundry/<crate> --workflow weekly.yml --limit 1 --json conclusion` prints `success`; `gh workflow run weekly.yml -R partsfoundry/<crate>` starts one early | lane |
 | 3. a release dry run is green | `gh workflow run release.yml -R partsfoundry/<crate> -f version=<manifest version> -f dry-run=true`, then that run's `gate` succeeds and it creates no tag | lane |
 | 4. the stranger test builds and proves the crate from its README alone | `grep '^Last run:' docs/stranger-test.md` in the crate repository prints a date, with that run's appendix beside it | step 12 |
-| 5a. every consumer in nife builds against the tagged release, unpatched | `git grep -n '^<crate> = ' -- '*.toml'` in nife, `tools/` included: each pin is the release tag `v<version>` with `version` that tag's; `Cargo.lock` names that tag's commit; no `[patch]` names it | lane |
-| 5b. `cargo-semver-checks` finds no break from that tag to `main` | `cargo semver-checks --baseline-rev v<version> --release-type minor` passes a nonzero count; a pre-release without `--release-type` skips every check | lane |
+| 5b. `cargo-semver-checks` finds no break from the pre-release tag under judgment, `v<version>`, to `main` | `cargo semver-checks --baseline-rev v<version> --release-type minor` passes a nonzero count; a pre-release without `--release-type` skips every check | lane |
 | 5c. no open issue, milestone or BUGS entry proposes a break | read the crate's open issues, `gh search issues --owner nifeos --owner partsfoundry --state open <crate>`, its `BUGS` and each unbuilt milestone naming it | lane |
 
 ## Publication and consumption by version
@@ -290,8 +295,8 @@ publishes.
 
 ## What calef does
 
-calef approves step 16, sets the token of step 17, approves the `crates-io` deployment of step 18
-and takes step 19. Every other step is a lane's.
+calef confirms the repository's creation at step 5, approves step 16, sets the token of step 17,
+approves the `crates-io` deployment of step 18 and takes step 19. Every other step is a lane's.
 
 ## BUGS
 
