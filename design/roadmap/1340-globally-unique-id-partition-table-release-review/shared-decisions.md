@@ -19,7 +19,7 @@ Comparators: `gptman` has one `#[non_exhaustive]` `Error` with `Display` and `st
 `gpt` has `GptError` and `HeaderError`. `gpt_disk_types` has several error enums with `Display` and
 `core::error::Error`; `hadris-part` has a public `TableError` with private fields and a public
 `Detail` enum. `uguid` gives its parse error the failing byte index. One `Error` covers the crate's
-shared table entry points under rule 8; `Span` (whose two functions share `ZeroTransferSize`),
+shared table entry points under rule 8. `Span` (whose two functions share `ZeroTransferSize`),
 `Entry::blocks`, each of the two name functions (`EntryNameError`, `EntryNameBufferError`), and
 `PartitionTable::check_disk_size` (`DiskSizeError`) get separate error types, because their causes
 share no variant with a table entry point.
