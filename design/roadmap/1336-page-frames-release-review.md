@@ -21,11 +21,11 @@ The verdict of the combine question is that the crate stays standalone. No compa
 
 ## Finding status
 
-- P0-1, `Stats` exposes public fields: Open.
-- P0-2, `try_aligned` answers `Option` for a refusal: Open.
-- P0-3, the contiguous allocations fold refusals into `None`: Open.
-- P1-1, three public names await a names round: Open.
-- P1-2, the value types lack traits: Open.
+- P0-1, `Stats` exposes public fields: Done, partsfoundry/page_frames@c96c9fd459b65b5af3e49ca969e3cd09891b6628 (partsfoundry/page_frames#21).
+- P0-2, `try_aligned` answers `Option` for a refusal: Done, partsfoundry/page_frames@c96c9fd459b65b5af3e49ca969e3cd09891b6628 (partsfoundry/page_frames#21).
+- P0-3, the contiguous allocations fold refusals into `None`: Done, partsfoundry/page_frames@c96c9fd459b65b5af3e49ca969e3cd09891b6628 (partsfoundry/page_frames#21).
+- P1-1, three public names await a names round: Done, partsfoundry/page_frames@c96c9fd459b65b5af3e49ca969e3cd09891b6628 (partsfoundry/page_frames#21).
+- P1-2, the value types lack traits: Done, partsfoundry/page_frames@c96c9fd459b65b5af3e49ca969e3cd09891b6628 (partsfoundry/page_frames#21).
 - P1-3, the crate page and public items lack examples: Open.
 - P1-4, a span past `2^64` breaks the top frame: Open.
 - P1-5, the package ships repository files: Open.
@@ -37,7 +37,7 @@ The verdict of the combine question is that the crate stays standalone. No compa
 
 ## Open decisions
 
-D1 and D4 are open, each with its recommendation under [One-way doors](#one-way-doors). Rule 1 of §329 (one error convention for the library crates) settles D2 and D3.
+None; D1 to D4 carry rulings. D1 (private fields with `frames` and `used_frames` accessors) and D4 (the renames and `PhysicalAddressError`) are ruled 2026-12-27 (UTC) in [the ruling comment](https://github.com/partsfoundry/page_frames/pull/21#issuecomment-8127450339). D2 reads `Result<Self, PhysicalAddressError>` and D3 `Result<PageFrame, AllocateError>`, confirmed by [the second ruling](https://github.com/partsfoundry/page_frames/pull/21#issuecomment-8132529385) of the same day. Each is under [One-way doors](#one-way-doors).
 
 ## Goal
 
@@ -143,10 +143,10 @@ The crate is fastest at one-frame allocation and frees a run about as fast as `b
 
 ## One-way doors
 
-- D1, the `Stats` fields (P0-1). Open. Recommend A, private fields with `const fn frames(&self) -> usize` and `const fn used_frames(&self) -> usize` accessors. B adds `#[non_exhaustive]` and keeps the fields public; C keeps the struct as it is. A private field can become public later, and a public one cannot become private.
-- D2, the `try_aligned` refusal (P0-2). Settled by §329 rule 1: `Result<Self, AlignmentError>`. The shape follows §329 rules 2, 4 and 9. Rule 10 asks a type for a bad value to name the value, so D4 weighs the name `AlignmentError` against one that names the address.
-- D3, the contiguous refusals (P0-3). Settled by §329 rule 1: `Result<PageFrame, AllocError>` with the five variants. Rules 4, 5, 8 and 9 settle the enum's shape.
-- D4, the names (P1-1). Open. Recommend A, keep the three built provisional names `bitmap_size_bytes`, `alloc_contiguous_aligned` and `free_contiguous`, and take the new names from this review as written: `AlignmentError`, `AllocError`, its five variants, `Stats::frames` and `Stats::used_frames`. B renames some of the built names; the names round weighs each. The new names for P2-2 and P2-3 stay provisional for the same round.
+- D1, the `Stats` fields (P0-1). Ruled 2026-12-27 (UTC): private fields with `const fn frames(&self) -> usize` and `const fn used_frames(&self) -> usize` accessors, as [the ruling](https://github.com/partsfoundry/page_frames/pull/21#issuecomment-8127450339) records. A private field can become public later, and a public one cannot become private.
+- D2, the `try_aligned` refusal (P0-2). Confirmed 2026-12-27 (UTC) by [the second ruling](https://github.com/partsfoundry/page_frames/pull/21#issuecomment-8132529385): `Result<Self, PhysicalAddressError>`. The shape follows §329 rules 2, 4 and 9. Rule 10 asks a type for a bad value to name the value, so the error names the address.
+- D3, the contiguous refusals (P0-3). Confirmed 2026-12-27 (UTC) by [the second ruling](https://github.com/partsfoundry/page_frames/pull/21#issuecomment-8132529385): `Result<PageFrame, AllocateError>` with the five variants. Rules 4, 5, 8 and 9 settle the enum's shape.
+- D4, the names (P1-1). Ruled 2026-12-27 (UTC) in [the ruling](https://github.com/partsfoundry/page_frames/pull/21#issuecomment-8127450339): `alloc`, `alloc_contiguous` and `alloc_contiguous_aligned` become `allocate`, `allocate_contiguous` and `allocate_contiguous_aligned`; `AllocError` becomes `AllocateError`; the error of `PageFrame::try_aligned` is `PhysicalAddressError`; and `bitmap_size_bytes`, `free_contiguous`, `Stats::frames`, `Stats::used_frames` and the five variants stand as recommended. The names for P2-2 and P2-3 stay provisional.
 
 ## Names
 
@@ -158,14 +158,15 @@ The names that the 2026-11-20 (UTC) ruling ratified stand, except one parameter.
 
 ## Follow-on
 
-- **Outstanding.** The open P0 and P1 findings, rulings for D1 and D4, rulings under §329 for the new error types, and the names round.
-- **Recorded.** The P0 changes break the interface of a crate that nife pins, so the pull request that makes them in `partsfoundry/page_frames` carries the `needs-architect` label, under [the documentation standard](../tenets/documentation-standard.md#a-break-needs-an-architect).
+- **Outstanding.** P1-3 to P1-5, still unbuilt in the crate's main at partsfoundry/page_frames#21, checked on 2026-12-27 (UTC).
+- **Done.** P0-1 to P0-3, P1-1 and P1-2, and the rulings for D1 to D4, in partsfoundry/page_frames#21, merged at `partsfoundry/page_frames@c96c9fd459b65b5af3e49ca969e3cd09891b6628`.
+- **Recorded.** The P0 changes broke the interface of a crate that nife pins, so the pull request that made them in `partsfoundry/page_frames` carried the `needs-architect` label, under [the documentation standard](../tenets/documentation-standard.md#a-break-needs-an-architect).
 - **Recorded.** P2-1 to P2-5 may follow 0.1.0 as two-way fixes and additions.
-- **Recorded.** The first-publish appendix [1103](1103-page-frames-outside-review/first-publish.md) records condition 3 open with this block as its source, and condition 2 open on the three provisional names.
+- **Recorded.** The first-publish appendix [1103](1103-page-frames-outside-review/first-publish.md) records condition 2 met, condition 3 open with this block as its source, and condition 4's item 5c open on the block's open interface findings.
 
 ## Done when
 
-The review closes once its P0 and P1 items read Done or Will not fix, D1 and D4 have rulings, the names round ratifies its new names, and `script/review-status` lists BUILT.
+The review closes once its P0 and P1 items read Done or Will not fix and `script/review-status` lists BUILT.
 
 ## BUGS
 
@@ -176,4 +177,4 @@ The review closes once its P0 and P1 items read Done or Will not fix, D1 and D4 
 
 ## Index row
 
-The release review of `page_frames` against `buddy_system_allocator` 0.13.0, `customizable-buddy` 0.0.4, `bitmap-allocator` 0.4.6, `free-list` 0.3.4, `frame-alloc` 0.1.0, `osdk-frame-allocator` 0.19.0, `x86_64` 0.15.5, `bootloader_api` 0.11.17 and `buddy-alloc` 0.6.0. It finds that the crate stays standalone: it borrows its bitmap, carries typed physical frames, has no `unsafe` and proves its invariants with Kani. Three P0 items and five P1 items come before 0.1.0, and five P2 items may follow; D1 and D4 wait for the architect.
+The release review of `page_frames` against `buddy_system_allocator` 0.13.0, `customizable-buddy` 0.0.4, `bitmap-allocator` 0.4.6, `free-list` 0.3.4, `frame-alloc` 0.1.0, `osdk-frame-allocator` 0.19.0, `x86_64` 0.15.5, `bootloader_api` 0.11.17 and `buddy-alloc` 0.6.0. It finds that the crate stays standalone: it borrows its bitmap, carries typed physical frames, has no `unsafe` and proves its invariants with Kani. Three P0 items and five P1 items come before 0.1.0: P0-1 to P0-3, P1-1 and P1-2 are done, and P1-3 to P1-5 remain open. Five P2 items may follow, and D1 to D4 are ruled.

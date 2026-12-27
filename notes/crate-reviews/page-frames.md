@@ -4,7 +4,7 @@
 [crate-reviews.md](../crate-reviews.md), in its own file because the packages together outgrow the
 page.*
 
-This package holds the crate's public names ruled on 2026-11-20 (UTC), and the clearance of the
+This package holds the crate's public names ruled on 2026-11-20 (UTC) and 2026-12-27 (UTC), and the clearance of the
 crate for its move to its own repository. It follows
 [milestone 1103 (what an outside maintainer would fix before 0.1.0)](../../design/roadmap/1103-page-frames-outside-review.md)
 and describes the crate as `main` plus this branch leaves it.
@@ -18,7 +18,7 @@ handed out. It allocates single frames and contiguous runs for direct memory acc
 reports the longest free run (free frames and contiguity are different numbers) and reports counts.
 The crate is `no_std` with no dependency, `#![forbid(unsafe_code)]`, and has ten Kani harnesses,
 each with a falsification patch. Nothing in it points back into nife. The public names ruled on
-2026-11-20 (UTC) are ratified.
+2026-11-20 (UTC) and 2026-12-27 (UTC) are ratified.
 
 ## Identity
 
@@ -83,9 +83,10 @@ template's workflows run in the new repository.
 | kind | items |
 |---|---|
 | constant | `FRAME_BYTES` (4096) |
-| a frame | `PageFrame`: `from_physical_address`, `try_aligned`, `containing`, `physical_address` |
-| counts | `Stats { frames, used_frames }` and `free_frames()` |
-| the allocator | `PageFrameAllocator<'a>`: `bitmap_size_bytes`, `page_frames_in`, `page_frames_covering`, `new(base, total, bitmap)`, `stats`, `mark_free(start, bytes)`, `mark_used(start, bytes)`, `alloc`, `alloc_contiguous(count)`, `alloc_contiguous_aligned`, `largest_free_run`, `free`, `free_contiguous`, `is_used` |
+| a frame | `PageFrame`: `from_physical_address`, `try_aligned` (returns `Result<Self, PhysicalAddressError>`), `containing`, `physical_address` |
+| counts | `Stats` with private fields behind `frames()` and `used_frames()` accessors, and `free_frames()` |
+| errors | `PhysicalAddressError`, the error of `try_aligned`; `AllocateError` (`OutOfMemory`, `ZeroFrames`, `RequestTooLarge`, `AlignmentNotPowerOfTwo`, `AlignmentOverflow`), the error of the contiguous allocations |
+| the allocator | `PageFrameAllocator<'a>`: `bitmap_size_bytes`, `page_frames_in`, `page_frames_covering`, `new(base, total, bitmap)`, `stats`, `mark_free(start, size_bytes)`, `mark_used(start, size_bytes)`, `allocate`, `allocate_contiguous(count)` and `allocate_contiguous_aligned`, the last two returning `Result<PageFrame, AllocateError>`, `largest_free_run`, `free`, `free_contiguous`, `is_used` |
 
 No nife type, capability or handoff appears in a public signature.
 
@@ -94,8 +95,8 @@ What a stranger may find surprising:
 - The allocator starts with every frame used. `mark_free` frees only whole frames inside the
   range, and `mark_used` claims every frame the range touches. An edge mistake wastes a frame
   and never hands out a held one.
-- `from_physical_address` panics on an unaligned address; `try_aligned` returns `None` and
-  `containing` rounds down.
+- `from_physical_address` panics on an unaligned address; `try_aligned` returns
+  `Result<Self, PhysicalAddressError>` and `containing` rounds down.
 - `page_frames_in` is the whole frames in a span and `page_frames_covering` rounds up.
 - `free` panics on a frame that is already free (a double free) and on a frame outside the span;
   `free_contiguous` panics on the same two cases for a run. The allocator's bitmap records one
@@ -110,12 +111,18 @@ it names and fails its harness.
 
 ## Names
 
-Ratified 2026-11-20 (UTC): every public name as it stood then, as built. The rename lane applied
-the two rulings of 2026-11-19 UTC and 2026-11-14 UTC and the two-way renames of item 8, with no
-alias of an old spelling. `alloc` is std's spelling, with std's meaning.
+Ratified 2026-11-20 (UTC): every public name as it stood then, as built, except the names the
+2026-12-27 (UTC) ruling renames. The rename lane applied the two rulings of 2026-11-19 UTC and
+2026-11-14 UTC and the two-way renames of item 8, with no alias of an old spelling.
 
-Three public names are newer than that ruling and provisional: `bitmap_size_bytes` (was
-`bitmap_bytes`), `alloc_contiguous_aligned` and `free_contiguous`.
+Ratified 2026-12-27 (UTC), in [the ruling comment](https://github.com/partsfoundry/page_frames/pull/21#issuecomment-8127450339):
+the fields of `Stats` are private behind the const accessors `frames` and `used_frames`; `alloc`,
+`alloc_contiguous` and `alloc_contiguous_aligned` become `allocate`, `allocate_contiguous` and
+`allocate_contiguous_aligned`; `AllocError` becomes `AllocateError` with the variants `OutOfMemory`,
+`ZeroFrames`, `RequestTooLarge`, `AlignmentNotPowerOfTwo` and `AlignmentOverflow`; the error of
+`PageFrame::try_aligned` is `PhysicalAddressError`; and `bitmap_size_bytes` and `free_contiguous`
+stand as the review recommended. The naming rule of 2026-12-09 (UTC) makes the parameter `bytes` of
+`mark_free` and `mark_used` `size_bytes`. Every public name is ratified.
 
 | item | kind | spelling and reason | status |
 |---|---|---|---|
@@ -123,22 +130,26 @@ Three public names are newer than that ruling and provisional: `bitmap_size_byte
 | `FRAME_BYTES` | constant | unit on the name, as `PAGE_BYTES` does elsewhere in the tree (was `FRAME_SIZE`) | ratified |
 | `PageFrame` | struct | the standard term; also the kernel's capability name | ratified |
 | `PageFrame::from_physical_address` | function | spelled out (was `from_addr`) | ratified |
-| `PageFrame::try_aligned` | function | returns `None` on an unaligned address; provisional block from item 5 | ratified |
+| `PageFrame::try_aligned` | function | returns `Result<Self, PhysicalAddressError>` on an unaligned address | ratified 2026-12-27 (UTC) |
 | `PageFrame::containing` | function | rounds down to the frame holding an address; kept | ratified |
 | `PageFrame::physical_address` | function | spelled out (was `addr`) | ratified |
+| `PhysicalAddressError` | struct | the error of `try_aligned`, named after the value; was `AlignmentError` | ratified 2026-12-27 (UTC) |
 | `Stats` | struct | counts of frames | ratified |
-| `Stats::frames`, `Stats::used_frames` | fields | the unit is the frame (were `total`, `used`) | ratified |
+| `Stats::frames`, `Stats::used_frames` | accessors | const accessors over private fields, the unit is the frame (were fields `total`, `used`) | ratified 2026-12-27 (UTC) |
 | `Stats::free_frames` | function | free count (was `free`) | ratified |
 | `PageFrameAllocator` | struct | names what it allocates; the abbreviations helper accepts `allocator` | ratified |
-| `bitmap_bytes` | function | bytes of bitmap for a frame count | ratified |
+| `bitmap_size_bytes` | function | bytes of bitmap for a frame count (was `bitmap_bytes`) | ratified 2026-12-27 (UTC) |
 | `page_frames_in` | function | whole frames in a span of bytes; parameter `span_bytes` | ratified |
 | `page_frames_covering` | function | frames a span reaches, rounding up; provisional block from item 9 | ratified |
 | `new` | function | construction from the base, the total and a lent bitmap | ratified |
 | `stats` | function | the counts | ratified |
-| `mark_free`, `mark_used` | functions | parameters `start` and `bytes` | ratified |
-| `alloc`, `alloc_contiguous` | functions | `alloc` is the std spelling for allocation | ratified |
+| `mark_free`, `mark_used` | functions | parameters `start` and `size_bytes` (was `bytes`) | ratified |
+| `allocate`, `allocate_contiguous` | functions | `allocate` is the std spelling for allocation; renamed 2026-12-27 (UTC) | ratified 2026-12-27 (UTC) |
+| `allocate_contiguous_aligned` | function | returns `Result<PageFrame, AllocateError>`; renamed 2026-12-27 (UTC) | ratified 2026-12-27 (UTC) |
+| `AllocateError` | enum | the refusal of the contiguous allocations, with `OutOfMemory`, `ZeroFrames`, `RequestTooLarge`, `AlignmentNotPowerOfTwo` and `AlignmentOverflow`; was `AllocError` | ratified 2026-12-27 (UTC) |
 | `largest_free_run` | function | the longest run of free frames | ratified |
 | `free`, `is_used` | functions | free one frame; the used state of a frame, `None` outside the span | ratified |
+| `free_contiguous` | function | free a contiguous run | ratified 2026-12-27 (UTC) |
 
 Private names renamed with them: `is_index_used` (was `get`, which the template's `question_shape`
 gate refused), the harness locals `bitmap`, `allocator`, `first` and `second`, and the test
@@ -154,15 +165,13 @@ no text.
 
 The move landed in `nifeos/nife#5064`: `partsfoundry/page_frames` stands at
 `1554790c81baffbe94d0bb292bbf494729d944b9` as `publish = false`, with no tag and no publication, and
-nife pins it by `rev`. The remaining work is in the crate repository, apart from the names round,
-which is the architect's:
+nife pins it by `rev`. The remaining work is in the crate repository:
 
 | item | owner |
 |---|---|
 | Run the stranger test and record its date in `docs/stranger-test.md`. | crate repository |
 | Bring the weekly workflow to green (`partsfoundry/page_frames#2`). | crate repository |
 | Bring the first scheduled run of the `mutation` workflow to green. | crate repository |
-| Hold a names round on the three provisional public names (`bitmap_size_bytes`, `alloc_contiguous_aligned`, `free_contiguous`). | architect |
 
 ## Open questions
 
