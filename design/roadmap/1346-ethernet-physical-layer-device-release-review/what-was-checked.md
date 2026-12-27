@@ -1,0 +1,52 @@
+# What the review read and ran
+
+An appendix to [the milestone](../1346-ethernet-physical-layer-device-release-review.md).
+
+## The crate
+
+`partsfoundry/ethernet_physical_layer_device` at commit `61760cbdb412eda42d570668ab53b6d81e4ba0ac`, version `0.1.0-pre.1`, edition 2024, `rust-version` 1.88, no feature, one dependency (`ethernet_link_state` at git tag `v0.1.0-pre.1`) and `publish = false`.
+
+Read in full: `Cargo.toml`, `README.md`, `CHANGELOG.md`, `src/lib.rs`, `src/address.rs`, `src/bus.rs`, `src/link.rs`, `src/physical_layer_device.rs`, `src/registers.rs`, `src/tests.rs`, `src/verification.rs`, `docs/compared-crates.toml`, `docs/stranger-test.md`, `docs/stranger-test-runs/2026-12-26.md` and `falsifications/verification.a_link_is_decoded_only_from_what_the_registers_say.patch`. Read in part: `.github/workflows/ci.yml`, `.github/workflows/proofs.yml`, `.cargo/mutants.toml`, `.github/mutants-exempts` and `.github/accepted-words`. Listed and not read: the other workflows and the repository settings files. The review read the crate repository at `origin/main` and wrote nothing to it.
+
+## The commands
+
+The commands ran in a scratch clone at the commit above on x86_64 Linux with rustc 1.101.0, cargo 1.101.0 and Kani 0.69.0:
+
+- `cargo test`: 46 unit tests and 3 doctests pass.
+- `cargo clippy --all-targets -- -D warnings`: exit 0.
+- `RUSTDOCFLAGS="-D warnings" cargo doc --no-deps`: exit 0.
+- `cargo fmt --check`: exit 0.
+- `cargo +1.88 test --quiet`: 46 unit tests and 3 doctests pass.
+- `cargo build --lib --target x86_64-unknown-none`, `--target aarch64-unknown-none-softfloat` and `--target riscv64imac-unknown-none-elf`: exit 0 each.
+- `cargo kani --harness verification::a_link_is_decoded_only_from_what_the_registers_say --exact`: `Complete - 1 successfully verified harnesses, 0 failures, 1 total.`
+- The falsification patch applied with `patch -p1 --no-backup-if-mismatch < falsifications/verification.a_link_is_decoded_only_from_what_the_registers_say.patch`, then `cargo kani --output-format terse --harness verification::a_link_is_decoded_only_from_what_the_registers_say --exact`: `VERIFICATION:- FAILED`, `Failed Checks: "an up link is not isolated"`, `File: "src/verification.rs", line 116, in verification::check_up`, `Complete - 0 successfully verified harnesses, 1 failures, 1 total.` Then reverted.
+- `cargo package --list --allow-dirty`: 54 files, including `.cargo/`, `.githooks/`, `.github/`, `.gitignore`, `Cargo.toml.orig`, `CODEOWNERS`, `CONTRIBUTING.md`, `SECURITY.md`, `_typos.toml`, `deny.toml`, `docs/`, `rustfmt.toml` and `Cargo.lock` (P1-1).
+- `git rev-parse HEAD` printed the commit above.
+- Not run: mutation testing, fuzzing, `cargo-semver-checks` (a first release has no baseline), a docs.rs build and anything on hardware.
+
+## The comparators read
+
+The crate figures came from the crates.io API on 2026-12-27 (UTC), under the User-Agent `nifeos-record-review`, from `/api/v1/crates/<name>` and `/api/v1/crates/<name>/reverse_dependencies`, with the searches `mdio`, `miim`, `ethernet phy`, `mii phy` and `phy register`. No integration crate applies because the crate owns no I/O and declares its own `ManagementDataIo` trait.
+
+- `ieee802_3_miim` 0.10.0, read in full from its crates.io archive: `Cargo.toml`, `README.md`, `src/lib.rs`, `src/mdio.rs`, `src/mmd.rs`, `src/link_state.rs`, `src/registers.rs`, `src/registers/basic.rs`, `src/registers/auto_negotiation.rs` and `src/registers/leader_follower.rs`. It is `#![cfg_attr(not(test), no_std)]`, depends on `bitbybit` 2.0.1 and `arbitrary-int` 2.1.1, and has an optional `defmt` feature. Its `Miim` trait has required `read_raw` and `write_raw` returning `u16` and `()`, and provided read, write, modify, reset, status, link-state, identifier, advertisement and MMD methods. Its `Mdio` trait reads and writes without a `Result`. Its `RegisterAddress` and `PhyAddress` are `u8` newtypes with a checked constructor. Its bitfield register types expose public fields. Its `LinkState` holds public fields, `LinkSpeed` has three rates, and `LinkStateError` has five variants with no `Display` or `core::error::Error`. `Mmd::read` and `Mmd::write` end at the data access. `BasicControl::get_link_config` panics when register 0 sets both speed bits. It has no Kani harness, no `# Examples` section and no code fence in its docs.
+- `mdio` 0.1.2, read in full: `Cargo.toml`, `src/lib.rs`, `src/miim.rs` and `src/bb.rs`. It is `no_std`, with `Read` and `Write` traits over 16 control bits and an unbounded `type Error`. It has blanket `miim::Read` and `miim::Write` traits over `u8` addresses masked to five bits, `read_ctrl_bits` and `write_ctrl_bits`, no register type or decode, and a `bitbang` feature adding `mdio::bb::Mdio` over `embedded-hal` 0.2 and `nb`.
+- `eth-mdio-phy` 0.3.0, read in full: `Cargo.toml.orig`, `README.md`, `src/lib.rs`, `src/mdio.rs`, `src/phy.rs`, `src/types.rs` and `src/ieee802_3.rs`. It is `no_std`, rust-version 1.75, with an optional `defmt` feature and `GPL-2.0-or-later OR Apache-2.0`. Its `MdioBus` trait has an unbounded `type Error` and `u8` addresses. Its `PhyDriver` trait is not object-safe and returns `PhyError<M::Error>`. `PhyError<E>` is a `#[non_exhaustive]` enum deriving `Debug` only. `LinkState` holds public `up`, `speed` and `duplex` fields. `Speed` has `_10M` and `_100M`, and `Speed` and `Duplex` are `#[non_exhaustive]`. `PhyCapabilities` holds public bool fields. Its `ieee802_3` module holds register address constants, bit constant modules and the helpers `soft_reset`, `is_link_up`, `enable_auto_negotiation`, `read_phy_id`, `read_capabilities` and `force_link`. Its crate page has a quick-start example and it has no Kani harness.
+- Neighbors: `xarxa-driver` 0.2.0 and `embassy-net-driver` 0.2.0, read in part from their archives (`src/lib.rs`, `Cargo.toml`, and `src/buf.rs` and `src/meta.rs` for `xarxa-driver`), each a network device trait for a stack. The review measured `smoltcp` 0.14.0 and did not read it. `ethernet_link_state` 0.1.0-pre.1 at tag `v0.1.0-pre.1` (commit `d608c86`) is the link crate and this crate's dependency, not on crates.io.
+
+The review did not read the systems outside Rust anew. The crate's comparison with OpenBSD's `ukphy_status` rests on the crate README and baseline 1201.
+
+## The comparison on the axes
+
+1. Misuse made unrepresentable: `PhysicalLayerDeviceBusAddress`, `ClauseTwentyTwoRegister` and `ManageableDeviceAddress` refuse values over 31; `ClauseFortyFiveRegister` takes any `u16`. Register values have private fields behind const `from_bits`, `to_bits`, getters and `with_` setters. The crate seals the `RegisterValue` trait, and `WritableRegisterValue` keeps writes off read-only registers. `RegisterLocation` is `#[non_exhaustive]`. `ieee802_3_miim` checks its two addresses but exposes bitfield fields publicly and lets a caller write any register. `mdio` takes raw `u8` addresses and masks them to five bits; `eth-mdio-phy` takes raw `u8` addresses unchecked.
+2. Errors: the crate defines no error type; every fallible function returns the bus's `B::Error`, bounded `Debug` by door G5b group 1 of milestone 1201. Each of the nine functions and four trait methods carries an `# Errors` section that says when it returns the bus error. `read_link` returns `Link::Down` or `Up` with an unknown speed and never panics. `ieee802_3_miim`'s bus cannot fail, its `LinkStateError` has no `Display` or `core::error::Error`, and `get_link_config` panics on reserved speed bits. `mdio` leaves its associated error unbounded. `eth-mdio-phy`'s `PhyError<E>` is `Debug` only. The shared-decisions appendix records §329 as evidence.
+3. `no_std` and `alloc`: the crate is `#![no_std]` and `#![deny(unsafe_code)]`, with no allocator, no feature and one dependency, `ethernet_link_state`. `ieee802_3_miim` is `no_std` with an optional `defmt` feature and depends on `bitbybit` and `arbitrary-int`; `mdio` has the `bitbang` feature; `eth-mdio-phy` has the `defmt` feature. No feature changes a signature, and no comparator allocates.
+4. Borrowing against owning: all public values are `Copy` words or newtypes. `ManagementDataIo` borrows the caller's bus as `&mut B`, with a forwarding impl for `&mut T`, and `read_link` returns an owned `Link`. Nothing allocates or copies caller data. `ieee802_3_miim` owns a bus in `MdioPhy<M>`; `eth-mdio-phy` borrows the bus on each call; `smoltcp`'s device trait is the neighbor's frame-buffer shape.
+5. Iteration: not applicable; the crate exposes fixed register words and no collection or iterator. No comparator in this space exposes one.
+6. Ecosystem traits: every public type derives `Debug`, `Clone`, `Copy`, `PartialEq`, `Eq` and `Hash` (build requirement 8 of the interface review). `RegisterLocation` and `ProtocolSelector` are `#[non_exhaustive]`, and no `From` or `TryFrom` conversion between the crate's own types exists. `ieee802_3_miim` derives `PartialOrd` and `Ord` on its address types and link types and implements `From` conversions for its registers. `eth-mdio-phy` derives `Default` on `PhyCapabilities`. No integration crate applies. P2-1 to P2-3 are the gaps against `ieee802_3_miim`'s extra methods.
+7. The API Guidelines checklist: [the table](api-guidelines.md) marks all 54 items, with 28 met, 4 not met and 22 not applicable.
+8. Documentation shape: the README has what the crate does, three Rust examples, what it proves, build, test, bare-metal, Kani and falsification commands, BUGS, the difference from `ieee802_3_miim`, the MSRV and the license. `cargo doc` runs clean with warnings denied. The crate page has only the intro and BSD notice, and the crate includes the README only as a `cfg(doctest)` type. No public item has an `# Examples` section, and the three README examples call `unwrap` on `PhysicalLayerDeviceBusAddress::new(0)` (P1-2). `ieee802_3_miim` includes its README on its crate page; `eth-mdio-phy` puts a quick-start example on its crate page. `cargo package --list` ships 54 files, and the manifest has no `documentation` key or `include` list (P1-1). Each fallible function and trait method has an `# Errors` section.
+9. Measured performance: not run. The interface does not shape performance: each function is constant arithmetic over one or seven 16-bit words, allocates nothing, does no I/O and holds no lock, and `read_link` only sequences the caller's bus reads. The review marks no measurement and estimates none.
+
+## What was not run
+
+Mutation, fuzzing, semver, a docs.rs build, hardware, and any benchmark.

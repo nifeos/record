@@ -331,6 +331,7 @@ prior art.
 
 - `ethernet_link_state`: [its first-publish appendix](1201-shared-network-driver-pieces/ethernet-link-state-first-publish.md).
 - `ethernet_physical_layer_device`: [its first-publish appendix](1201-shared-network-driver-pieces/ethernet-physical-layer-device-first-publish.md).
+- [The PHY release review](1346-ethernet-physical-layer-device-release-review.md), under milestone 1129 (the combine review), reads PARTIAL. It holds condition 3 open.
 
 ## Index row
 
