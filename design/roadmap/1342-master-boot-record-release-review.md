@@ -99,31 +99,24 @@ integration crate applies: the crate takes raw sector arrays and owns no I/O, so
 
 ### What `master_boot_record` does better
 
-- Than `mbrman`: it adds the scratch range, the protective MBR write and check, and three Kani
-  proofs. `mbrman`'s `MBRHeader::from_bytes` is also `no_std` and allocation-free, but `MBR` needs
-  `alloc`, owns `Vec<LogicalPartition>`, uses `std` I/O and treats a protective MBR as another
-  `sys` byte.
-- Than `mbr-nostd`: it has no dependency, accepts every type byte, writes and validates the
-  protective MBR, computes the scratch range, and proves its invariants. `mbr-nostd` depends on
-  `byteorder`, refuses an unknown tag and has no proof.
-- Than `hadris-part`: it is a small pure-computation crate with no dependency or allocator, parses a
-  512-byte slice, computes the scratch range, validates the protective MBR, and has three Kani
-  proofs. `hadris-part` edits MBR, GPT and hybrid tables over block devices, writes the protective
-  record as part of a GPT disk, needs `alloc`, and has several dependencies.
-- Than `mbrs`: it has no dependency or allocator, accepts any type byte, writes and validates the
-  protective MBR, computes the scratch range, and proves its invariants. `mbrs` depends on three
-  crates, enables `std` by default, and enumerates a fixed type set.
-- Than `mbr-partition-core`: it is `no_std`, has no dependency and proves its invariants with Kani.
-  `mbr-partition-core` uses `std` and `forensicnomicon` and has no protective writer or scratch
-  range query.
-- Than `mbr`: it works on `&[u8; 512]` with no file I/O or allocation and typed errors, and adds
-  the protective writer, validator, scratch range and Kani proofs. `mbr` reads a path with
-  `std::io::Error` and has no proof.
-- Than `gptman`: it parses an ordinary MBR partition table, computes the scratch range and
-  validates the protective MBR, while `gptman` serves GPT only, writes a protective MBR through
-  `std` I/O and has no MBR parser.
-- Than `gpt`: it parses an ordinary MBR partition table, computes the scratch range and validates
-  the protective MBR, while `gpt` serves GPT only, has a `ProtectiveMBR` type and uses `std`.
+Against each comparator below, `master_boot_record` is `no_std`, has no dependency or allocator,
+parses a 512-byte slice and accepts every type byte. It writes and validates the protective MBR,
+computes the scratch range, gives typed errors and proves its invariants with three Kani proofs.
+
+- Than `mbrman`: `mbrman`'s `MBRHeader::from_bytes` is also `no_std` and allocation-free, but `MBR`
+  needs `alloc`, owns `Vec<LogicalPartition>`, uses `std` I/O and treats a protective MBR as
+  another `sys` byte.
+- Than `mbr-nostd`: `mbr-nostd` depends on `byteorder`, refuses an unknown tag and has no proof.
+- Than `hadris-part`: `hadris-part` edits MBR, GPT and hybrid tables over block devices, writes the
+  protective record as part of a GPT disk, needs `alloc`, and has several dependencies.
+- Than `mbrs`: `mbrs` depends on three crates, enables `std` by default, and enumerates a fixed type
+  set.
+- Than `mbr-partition-core`: `mbr-partition-core` uses `std` and `forensicnomicon`, and has no
+  protective writer or scratch range query.
+- Than `mbr`: `mbr` reads a path with `std::io::Error` and has no proof.
+- Than `gptman`: `gptman` serves GPT only, writes a protective MBR through `std` I/O and has no MBR
+  parser.
+- Than `gpt`: `gpt` serves GPT only, has a `ProtectiveMBR` type and uses `std`.
 
 ## The items
 
@@ -215,7 +208,7 @@ applies it, and this review names `DuplicateRecord`. Change: mark `DuplicateReco
 Keep `NoProtectiveRecord` a unit variant, the enum `#[non_exhaustive]`, and `Debug`, `Display`,
 `core::error::Error`, `Clone`, `Copy`, `PartialEq` and `Eq`. Update the Display messages, tests,
 protective harness and patch, and the tests of `partsfoundry/globally_unique_id_partition_table`
-that build a variant (`src/error.rs`, `tests/table.rs` and `tests/real_disks.rs`); such a test can
+that build a variant (`src/error.rs`, `tests/table.rs` and `tests/real_disks.rs`). Such a test can
 match the variant or get the value from `validate`, since another crate cannot build a
 `#[non_exhaustive]` variant. Door: settled by §329 rules 4 and 5 (D5). Effort: S.
 
