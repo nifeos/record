@@ -58,8 +58,10 @@ and `/api/v1/crates/<name>/reverse_dependencies`. The searches were `spinlock`, 
 - `std::sync::Mutex` at rustc 1.101.0: compared for shape from its documented interface. It needs
   the standard library, poisons, returns `LockResult` and `TryLockResult`, and its guard is not
   `Send`.
-- Linux `qspinlock`, FreeBSD `mtx_lock_spin` and OpenBSD `mtx_enter`: the review reuses the reading
-  in [milestone 1109](../1109-spin-lock-outside-review.md) and did not re-read them.
+- Linux `qspinlock`, FreeBSD `mtx_lock_spin` and OpenBSD `mtx_enter`: not read. The
+  comparison rests on the rows in
+  [the outside review's prior-art appendix](../1109-spin-lock-outside-review/prior-art.md), which that
+  review wrote from memory and marked unverified.
 
 ## The comparison on the axes
 
@@ -96,7 +98,7 @@ and `/api/v1/crates/<name>/reverse_dependencies`. The searches were `spinlock`, 
    5 not met and 21 not applicable.
 8. Documentation shape: the README gives prerequisites, build, test, loom, MSRV and falsification
    commands, an example, BUGS and the license. The 2026-12-22 stranger run verified it, and
-   partsfoundry/test_and_set_lock#21, partsfoundry/test_and_set_lock#22 and partsfoundry/test_and_set_lock#26 fixed its findings. The README's dependency
+   partsfoundry/test_and_set_lock#21 and partsfoundry/test_and_set_lock#22 fixed its findings. The README's dependency
    example still pins the move commit `a70da7a`, 28 commits behind `main` (P2-2). The crate page in
    `src/lib.md` states what the lock is and is not, what loom checks and BUGS, and has no example.
    Only `SpinLock` has an `# Examples` section, and that example calls `unwrap` (P1-2).

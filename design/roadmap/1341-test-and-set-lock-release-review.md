@@ -24,8 +24,10 @@ accessors, the four `unsafe` sites, the five loom models and the no-poisoning de
 The names ratified on 2026-10-26 (UTC) and 2026-11-20 (UTC) stand, and this review reopens none of
 them.
 
-Reuse: the prior-art table below, the outside review's reading of Linux `qspinlock`, FreeBSD
-`mtx_lock_spin` and OpenBSD `mtx_enter`, and the crate's own loom models and falsification patch.
+Reuse: the prior-art table below, the crate's own loom models and falsification patch, and the rows
+for Linux `qspinlock`, FreeBSD `mtx_lock_spin` and OpenBSD `mtx_enter` in
+[the outside review's prior-art appendix](1109-spin-lock-outside-review/prior-art.md), which
+marks them unverified.
 
 ## The combine question
 
@@ -226,8 +228,9 @@ BUILT.
   figures cannot be repeated. Whether its acquisitions in a row are means or medians is not
   recorded.
 - The crates.io figures move after the measurement date.
-- The review reuses the outside review's reading of Linux `qspinlock`, FreeBSD `mtx_lock_spin` and
-  OpenBSD `mtx_enter` and did not re-read them.
+- The comparison with Linux `qspinlock`, FreeBSD `mtx_lock_spin` and OpenBSD `mtx_enter` rests on
+  the outside review's rows. That review wrote them from memory and marked them unverified, and this
+  review did not read the sources either.
 
 ## Index row
 

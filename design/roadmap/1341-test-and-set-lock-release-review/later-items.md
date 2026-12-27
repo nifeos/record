@@ -23,9 +23,8 @@ names round. Door: two-way, an addition after
 Verified in source and by a run.
 The `## EXAMPLES` section of `README.md` gives `rev = "a70da7a832b2e3f93b13030d016c410df52f7cf9"`, the move commit. That
 commit is 28 commits behind `main` at `c19be5a1`. It predates the stranger run's fixes in
-[partsfoundry/test_and_set_lock#21](https://github.com/partsfoundry/test_and_set_lock/pull/21),
-[partsfoundry/test_and_set_lock#22](https://github.com/partsfoundry/test_and_set_lock/pull/22)
-and [partsfoundry/test_and_set_lock#26](https://github.com/partsfoundry/test_and_set_lock/pull/26).
+[partsfoundry/test_and_set_lock#21](https://github.com/partsfoundry/test_and_set_lock/pull/21)
+and [partsfoundry/test_and_set_lock#22](https://github.com/partsfoundry/test_and_set_lock/pull/22).
 Its README lacks the prerequisites, the `rustup target add` step, the MSRV commands and the
 corrected comparison of `get_mut` and `into_inner` with `std::sync::Mutex`. A stranger who copies the line gets that older
 text. Change: update the example revision to the current `main` commit, or replace the literal
