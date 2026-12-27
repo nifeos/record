@@ -31,9 +31,10 @@ ELR_EL1  0xffff00004012fa34
 x8       0xffff0010001b7a90
 ```
 
-`FAR` is exactly the guard page of kernel thread stack slot 87. `thread::STACK_AREA` is
-`KERNEL_VA_BASE | 0x10_0000_0000` and the per-thread stride is five pages (`STACK_PAGES` = 4 plus
-one guard). So `FAR - STACK_AREA` is `0x1b3000` = 87 × `0x5000` with a remainder of zero. `x8` is
+`FAR` is exactly the guard page of kernel thread stack slot 87. At the 2026-08-13 fault,
+`thread::STACK_AREA` was `KERNEL_VA_BASE | 0x10_0000_0000`, and the per-thread stride was five
+pages (`STACK_PAGES` was 4, plus one guard). So `FAR - STACK_AREA` is `0x1b3000` = 87 × `0x5000`
+with a remainder of zero. `x8` is
 `0x4a90` into the same slot, which is that thread's own stack, 1392 bytes below its top. So the guard
 page did its job: a 16 KiB kernel stack ran out and the write below it was caught rather than
 quietly landing on the neighbor.
@@ -66,10 +67,11 @@ on its own kernel stack. An out-of-band region reap frees that stack before the 
 
 The wrong reading was reasonable and cost an hour. The first pass decoded `FAR` through
 `phys_to_virt` (which is `pa | KERNEL_VA_BASE`). It read the result as physical `0x1b3000` with a
-stray bit 36, and concluded the pointer was corrupted. Bit 36 is not corruption: it is `STACK_AREA`,
-placed 64 GiB up precisely so that a stack address can never collide with the virtual name of a
-physical one. `thread.rs` says so in the comment above the constant. The lesson is that a high-half
-address is not automatically a physmap address. Masking off `KERNEL_VA_BASE` is not a decode unless
+stray bit 36, and concluded the pointer was corrupted. Bit 36 is not corruption: at the 2026-08-13
+fault it was part of `thread::STACK_AREA`, then placed 64 GiB up. The area is the top gigabyte on
+aarch64 and root index 510 on riscv64, no direct-map address overlaps it, and RAM crossing physical
+64 GiB maps normally. The lesson is that a high-half address is not automatically a physmap
+address. Masking off `KERNEL_VA_BASE` is not a decode unless
 you have first established which region you are in.
 
 ## What it turned out to be, and why milestone 108 was the wrong suspect
