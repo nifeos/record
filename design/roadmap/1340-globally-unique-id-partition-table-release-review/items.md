@@ -100,12 +100,15 @@ error type with the same traits as `Error`, `Display` and `core::error::Error`: 
 with the one unit variant `NameTooLong`, for `with_name`; and `EntryNameBufferError`, with the one
 unit variant `NameBufferTooSmall`, for `name_utf8`, in place of `Error::NameTooLong`.
 `PartitionTable::check_disk_size` returns only `DiskSize`, which no other entry point returns.
-Give it a new `#[non_exhaustive]` struct `DiskSizeError` with `header: u64` and `device: u64`
-fields, the same traits, `Display` and `core::error::Error`, in place of `Error::DiskSize`. Rule 6
+Give it a new `#[non_exhaustive]` struct `DiskSizeError` with `header_blocks: u64` and
+`device_blocks: u64` fields, the same traits, `Display` and `core::error::Error`, in place of
+`Error::DiskSize`. Rule 6
 of §329 asks a refusal with a position for its byte offset, so `PartitionRange`,
 `PartitionOutsideUsable` and `PartitionsOverlap` each gain a named `offset` field beside the entry
 index. For an overlap it is the offset of the second entry. `Revision(u32)` has one cause and
-holds a raw value in a tuple variant, so it becomes `Revision { found: u32 }`. Door: settled by
+holds a raw value in a tuple variant, so it becomes `Revision { found: u32 }`. [The names
+appendix](provisional-names.md) gives the field names of the new variants.
+Door: settled by
 §329 rules 5, 6 and 8 (recorded as D4). Effort: S.
 
 ### P0-5. Named-field variants of `Error` are exhaustive
@@ -116,7 +119,8 @@ Verified in source.
 `PartitionRange`, `PartitionOutsideUsable`, `PartitionsOverlap`, `DiskTooSmall` and
 `TooManyPartitions`. Rule 4 of §329 makes each variant with named fields `#[non_exhaustive]` too,
 so a later field does not break a caller that matches or builds it. The same applies to every named
-field variant P0-4 adds. Change: add `#[non_exhaustive]` to each named-field variant. Door: settled
+field variant P0-4 adds. `DiskSize` also has named fields; P0-4 covers it with `DiskSizeError`.
+Change: add `#[non_exhaustive]` to each named-field variant. Door: settled
 by §329 rule 4 (recorded as D4). Effort: XS.
 
 ### P0-6. Table methods accept a block of another size
@@ -135,7 +139,7 @@ the five table methods, with a new `Error` variant that names the table's size a
 and list it under `# Errors`. Door: settled by the documentation standard, "A close call takes the
 stricter option" (recorded as D5). Effort: S.
 
-### P0-7. Eleven public names wait on the names round under the units rule
+### P0-7. Public names wait on the names round under the units rule
 
 Verified in source and the package.
 `Span::buffer_size_bytes` carries `Name: provisional, minted 2026-12-09 (UTC)` in `src/span.rs`.
@@ -150,21 +154,27 @@ names the new spellings. [The naming guide](../../naming.md#units) says a logica
 `Span::buffer_size_bytes` and `Header::entry_size_bytes` comply. `PartitionTable::block_size_bytes`
 breaks the logical-block rule, as the method's own documentation ("the logical block size") shows.
 `non_volatile_memory_express` made the same rename.
-The units rule also reopens eight names the package ratified on 2026-11-20 (UTC) before that rule.
-They are `Error::EntryArrayLen`, the fields `need` and `have` of `EntryArrayLen`, the field `have`
+The units rule also reopens names the package ratified on 2026-11-20 (UTC) before that rule.
+Among them are `Error::EntryArrayLen`, the fields `need` and `have` of `EntryArrayLen`, the field `have`
 of `EntryArrayShape`, the field `need` of `Error::DiskTooSmall`, the parameters `byte_offset` and
 `len` of `Span::covering`, and the parameter `len` of `is_block_size_ok`. `DiskTooSmall::need`
 counts blocks, so it takes a block noun and no byte unit. `EntryArrayLen` also breaks the rule for
 a length name. P0-4 adds `EntryArrayTooShort` for a `create` buffer under one entry, which a
 reader would confuse with `EntryArrayLen` for a `parse` buffer that is too short.
-[The names appendix](provisional-names.md) gives each of the eight names and its replacement.
+The guide's count rule asks a count of things to name the things, so the same applies to the
+fields `header` and `device` of `Error::DiskSize`, which count blocks, and `given` and `room` of
+`Error::TooManyPartitions`, which count partitions and entries. The guide also moves names that
+follow a renamed thing with it. `Error::EntryBytes` and `BackupMismatch::EntryBytes` kept the old
+word when the header field became `entry_size_bytes`, and row 6 of the package's name table
+ratified the three together.
+[The names appendix](provisional-names.md) gives each of these names and its replacement.
 A parameter name is no part of a Rust signature; the variant fields are what 0.1.0 freezes.
 The accessor `Span::offset()` of P0-2 keeps its spelling, because §329 rule 6 names a byte offset
 `offset`.
-Change: hold all eleven names for the names round of D8, and mark the two stale `Name:` blocks
+Change: hold all these names for the names round of D8, and mark the two stale `Name:` blocks
 provisional. Recommend keeping `Span::buffer_size_bytes` and `Header::entry_size_bytes`, and
 renaming `PartitionTable::block_size_bytes` to `logical_block_size_bytes`, with `create`'s
-parameter renamed alike. Recommend the eight replacements in
+parameter renamed alike. Recommend the replacements in
 [the names appendix](provisional-names.md), which are provisional for D8. The renames change
 public items 0.1.0 would freeze, so this is a P0 item and waits for the ruling of D8 before it
 lands. Door: one-way naming (D8). Effort: XS.

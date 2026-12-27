@@ -21,8 +21,8 @@ package
 The package, the decoded total functions, the mixed-endian GUID rule, the inclusive last LBA, the
 backup parser and the seventeen Kani harnesses stay closed. The review reopens the public fields of
 `Header`, `Entry` and `Span`, the refusals that answer `Option`, the error enum's shape and its
-rule 8 splits, and the block size a table's write methods check. It also reopens eleven public
-names that wait on the names round.
+rule 8 splits, and the block size a table's write methods check. It also reopens public names
+that wait on the names round.
 
 Reuse: the prior-art table below, the comparison with the three leading crates, and milestone
 1093's outside-Rust reading.
@@ -48,7 +48,7 @@ Each line reads against `main` at `dcf6916`.
 - P0-4, `Error` folds distinct causes into one variant: Open.
 - P0-5, named-field variants of `Error` are exhaustive: Open.
 - P0-6, table writes and checks accept a block of another size: Open.
-- P0-7, eleven public names wait on the names round under the units rule: Open.
+- P0-7, public names wait on the names round under the units rule: Open.
 - P1-1, the value types derive no `Hash`: Open.
 - P1-2, the documentation lacks examples and `# Errors` sections: Open.
 - P1-3, the package ships repository files and names no documentation URL: Open.
@@ -179,27 +179,27 @@ forces.
 - D7, the error chain (P1-4). Ruled by §329 rules 2, 3 and 10: `BackupMismatch` implements
   `core::error::Error` as `BackupMismatchError`, and `Error::source` returns the wrapped error that
   `Display` leaves out.
-- D8, the names (P0-7 and the names the findings add). Open. Eleven names wait on the names round
-  under P0-7. Recommend keeping `Span::buffer_size_bytes`, `Header::entry_size_bytes` and
+- D8, the names (P0-7 and the names the findings add). Open. Names wait on the names round under
+  P0-7. Recommend keeping `Span::buffer_size_bytes`, `Header::entry_size_bytes` and
   `Span::offset()`, renaming `PartitionTable::block_size_bytes` and `create`'s parameter to
-  `logical_block_size_bytes`, and replacing the eight names P0-7 lists as
+  `logical_block_size_bytes`, and replacing the ratified names P0-7 lists as
   [the appendix](1340-globally-unique-id-partition-table-release-review/provisional-names.md)
-  recommends. Ratify those eleven names and the names the findings add at the names round. B
+  recommends. Ratify the names of P0-7 and the names the findings add at the names round. B
   renames any the architect refuses.
 
 ## Names
 
 The crate name of 2026-12-03 (UTC), the names the architect ratified on 2026-11-20 (UTC) and the
-ruling of 2026-12-26 (UTC) that named `MasterBootRecordError` stand. Eleven public names wait on
-the names round under P0-7. Three are names the crate changed on 2026-12-09 (UTC):
+ruling of 2026-12-26 (UTC) that named `MasterBootRecordError` stand. Public names wait on the
+names round under P0-7. Three are names the crate changed on 2026-12-09 (UTC):
 `Span::buffer_size_bytes`, `Header::entry_size_bytes`, and `PartitionTable::block_size_bytes`,
 with `create`'s parameter of the same name. The last breaks the logical-block rule, and D8
-recommends `logical_block_size_bytes` for both. Eight are ratified names that predate the units
-rule, and D8 recommends their replacements in
+recommends `logical_block_size_bytes` for both. The others are ratified names that predate the
+units rule or follow the renamed entry size, and D8 recommends their replacements in
 [the appendix](1340-globally-unique-id-partition-table-release-review/provisional-names.md).
 The accessor `Span::offset()` keeps its spelling under §329 rule 6.
 [The appendix](1340-globally-unique-id-partition-table-release-review/provisional-names.md) lists
-those eleven names, their replacements and the names this review adds.
+those names, their replacements and the names this review adds.
 
 ## Evidence for the shared decisions
 
@@ -217,7 +217,7 @@ this crate's evidence for each shared decision of milestone 1129.
   0.1.0.
 - **Recorded.** The first-publish appendix
   [1093](1093-globally-unique-id-partition-table-outside-review/first-publish.md) records condition
-  3 open with this block as its source and condition 2 open on the eleven names of P0-7.
+  3 open with this block as its source and condition 2 open on the names of P0-7.
   Condition 4 stays open on the empty tag and the open P0 findings.
 
 ## Done when

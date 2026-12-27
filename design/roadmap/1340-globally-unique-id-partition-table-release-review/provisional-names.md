@@ -4,7 +4,7 @@ An appendix to [the milestone](../1340-globally-unique-id-partition-table-releas
 lists the names the review holds for the names round or adds as provisional.
 
 [The block](../1340-globally-unique-id-partition-table-release-review.md#names) says which names
-stand. Eleven public names await the names round (P0-7). Three are names the crate built on
+stand. Public names await the names round (P0-7). Three are names the crate built on
 2026-12-09 (UTC):
 
 - `Span::buffer_size_bytes`, which carries `Name: provisional, minted 2026-12-09 (UTC)` in
@@ -22,8 +22,8 @@ The parameter `transfer_size_bytes` of `Span::covering` and `Span::buffer_size_b
 of the ratified `transfer_bytes` on 2026-12-09 (UTC); it follows the units rule, and D8 recommends
 keeping it.
 
-Eight ratified names predate the units rule and wait on the names round too. Each replacement
-below is provisional for D8:
+These ratified names predate the units rule, or follow the renamed entry size, and wait on the
+names round too. Each replacement below is provisional for D8:
 
 - `EntryArrayTruncated` and its fields `needed_bytes` and `supplied_length_bytes`, in place of
   `Error::EntryArrayLen { need, have }`.
@@ -32,6 +32,11 @@ below is provisional for D8:
 - `offset_bytes`, in place of the `byte_offset` parameter of `Span::covering`.
 - `length_bytes`, in place of the `len` parameter of `Span::covering`.
 - `logical_block_size_bytes`, in place of the `len` parameter of `is_block_size_ok`.
+- `header_blocks` and `device_blocks`, in place of the `header` and `device` fields of
+  `Error::DiskSize`.
+- `supplied_partitions` and `maximum_entries`, in place of the `given` and `room` fields of
+  `Error::TooManyPartitions`.
+- `BackupMismatchError::EntrySize`, in place of `BackupMismatch::EntryBytes`.
 
 The accessors P0-1 and P0-2 add take the field spellings, and only their use as accessors is new.
 `entry_size_bytes()` is the unratified spelling of P0-7; the rest reuse ratified spellings.
@@ -60,13 +65,13 @@ The splits of P0-4 and the refusal of P0-6 add these error types and variants, p
 
 - `EntryNameError`, with `NameTooLong`, in place of `Error::NameTooLong`, for `Entry::with_name`.
 - `EntryNameBufferError`, with `NameBufferTooSmall`, for `Entry::name_utf8`.
-- `DiskSizeError`, a `#[non_exhaustive]` struct with `header: u64` and `device: u64`, in place of
-  `Error::DiskSize`.
+- `DiskSizeError`, a `#[non_exhaustive]` struct with `header_blocks: u64` and `device_blocks: u64`,
+  in place of `Error::DiskSize`.
 - In place of `Error::BlockSize`: `BlockSizeTooSmall`, `BlockSizeTooLarge` and
   `BlockSizeNotPowerOfTwo`.
 - In place of `Error::Revision(u32)`: `Revision { found: u32 }`.
 - In place of `Error::HeaderSize`: `HeaderSizeTooSmall` and `HeaderSizePastBlock`.
-- In place of `Error::EntryBytes`: `EntryBytesTooSmall` and `EntryBytesNotMultipleOfEight`.
+- In place of `Error::EntryBytes`: `EntrySizeTooSmall` and `EntrySizeNotMultipleOfEight`.
 - In place of `Error::EntryCount`: `ZeroEntryCount` and `EntryCountOverflow`.
 - In place of `Error::EntryArrayShape`: `EntryArrayTooShort`, `EntryArrayNotWholeEntry` and
   `EntryArrayTooManyEntries`.
@@ -75,6 +80,16 @@ The splits of P0-4 and the refusal of P0-6 add these error types and variants, p
   `DiskShorterThanBackup` and `BackupArrayOverlapsHeader`.
 - From P0-6: `BlockSizeMismatch`.
 - From P0-4: the `offset` field on `PartitionRange`, `PartitionOutsideUsable` and `PartitionsOverlap`.
+
+The named fields of the new variants are provisional for D8 too:
+
+- `size_bytes` in `BlockSizeTooSmall`, `BlockSizeTooLarge`, `BlockSizeNotPowerOfTwo`,
+  `HeaderSizeTooSmall`, `HeaderSizePastBlock`, `EntrySizeTooSmall` and
+  `EntrySizeNotMultipleOfEight`.
+- `entry_count` in `EntryCountOverflow`. `ZeroEntryCount` holds no field.
+- `supplied_length_bytes` in `EntryArrayTooShort`, `EntryArrayNotWholeEntry` and
+  `EntryArrayTooManyEntries`.
+- `table_logical_block_size_bytes` and `block_length_bytes` in `BlockSizeMismatch`.
 
 The rename P1-4 makes carries this error type name, provisional for D8:
 
