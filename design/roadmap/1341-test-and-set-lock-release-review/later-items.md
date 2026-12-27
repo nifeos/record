@@ -40,10 +40,10 @@ Verified in source and by a run.
 the crate against `spin` 0.12.3 and `spinning_top` 0.4.0. The crate matches the default spin loops
 in that run, but `spinning_top`'s `BackoffSpinlock` is about 3 to 9 times faster per lock under two
 and four contending threads. That gap comes from the wait loop, not the public interface. The
-second benchmark shows the cost: one thread retakes the lock about 1,500 times in a row, and the
-handoff to a waiting thread is 8 to 10 times slower. Change: consider exponential backoff only if
-a smaller cap measured for handoff and fairness improves throughput without those costs; keep the
-current loop otherwise. A local step starts at 0, performs `1 << step` `spin_loop` hints, and then
-grows while it is at most 10, as `spinning_top::relax::Backoff` does. One wait is at most 2,048
-hints. Keep one `loom::thread::yield_now()` per wait under `--cfg loom`, so the five models and the
-falsification patch replay unchanged. No public item changes. Door: two-way. Effort: S.
+second, separate benchmark shows the cost: one thread averages about 1,500 acquisitions in a row,
+and the handoff to a waiting thread is 8 to 10 times slower. Change: consider exponential backoff
+only if a smaller cap measured for handoff and fairness improves throughput without those costs;
+keep the current loop otherwise. `spinning_top::relax::Backoff`, whose wait grows to 2,048
+`spin_loop` hints, is the loop measured here and is not the one to copy. Keep one
+`loom::thread::yield_now()` per wait under `--cfg loom`, so the five models and the falsification
+patch replay unchanged. No public item changes. Door: two-way. Effort: S.

@@ -26,7 +26,8 @@ rustc 1.101.0 and cargo 1.101.0.
 - `RUSTFLAGS="--cfg loom" cargo test --release --lib`: five loom models pass, in 0.02 s.
 - The falsification patch, applied with `patch -p1 --no-backup-if-mismatch < falsifications/interleavings.two_takers_are_exclusive_and_ordered.patch`, made `interleavings::two_takers_are_exclusive_and_ordered` fail. It printed `Causality violation: Concurrent read and write accesses.` and `test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 4 filtered out; finished in 0.00s`. The review then reverted it with `patch -R -p1 --no-backup-if-mismatch`.
 - `cargo package --list --allow-dirty`: 44 files, including `.github/`, `.githooks/`, `.gitignore`, `CODEOWNERS`, `CONTRIBUTING.md`, `SECURITY.md`, `_typos.toml`, `deny.toml`, `docs/` and `rustfmt.toml` (P1-1).
-- The benchmark crate, `cargo run --release --quiet`: the table under *Measured performance* in the block.
+- The benchmark crate, `cargo run --release --quiet`: the first table under *Measured performance* in the block.
+- A second, separate benchmark, which the review did not run and whose program and command are not kept, compared the crate at `c19be5a` with `spinning_top` 0.4.0's `BackoffSpinlock`. It ran on the same CPU model with rustc 1.101.0 at a load average of about 20. It gives the second table under *Measured performance* in the block.
 - `git rev-parse HEAD` printed the commit above.
 
 Not run: Kani (the crate has no harness), mutation testing, fuzzing, the three bare-metal builds
