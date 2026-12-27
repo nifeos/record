@@ -116,13 +116,13 @@ Ratified 2026-11-20 (UTC): every public name as it stood then, as built, except 
 2026-11-14 UTC and the two-way renames of item 8, with no alias of an old spelling.
 
 Ratified 2026-12-27 (UTC), in [the ruling comment](https://github.com/partsfoundry/page_frames/pull/21#issuecomment-8127450339):
-the fields of `Stats` are private behind the const accessors `frames` and `used_frames`; `alloc`,
-`alloc_contiguous` and `alloc_contiguous_aligned` become `allocate`, `allocate_contiguous` and
-`allocate_contiguous_aligned`; `AllocError` becomes `AllocateError` with the variants `OutOfMemory`,
-`ZeroFrames`, `RequestTooLarge`, `AlignmentNotPowerOfTwo` and `AlignmentOverflow`; the error of
-`PageFrame::try_aligned` is `PhysicalAddressError`; and `bitmap_size_bytes` and `free_contiguous`
-stand as the review recommended. The naming rule of 2026-12-09 (UTC) makes the parameter `bytes` of
-`mark_free` and `mark_used` `size_bytes`. Every public name is ratified.
+the fields of `Stats` are private behind the const accessors `frames` and `used_frames`.
+`alloc`, `alloc_contiguous` and `alloc_contiguous_aligned` become `allocate`,
+`allocate_contiguous` and `allocate_contiguous_aligned`. `AllocError` becomes `AllocateError` with
+the variants `OutOfMemory`, `ZeroFrames`, `RequestTooLarge`, `AlignmentNotPowerOfTwo` and
+`AlignmentOverflow`. The error of `PageFrame::try_aligned` is `PhysicalAddressError`.
+`bitmap_size_bytes` and `free_contiguous` stand as the review recommended. Every public name is
+ratified.
 
 | item | kind | spelling and reason | status |
 |---|---|---|---|
