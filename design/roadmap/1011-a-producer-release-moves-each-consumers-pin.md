@@ -47,7 +47,8 @@ Each may stay on its `rev` until its move lands
 nifeos/nife#5402 holds the work and what pins each crate.
 
 nifeos/nife#5357 moved nife's pins of the other tagged crates, except
-`extensible_host_controller_interface`: no release tag names the version nife uses. What is left is
+`extensible_host_controller_interface`: no release tag names the version nife uses. §305 asks for a
+tag there, and the ruling above does not name this crate, so it needs a release first. What is left is
 nifeos/nife#5402, which moves it and those five.
 
 ## Alternatives

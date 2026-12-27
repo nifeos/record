@@ -288,8 +288,8 @@ which a change to any record raises.
 
 ## What has run, and what has not
 
-Run on a host: the payload builds for `riscv64imac-unknown-none-elf` against the commit the
-manifest pins, and passes `cargo clippy` with warnings denied. The model build runs the whole
+Run on a host: the payload builds for `riscv64imac-unknown-none-elf` against the commit
+`Cargo.lock` records, and passes `cargo clippy` with warnings denied. The model build runs the whole
 sequence under QEMU `virt`, and its log summarizes and checks to PASS. `results.py --selftest`, in
 `script/lint`, drives `summarize`, `fill` and `check` over synthetic logs (a damaged line, a model
 run, a zero capture, a short one) and holds `results-template.md` to the code.
