@@ -83,4 +83,6 @@ form, effort scale and doors this follows.
    `0.1.0` heading. The crates.io and docs.rs badges belong to step 20.
    [The publishing rule](../../../notes/first-publish.md) reads the `publish = false`, `cargo add`
    and changelog changes as the release's work. This review places the `documentation` key there
-   too, because docs.rs has no page before the first publish. XS. Two-way.
+   too, because docs.rs has no page before the first publish. For the same reason it places three
+   README corrections there: the EXAMPLES sentence on depending by git revision, the sentence that
+   docs.rs has no page, and the BUGS entry that says the crate is not on crates.io. XS. Two-way.

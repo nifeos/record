@@ -112,9 +112,10 @@ review](1346-ethernet-physical-layer-device-release-review.md#measured-performan
 | `eth-mdio-phy` 0.3.0, 788 downloads and 512 in 90 days, updated 2026-06-09 | a PHY driver trait with raw `u8` addresses, flat bit constants, public `LinkState` fields and 10 or 100 Mbit/s speeds | no clause 45 register, no typed values, no unknown speed or duplex, no 1000BASE-X decode and no proof |
 | `xarxa-driver` 0.2.0, `embassy-net-driver` 0.2.0 and `smoltcp` 0.14.0 | network device and stack traits that answer a link state or drive frames | no PHY register decode and no proof |
 
-The verdict: the crate is the only one of these with a fallible bus, typed addresses and register
-values, and a clause 45 access window through registers 13 and 14. It adds a decode with unknown
-speed and duplex and a Kani proof with a falsification patch. `ieee802_3_miim` is the closest
+The verdict: the crate is the only one of these that joins a fallible bus, which `mdio` and
+`eth-mdio-phy` also have, to typed addresses and register values and a clause 45 access window
+through registers 13 and 14. It adds a decode with unknown speed and duplex and a Kani proof with
+a falsification patch. `ieee802_3_miim` is the closest
 comparable, and its bus cannot report an error and its decode has the gaps named above. The other
 two register crates stop before a decode.
 [The measured demand](1201-shared-network-driver-pieces/prior-art.md#measured-demand) in the 1201
