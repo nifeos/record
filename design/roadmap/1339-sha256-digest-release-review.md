@@ -131,7 +131,7 @@ struct with a private `[u8; DIGEST_BYTES]` field, deriving `Clone`, `Copy`, `Deb
 `Eq`, `Hash`, `Ord`, `PartialEq` and `PartialOrd`, implementing `AsRef<[u8]>`, `From<[u8; DIGEST_BYTES]>` and
 `From<Digest> for [u8; DIGEST_BYTES]`, and keep the name `Digest`. The derived `Debug` prints the
 32 bytes as decimal numbers; a hand-written hex `Debug`, `Display` and `FromStr` over the labeled
-form can be added later without a break. Door: one-way (D1). Recommend A, the newtype; alternative
+form can land later without a break. Door: one-way (D1). Recommend A, the newtype; alternative
 B keeps the alias. Effort: S.
 
 #### P0-2. `DigestTextError::NotHex` folds two causes
