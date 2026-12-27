@@ -58,8 +58,8 @@ one-way door: each P1 change is two-way, and P2-1 is an additive change that may
 A stranger who needs one small spinlock on a bare-metal target picks this crate over `spin`,
 `spinning_top`, `lock_api` or a kernel lock. The crate holds one flag and its data, needs no
 runtime dependency or feature, and offers a `const fn new` for statics, the standard library's
-method spellings, a loom-checked memory ordering, and a wait loop level with the default spin loops
-under contention.
+method spellings, a loom-checked memory ordering. Its wait loop is level with the default spin
+loops under contention.
 
 ## What the review read and ran
 
