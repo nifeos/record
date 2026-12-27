@@ -100,13 +100,14 @@ hardware check applies to it; the review compared the register bit definitions a
 and the OUI formula against NetBSD's `mii_oui`, not against a device. The clause 45 access window
 and the bus contract are tested on a memory bus alone. Not verified: the order and number of the
 bus reads in `read_link`, the access window sequence, and the accessors the decode does not call;
-the Kani proof covers the decode only.
+the Kani proof covers the decode only. Performance: not measured, for the reason [the release
+review](1346-ethernet-physical-layer-device-release-review.md#measured-performance) gives.
 
 ## Prior art
 
 | where | shape | what a reader coming from it will miss here |
 |---|---|---|
-| `ieee802_3_miim` 0.10.0, 88,177 downloads and 31,077 in 90 days, updated 2026-08-25 | clause 22 register bitfields and an infallible MIIM/MDIO trait returning a bare `u16`, with a three-rate `LinkSpeed` and two dependencies | no fallible bus, no unknown speed or duplex, no isolation or register 15 rules and no 1000BASE-X-only rule, no clause 45 window that clears register 13, and no Kani proof; its `PhyIdent::oui` combines its halves with `&` where it needs `|` |
+| `ieee802_3_miim` 0.10.0, 88,177 downloads and 31,077 in 90 days, updated 2026-08-25 | clause 22 register bitfields and an infallible MIIM/MDIO trait returning a bare `u16`, with a three-rate `LinkSpeed` and two dependencies | no fallible bus, no unknown speed or duplex, no isolation or register 15 rules and no 1000BASE-X-only rule, no clause 45 window that clears register 13, and no Kani proof; its `PhyIdent::oui` combines its halves with `&` where it needs `\|` |
 | `mdio` 0.1.2, 32,268 downloads and 1,477 in 90 days, updated 2022-10-01 | raw MDIO and MIIM traits over `u8` addresses masked to five bits, and a `bitbang` adapter over `embedded-hal` 0.2 | no typed register or address values, no clause 45 access window, no link decode and no proof |
 | `eth-mdio-phy` 0.3.0, 788 downloads and 512 in 90 days, updated 2026-06-09 | a PHY driver trait with raw `u8` addresses, flat bit constants, public `LinkState` fields and 10 or 100 Mbit/s speeds | no clause 45 register, no typed values, no unknown speed or duplex, no 1000BASE-X decode and no proof |
 | `xarxa-driver` 0.2.0, `embassy-net-driver` 0.2.0 and `smoltcp` 0.14.0 | network device and stack traits that answer a link state or drive frames | no PHY register decode and no proof |

@@ -5,33 +5,18 @@ form, effort scale and doors this follows.
 
 ## P1: before 0.1.0
 
-1. The package ships repository files, and the manifest lacks its documentation link.
-   `cargo package --list --allow-dirty` names 55 files: the crate's sources, licenses and
-   falsification patch alongside `.cargo/`, `.githooks/`, `.github/` (including
-   `repository-settings.toml`), `.gitignore`, `Cargo.lock`, `Cargo.toml.orig`, `CODEOWNERS`,
-   `CONTRIBUTING.md`, `SECURITY.md`, `_typos.toml`, `deny.toml`, `docs/` and `rustfmt.toml`. The
-   manifest sets neither an `include` list nor a `documentation` key. Commit `d36cb0d` dropped
-   the key while docs.rs has no page. Add an `include` list for `/src/**`, `/falsifications/**`,
-   `/README.md`, `/CHANGELOG.md`, `/LICENSE-APACHE` and `/LICENSE-MIT`; Cargo then still adds
-   `Cargo.toml.orig`, `Cargo.lock` and `.cargo_vcs_info.json`. The
-   `documentation = "https://docs.rs/ethernet_physical_layer_device"` line belongs to the release
-   commit of [item 6](#p2-at-the-release), where docs.rs gets a page. XS. Two-way.
+1. The package ships repository files, and the manifest lacks its documentation link. Finding
+   [P1-1 of the release review](../1346-ethernet-physical-layer-device-release-review.md#p1-1-the-package-ships-repository-files-and-the-manifest-lacks-its-documentation-link)
+   holds the evidence and the change, and closing it closes this item. At `2925135` the package
+   has 55 files, one more than that review counted at `61760cb`, because
+   `.github/repository-settings.toml` joined it. The `documentation` key belongs to
+   [item 6](#p2-at-the-release). XS. Two-way.
 
-2. The crate page and public items lack examples. The documentation page in `src/lib.rs` holds
-   the introduction and the BSD notice, not an example. The README's three Rust programs run only
-   as doctests through `ReadmeExamples` under `#[cfg(doctest)]`, so none appears on the crate page
-   or on an item. Every public item lacks an `# Examples` heading. In all three README programs
-   `PhysicalLayerDeviceBusAddress::new(0)` is tapped with `unwrap`, where a checked constructor
-   invites `?` or a documented refusal. The docs name register constants without links, and
-   `read_link` points to `Link::Down` twice without linking it. `ieee802_3_miim` 0.10.0 shows its
-   README on the crate page and `eth-mdio-phy` 0.3.0 opens its page with a quick-start example.
-   Fix: put the README, or a worked example and its BUGS, on the crate page. Add an `# Examples`
-   section to `ManagementDataIo`, its four methods, `read_through_access_window`,
-   `write_through_access_window`, `read_register`, `write_register`, `modify_register`,
-   `physical_layer_device_id`, `is_link_up`, `restart_autonegotiation` and `read_link`. Give the
-   four address constructors and each register type an example. Link the register constants and
-   `Link::Down` where the docs name them. Where an example calls a checked constructor, use `?` in
-   place of `unwrap`. S. Two-way.
+2. The crate page and public items lack examples. Finding
+   [P1-2 of the release review](../1346-ethernet-physical-layer-device-release-review.md#p1-2-the-crate-page-and-public-items-lack-examples)
+   holds the evidence and the change, and closing it closes this item. It reads the same at
+   `2925135`. The address constructors return `Option`, so an example that uses `?` in a function
+   returning `Result` converts first, for example with `ok_or`. S. Two-way.
 
 ## P2: before 0.1.0, after item 1
 
