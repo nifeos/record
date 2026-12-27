@@ -28,7 +28,7 @@ An appendix to [the milestone](../1346-ethernet-physical-layer-device-release-re
 | C-EXAMPLE | not met | no public item carries an `# Examples` section (P1-2) |
 | C-QUESTION-MARK | not met | the README examples call `unwrap` on `PhysicalLayerDeviceBusAddress::new(0)` (P1-2) |
 | C-FAILURE | met | all nine fallible functions and four trait methods carry `# Errors`, and no public function panics |
-| C-LINK | met | items link to each other, to the register constants and to the README |
+| C-LINK | not met | no doc comment links a register constant or the README, and `read_link` names `Link::Down` twice without a link (P1-2) |
 | C-METADATA | not met | no `documentation` key and no `include` list; 54 files ship (P1-1) |
 | C-RELNOTES | met | `CHANGELOG.md` has an `0.1.0-pre.1` section |
 | C-HIDDEN | met | the tests and Kani harness stay private; nothing is `doc(hidden)` |
@@ -42,7 +42,7 @@ An appendix to [the milestone](../1346-ethernet-physical-layer-device-release-re
 | C-INTERMEDIATE | met | the register values and `PhysicalLayerDeviceId` expose the intermediate values a caller holds |
 | C-CALLER-CONTROL | met | the caller owns the bus, chooses the function and drives each read and write |
 | C-GENERIC | met | `read_register`, `write_register`, `modify_register` and the functions accept `B: ManagementDataIo + ?Sized` |
-| C-OBJECT | met | `ManagementDataIo` is a driver trait open on purpose, with provided clause 45 methods |
+| C-OBJECT | met | `ManagementDataIo` works as `dyn ManagementDataIo<Error = E>` |
 | C-NEWTYPE | met | the four address types and each register value are distinct types over private integers |
 | C-CUSTOM-TYPE | met | the addresses and register values have their own types rather than bare integers |
 | C-BITFLAG | not applicable | hand-written register newtypes with typed accessors; door G5a |
@@ -59,4 +59,4 @@ An appendix to [the milestone](../1346-ethernet-physical-layer-device-release-re
 | C-STABLE | met | one dependency, the ruled `ethernet_link_state` crate |
 | C-PERMISSIVE | met | `(MIT OR Apache-2.0) AND BSD-2-Clause` |
 
-Totals: 28 met, 4 not met, 22 not applicable.
+Totals: 27 met, 5 not met, 22 not applicable.
