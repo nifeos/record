@@ -5,7 +5,7 @@ review: met
 names: met
 combine: open
 soak: open
-next: Build the release review's P0 and P1 findings, rule its one-way doors and names, cut the first pre-release tag and pin nife to it (partsfoundry/master_boot_record#27), and settle the combine review (partsfoundry/master_boot_record#28)
+next: Build the release review's P0 and P1 findings, rule its one-way doors and names, cut the first pre-release tag (partsfoundry/master_boot_record#27), and settle the combine review (partsfoundry/master_boot_record#28)
 ---
 # First publish
 

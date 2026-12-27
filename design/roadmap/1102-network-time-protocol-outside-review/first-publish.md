@@ -5,7 +5,7 @@ review: met
 names: open
 combine: open
 soak: open
-next: Build the release review's P0 and P1 findings, rule its one-way doors and names, cut the first pre-release tag and pin nife to it (partsfoundry/network_time_protocol#28), and settle the combine review (partsfoundry/network_time_protocol#29)
+next: Build the release review's P0 and P1 findings, rule its one-way doors and names, cut the first pre-release tag (partsfoundry/network_time_protocol#28), and settle the combine review (partsfoundry/network_time_protocol#29)
 ---
 # First publish
 
