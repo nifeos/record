@@ -295,7 +295,7 @@ The checks are in [the appendix](1104-paging-outside-review/done-when.md).
 
 ## First publish
 
-- [The first-publish appendix](1104-paging-outside-review/first-publish.md) records the crate's four conditions and next step.
+- [The first-publish appendix](1104-paging-outside-review/first-publish.md) records the crate's four conditions and next step; the soak judgment reads the pre-release tag `v0.1.0-pre.1`, at `6832f25`.
 
 ## Index row
 
