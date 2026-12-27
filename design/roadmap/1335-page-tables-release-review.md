@@ -161,7 +161,8 @@ to 48 and `LOW_HALF_MAPPING_END` to `1 << 48` for `Vtd` and `AmdVi` to admit the
 For a CPU format `NotCanonical` covers an address between the halves; for `Vtd` and `AmdVi` it
 covers an address at or above `LOW_HALF_MAPPING_END`. One variant covers both: each is an address
 outside the format's range. Add `NotCanonical` to `WalkEnd` too, which answers
-`OtherHalf` for both today. Door: §329 rule 5 settles the split (recorded as D5); the IOMMU
+`OtherHalf` for both today. `next_mapped` answers `WrongHalf` for `Ia32e`'s reserved page, where
+`map` answers `ReservedPage`; make it answer `ReservedPage` too. Door: §329 rule 5 settles the split (recorded as D5); the IOMMU
 ceiling stays open. Recommend setting `SPLIT_SHIFT` to 48 for `Vtd` and `AmdVi`; alternative:
 keep 47 and document the limit. Effort: S.
 
@@ -173,7 +174,12 @@ Each format masks a physical address to its descriptor field in `table_entry`, `
 no physical width. A frame or physical address with a bit above the field returns `Ok` and maps a
 different low frame. `build_identity_domain` refuses such a region with `WrongHalf`, because it
 maps each page at its own address, but has the same gap for a table frame. `fresh_table` checks
-only alignment on an allocated table frame. The `x86_64` crate's `PhysAddr::new` panics and
+only alignment on an allocated table frame.
+A table frame above the field is worse: `map` zeroes the right frame, encodes the masked address and
+then dereferences it. With an allocator and transform that meet the `# Safety` section of
+`Mapper::new`, the safe `map` ended in SIGSEGV in the final review of this block. That happened for
+`Aarch64` with memory starting at `1 << 50`, and for `Ia32e` at `1 << 52`. The defect is
+[partsfoundry/page_tables#51](https://github.com/partsfoundry/page_tables/issues/51). The `x86_64` crate's `PhysAddr::new` panics and
 `try_new` returns `PhysAddrNotValid` for a bit in 63 to 52, and this crate's own IOMMU
 device-table constructors answer `None` for a root outside their mask (P0-7). Change: expose the
 field as a `PageFormat` item, for example `PHYSICAL_ADDRESS_MASK`, and add a `MapError` variant
@@ -201,12 +207,12 @@ Verified in source and by a run (C-SEALED).
 `Mapper::new` cover the root, the allocator and the pointer transform, and say nothing about the
 format. In the final review of this block, a format with no `unsafe` whose
 `entry_physical_address` answers `0x1000` made the safe `map` end in SIGSEGV. The crate's six
-formats stay sound. `x86_64` 0.15.5 declares `PageTableFrameMapping` and `FrameAllocator`
+formats decode the address they encoded, so only the table frame of P0-6 breaks them. `x86_64` 0.15.5 declares `PageTableFrameMapping` and `FrameAllocator`
 as `unsafe trait`. Making the trait `unsafe` or sealing it breaks outside implementers after
 publish. So does each required item added later, and P0-6 adds one. The defect is
 [partsfoundry/page_tables#46](https://github.com/partsfoundry/page_tables/issues/46).
 Change: seal `PageFormat`, as `VirtualAddressKind` is sealed. Door: one-way (D9). Recommend
-sealing, which settles soundness and growth, and unsealing later is compatible; alternative: an
+sealing, which with P0-6 settles soundness and growth, and unsealing later is compatible; alternative: an
 `unsafe trait` with a `# Safety` section; alternative: state the format's duty in the contract of
 `Mapper::new`. Effort: S.
 

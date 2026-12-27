@@ -55,7 +55,8 @@ and a benchmark.
 
 - Than `x86_64`: one walk serves six formats, two of them IOMMU formats. `x86_64` covers IA-32e
   alone. Its mapping call is `unsafe`, its flags are arbitrary bitflags, and its `MapperFlush` has
-  a safe `ignore()`. This crate's `map` is safe with its own six formats (P0-8), its constructors cannot form a writable and
+  a safe `ignore()`. This crate's `map` is sound with its own six formats once P0-6 refuses a
+  table frame above the field (P0-8), its constructors cannot form a writable and
   executable mapping, and its flush token panics if dropped.
 - Than `aarch64-paging`: it covers six formats and two IOMMU formats with no `alloc` feature and no
   dependency beyond `memory_address_kinds`. Kani proves the aarch64, Sv39, IA-32e and VT-d leaf
