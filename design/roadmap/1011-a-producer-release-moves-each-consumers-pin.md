@@ -46,8 +46,10 @@ Each may stay on its `rev` until its move lands
 ([ruled 2026-12-26 (UTC)](https://github.com/nifeos/record/pull/901#issuecomment-8080928267)).
 nifeos/nife#5402 holds the work and what pins each crate.
 
-What is left: nifeos/nife#5357 moves nife's pins of the other tagged crates, and nifeos/nife#5402
-moves those five.
+nifeos/nife#5357 moved nife's pins of the other tagged crates, except
+`extensible_host_controller_interface`: no release tag names the version nife uses. §305 asks for a
+tag there, and the ruling above does not name this crate, so it needs a release first. What is left is
+nifeos/nife#5402, which moves it and those five.
 
 ## Alternatives
 
@@ -72,6 +74,8 @@ moves those five.
 - Dependabot moves only the pins of the repository it runs in. When another crate that nife takes
   still pins the old tag, `Cargo.lock` holds two copies until that crate moves its pin and nife
   takes the result.
+- A crate that several workspaces lock gets one Dependabot pull request for each entry, with only
+  that entry's lockfiles, so a lane refreshes the rest by hand (nifeos/nife#5439).
 
 ## Index row
 

@@ -38,4 +38,4 @@ are in its README
 consumes it by version: the manifests of the root and `fuzz` workspaces and of
 `tools/jh7110_entropy_board_check` that name it state `device_tree_blob = "0.2.0"`, and their lock
 files record the registry checksum (nifeos/nife@5c549fc1f). `tools/jh7110_clock_board_check`, a
-board-check payload in a workspace of its own, pins the pre-release `0.1.0-pre.4` by git `rev`.
+board-check payload in a workspace of its own, takes `0.2.0` from crates.io too.

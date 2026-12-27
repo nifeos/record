@@ -76,8 +76,9 @@ gh api repos/partsfoundry/jh7110_entropy/commits/main --jq .sha
 ```
 
 If an open pull request changes `src/`, stop and ask whether to wait for it. Otherwise record the
-40-digit commit; it is row R1. The payload's `Cargo.toml` pins the commit this page last ran
-against, and `--crate-commit` overrides it for one build.
+40-digit commit; it is row R1. The payload's `Cargo.toml` pins a release tag, its `Cargo.lock`
+records that tag's commit, and `--crate-commit` overrides it for one build. The commit that last ran
+on a board is under [What has run, and what has not](#what-has-run-and-what-has-not).
 
 ### Step 2: build the payload
 
@@ -287,8 +288,8 @@ which a change to any record raises.
 
 ## What has run, and what has not
 
-Run on a host: the payload builds for `riscv64imac-unknown-none-elf` against the commit the
-manifest pins, and passes `cargo clippy` with warnings denied. The model build runs the whole
+Run on a host: the payload builds for `riscv64imac-unknown-none-elf` against the commit
+`Cargo.lock` records, and passes `cargo clippy` with warnings denied. The model build runs the whole
 sequence under QEMU `virt`, and its log summarizes and checks to PASS. `results.py --selftest`, in
 `script/lint`, drives `summarize`, `fill` and `check` over synthetic logs (a damaged line, a model
 run, a zero capture, a short one) and holds `results-template.md` to the code.
