@@ -210,4 +210,3 @@ the wrapped text from both `Display` arms. Rule 10 of §329 ends an error type's
 so `BackupMismatch` becomes `BackupMismatchError`, provisional for D8. Each of its messages becomes
 a full statement, such as `the backup header has a different FirstUsableLBA`. Door: settled by
 §329 rules 2, 3 and 10 (recorded as D7). Effort: XS.
-
