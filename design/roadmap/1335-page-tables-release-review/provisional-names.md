@@ -31,7 +31,8 @@ The names the recommended changes add:
 - `MapError::NotCanonical` and `WalkEnd::NotCanonical` (D5, P0-5), if D5 splits the causes.
 - `MapError::VirtualAddressMisaligned`, `MapError::PhysicalAddressMisaligned`,
   `MapError::SpanLengthMisaligned` and `MapError::FrameMisaligned` (P0-5), in place of
-  `MapError::Misaligned` for its four causes.
+  `MapError::Misaligned` for its four causes. `PhysicalAddressMisaligned` also answers an
+  unaligned region base in `grant_pages` and an unaligned device-table root (P0-7).
 - `MapError::MapperHalfNotLow` (P0-5), for the `next_mapped` refusal of a high-half mapper.
 - `PageFormat::PHYSICAL_ADDRESS_MASK` and `MapError::PhysicalAddressOutOfRange` (D6, P0-6), if D6
   takes the recommended refusal.

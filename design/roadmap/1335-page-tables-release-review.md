@@ -21,8 +21,8 @@ The release review of `partsfoundry/page_tables` at commit
 to partsfoundry on 2026-12-19 (UTC). The package, the six formats, the 40 Kani harnesses, the 40
 falsification patches, the five host-test patches and the names ratified as built on 2026-11-20 (UTC)
 stay closed. The review
-adds no P0 change to the format encodings and reopens one ratified name, `MapError`, under rule 10
-of §329 (one error convention for the library crates).
+adds no P0 change to the format encodings and reopens two ratified names under §329 (one error
+convention for the library crates): `MapError` (rule 10) and `MapError::Misaligned` (rule 5).
 
 Reuse: the prior-art table and milestone 1104's reading of Linux v6.12 and BSD `pmap(9)`
 interfaces.
@@ -193,7 +193,7 @@ Verified in source.
 `AmdVi::device_table_entry` and `AmdVi::blocked_device_table_entry` return `Option<[u64; 4]>` and
 give `None` for a root that is unaligned or has a bit above the field. Rule 1 of §329 reserves
 `Option` for an absence with one cause, and here the input decides a refusal with two causes.
-Change: return a `Result` with the crate's error, `Misaligned` for an unaligned root and the
+Change: return a `Result` with the crate's error, `PhysicalAddressMisaligned` (P0-5) for an unaligned root and the
 variant of P0-6 for one that is too wide, and add an `# Errors` section to each.
 `Mapper::unlink_table` keeps its `Option`: the walk never passes through `table`. Door: settled by
 §329 rule 1 (recorded as D7). Effort: S.
@@ -238,8 +238,9 @@ Not run. [Axis 9](1335-page-tables-release-review/what-was-checked.md#the-compar
   for `DirectMemoryAccessRegion`. B adds `#[non_exhaustive]` to the three structs and keeps the
   fields public. C keeps them. A follows the stricter choice. A and B both stop literal
   construction and change current call sites; before 0.1.0 the change is cheapest.
-- D5, the `WrongHalf` causes and the IOMMU ceiling (P0-5). §329 rule 5 decides the split of
-  `NotCanonical` from `WrongHalf`. Open: the IOMMU ceiling. Recommend A, set `SPLIT_SHIFT` to 48
+- D5, the `WrongHalf` causes and the IOMMU ceiling (P0-5). §329 rule 5 decides the splits of
+  `WrongHalf` and `Misaligned`. The architect confirms the end of the ratified name `Misaligned`.
+  Open: the IOMMU ceiling. Recommend A, set `SPLIT_SHIFT` to 48
   for `Vtd` and `AmdVi`, and let `NotCanonical` cover an address at or above
   `LOW_HALF_MAPPING_END`. B keeps 47 and documents the limit.
 - D6, the physical address width (P0-6). §329 rule 1 decides that a too-wide address is refused.
@@ -260,7 +261,7 @@ Not run. [Axis 9](1335-page-tables-release-review/what-was-checked.md#the-compar
 ## Names
 
 The names ratified as built on 2026-11-20 (UTC) stand, except `MapError`, which rule 10 of §329
-reopens (D2). The seven compile-time check constants were never ratified, and P0-3 recommends
+reopens (D2), and `MapError::Misaligned`, which rule 5 splits (D5). The seven compile-time check constants were never ratified, and P0-3 recommends
 making them crate-private. The public names added after the ratification are provisional and wait for a names
 round: `MapError::ReservedPage`, `PageFormat::LOW_HALF_MAPPING_END`, `PageSize::size_bytes`,
 `NextMapped`, `Mapper::next_mapped` and `VirtualAddressKind` with its methods `new` and `get`.
