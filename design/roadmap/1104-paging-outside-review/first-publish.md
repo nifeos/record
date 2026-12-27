@@ -5,7 +5,7 @@ review: met
 names: met
 combine: open
 soak: open
-next: Turn the release dry run green (partsfoundry/page_tables#43), cut the first pre-release tag and pin nife to it (partsfoundry/page_tables#38), and settle the combine review (partsfoundry/page_tables#39)
+next: Turn the release dry run green (partsfoundry/page_tables#43), cut the first pre-release tag (partsfoundry/page_tables#38), and settle the combine review (partsfoundry/page_tables#39)
 hold_dependency: https://github.com/nifeos/moho_abi
 ---
 # First publish

@@ -5,7 +5,7 @@ review: met
 names: met
 combine: open
 soak: open
-next: Run the hardware litmus check, build the release review's P1 findings, cut the first pre-release tag, and pin nife to it (partsfoundry/test_and_set_lock#27)
+next: Run the hardware litmus check, build the release review's P1 findings, and cut the first pre-release tag (partsfoundry/test_and_set_lock#27)
 hold_bench: ../../../notes/crate-reviews/test-and-set-lock.md#what-still-blocks
 ---
 # First publish
