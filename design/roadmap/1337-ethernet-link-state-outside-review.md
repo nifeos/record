@@ -1,6 +1,8 @@
 ---
-status: PARTIAL
+status: BUILT
 raised: 2026-12-26
+built: 2026-12-27
+delivered_by: partsfoundry/ethernet_link_state#34, partsfoundry/ethernet_link_state#35, partsfoundry/ethernet_link_state#36, partsfoundry/ethernet_link_state#37, partsfoundry/ethernet_link_state#38
 milestone_dependencies: 1201
 decision_dependencies: none
 machine_requirements: none
@@ -13,8 +15,7 @@ Raised by the outside review of `partsfoundry/ethernet_link_state` at `9b994ac`,
 `main` on 2026-12-22, under
 [partsfoundry/ethernet_link_state#25](https://github.com/partsfoundry/ethernet_link_state/issues/25),
 as step 11a of [the crate move](../../notes/crate-move.md) (run the outside review). The review stayed
-read-only on the crate repository and left it as it found it. What follows is work for the next
-lanes. At `9b994ac`, `check` (run
+read-only on the crate repository and left it as it found it. Later lanes built its items in the crate repository, and [Finding status](#finding-status) says where each stands. At `9b994ac`, `check` (run
 [51005949249](https://github.com/partsfoundry/ethernet_link_state/actions/runs/51005949249)) and
 `proofs` (run
 [51005949320](https://github.com/partsfoundry/ethernet_link_state/actions/runs/51005949320)) are
@@ -28,7 +29,7 @@ The review reopens none of what that appendix settles. Those are the crate and i
 and G2, ruled 2026-12-08 UTC), and `Up`'s private fields and accessors (door E1). They also include
 the speed as `Option<MegabitsPerSecond>` over a `u32` with `None` unknown (door E2), and the link
 crate standing alone (door R). Under door E2 a virtio driver maps 0x80000000 through 0xffffffff to
-`None`. The README contradicts door E2, which is item 1 below.
+`None`. The README contradicted door E2, which was item 1 below.
 
 Reuse: the template `partsfoundry/crate-workflows` at v35 (`17ebcb54a2e5`), its `standalone.py`,
 Kani, cargo-mutants, and the crate's own two harnesses and host tests. No new tool.
@@ -110,11 +111,11 @@ item 1 first, and item 6 is the release commit's own. They are in
 
 ## Finding status
 
-- Item 1 (P1), the README's virtio speed mapping: Open.
-- Item 2 (P2), the falsification regions and the `proofs` caller: Open.
-- Item 3 (P2), the template scaffold drift: Open.
-- Item 4 (P2), the category, the `unsafe` lint and a fuzz target: Open.
-- Item 5 (P2), the README's derived-trait test claim: Open.
+- Item 1 (P1), the README's virtio speed mapping: Done, [partsfoundry/ethernet_link_state#38](https://github.com/partsfoundry/ethernet_link_state/pull/38).
+- Item 2 (P2), the falsification regions and the `proofs` caller: Done, [partsfoundry/ethernet_link_state#35](https://github.com/partsfoundry/ethernet_link_state/pull/35).
+- Item 3 (P2), the template scaffold drift: Done, [partsfoundry/ethernet_link_state#36](https://github.com/partsfoundry/ethernet_link_state/pull/36).
+- Item 4 (P2), the category, the `unsafe` lint and a fuzz target: Done, [partsfoundry/ethernet_link_state#37](https://github.com/partsfoundry/ethernet_link_state/pull/37).
+- Item 5 (P2), the README's derived-trait test claim: Done, [partsfoundry/ethernet_link_state#34](https://github.com/partsfoundry/ethernet_link_state/pull/34).
 - Item 6 (P2), the release commit's own changes: At the release, in the release commit of step 16
   of [the crate move](../../notes/crate-move.md#publication-and-consumption-by-version). It removes
   `publish = false`, adds the `cargo add` line and collapses the pre-release changelog section; the
@@ -141,9 +142,9 @@ item 1 first, and item 6 is the release commit's own. They are in
 
 ## Follow-on
 
-- **Outstanding.** Items 1 to 5 wait for a lane in `partsfoundry/ethernet_link_state`, and item 6
-  waits for its release commit; the review checked them against the crate at `9b994ac` on
-  2026-12-26 (UTC).
+- **Done.** Items 1 to 5 are Done in the pull requests the Finding status names; the review raised
+  them against the crate at `9b994ac` on 2026-12-26 (UTC). Item 6 is At the release, in the release
+  commit of step 16 of [the crate move](../../notes/crate-move.md#publication-and-consumption-by-version).
 - **Recorded.** The limit in BUGS above: the review checked no driver's report on a device.
 
 ## First publish
@@ -154,11 +155,11 @@ Each condition of [the publishing rule](../../notes/first-publish.md), met or op
 ## Index row
 
 An outside review of `ethernet_link_state` before its first release, with no P0 item. One P1 item:
-the README tells a virtio driver to map every speed except 0xffffffff to `Some`, where the
-specification and door E2 make every value above 0x7fffffff unknown. Four P2 items follow. The
-falsification patches carry no `Region:` line, and the repository has drifted from the v35 template
-scaffold. The manifest lacks the `no-std::no-alloc` category and `unsafe_code = "forbid"`, and the
-README says the unit tests cover derived traits beyond what they assert. Item 6 waits for the
-release commit. The review changed nothing in the crate repository; milestone 1201's interface
-review and doors appendix stay the baseline, the names stay ratified, and condition 1 stays open
-until the milestone reads BUILT.
+the README told a virtio driver to map every speed except 0xffffffff to `Some`, where the
+specification and door E2 make every value above 0x7fffffff unknown. Four P2 items followed. The
+falsification patches carried no `Region:` line, and the repository had drifted from the v35
+template scaffold. The manifest lacked the `no-std::no-alloc` category and `unsafe_code = "forbid"`,
+and the README said the unit tests cover derived traits beyond what they assert. Item 6 waits for
+the release commit. The review changed nothing in the crate repository; milestone 1201's interface
+review and doors appendix stay the baseline, and the names stay ratified. Condition 1 reads met,
+with items 1 to 5 Done and item 6 at the release.
