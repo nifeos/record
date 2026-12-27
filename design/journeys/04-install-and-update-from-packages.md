@@ -19,6 +19,7 @@ path.
 | 2 | 909 | | the kernel package, with the UEFI loader in it on x86_64; milestone 990 (the base image's first installed-programs table) item 3; milestone 992 (the base programs carry their manifests in notes) |
 | 3 | 976 | | part 4c, the chooser and the version 2 header; part 5, the device updater, after milestones 1006 (what an OS update writes into a boot slot) and 1032 (the system manifest check refuses a stem held twice) |
 | 4 | 756 | | `ledger_page_contract` leaving, and a home outside `program_table` for the ledger page's slot, the split of `components` (milestone 691 (packages move out of this repository, one per pull request)), the S2 archive (milestone 1306 (a third party builds a program from the SDK archive, with no clone of nife)), and the three repositories |
+| 5 | 1338 | | the base packages, the kernel and loader packages, the system manifest and an install stick from the composed image; x86_64 first |
 
 ## Where each step stands
 
@@ -91,6 +92,14 @@ The packages leave in the order `disk-tools`, `process-tools`, `core-tools`.
 `grant_plan` and `moho_partition_types` stay in nife unpublished, and `file_system_fixture` is
 `nifeos/file_system_fixture`, unpublished (nifeos/nife#5035).
 
+**Step 5, milestone 1338 (basalt publishes an installable system).**
+Each x86_64 basalt release carries the base packages, the kernel and loader packages, the system
+manifest that names them by digest, and an install stick made from the composed image. Its gate
+downloads the published release, runs the stick's install under QEMU, boots the installed disk to
+a shell and builds nothing from source. Milestone 568 (the boot file has nowhere to go on a
+device-tree machine) and milestone 908 (the kernel is a package: `jig` installs it, the next boot
+runs it, and a failed boot rolls back) carry the other two architectures.
+
 **Slots today.** The boot slots, tries, priority, chooser and confirmation exist on x86_64 only:
 `uefi_loader/src/main.rs` compiles its `chooser` module only for x86_64, `kernel/src/user.rs`
 compiles `install_service` only for x86_64 because the aarch64 and riscv64 loaders hand over no
@@ -116,9 +125,28 @@ is not settled. The dependency is recorded here only, on the blocked side (§201
 a citation has to cross)). `script/journeys` prints the milestone block's status, so step 4 reads
 NOT-STARTED while milestone 756 waits.
 
-The other steps run in order. Step 2's composition tests each package's asks against step 1's
-approval file, step 3's update lands in the slot the composed image boots from, and step 4's
-conditions include basalt taking a component's output as a package by digest, which step 2 builds.
+Steps 1 to 4 run in order, and step 5 follows steps 2 and 3 without waiting on step 4. Step 2's
+composition tests each package's asks against step 1's approval file, step 3's update lands in the
+slot the composed image boots from, and step 4's conditions include basalt taking a component's
+output as a package by digest, which step 2 builds.
+
+The x86_64 path runs these milestones, in order:
+
+- 911 (scripted installs grant only what the owner's approval file allows)
+- 909 (basalt composes the bootable image from its packages)
+- 976 (an OS update is a set of packages that lands through a slot)
+- 515 (the installer: a stick that puts itself on the machine's disk and is then not needed)
+- 1338 (basalt publishes an installable system)
+- 802 (the trivial install that makes a second customer possible: a web page a stranger follows)
+
+Milestone 515 has enough built for a QEMU install (`cargo xtask install-boot`). What its block
+still has open that the path needs is the installer installing a release image. Step 4, milestone
+756 (`process-tools`, `core-tools` and `disk-tools` are the first code to leave this repository),
+stays a step of this journey and its done condition. The x86_64 install path does not wait on it.
+
+The gate on the x86_64 path ends at step 5. Milestone 802 (the trivial install that makes a second
+customer possible: a web page a stranger follows) lists in its own block what else the path of a
+stranger needs.
 
 **Beside the path, not on it.** Milestone 858 (lab machines update themselves through packages, and
 only a new kernel reboots them), NOT-STARTED, rides the slot mechanism step 3 fills: its

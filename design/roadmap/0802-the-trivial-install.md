@@ -1,7 +1,7 @@
 ---
 status: NOT-STARTED
 raised: 2026-08-30
-milestone_dependencies: 242, 400, 515, 801, 809
+milestone_dependencies: 242, 400, 515, 801, 809, 1338
 decision_dependencies: none
 machine_requirements: two x86_64 UEFI PCs, each with a USB keyboard and a monitor
 specific_machine: none
@@ -37,7 +37,7 @@ Two are here:
 | Rung | Ships | Exit criterion a stranger could check |
 |---|---|---|
 | 1d. A PC that is not xenon | Nothing new if 1a to 1c hold | The same stick on one fleet machine reaches `$` at its own keyboard and monitor |
-| 4. The web page | A published release and a page | A stranger with a PC, a USB stick and no prior knowledge follows the page to rung 3c's result; the stranger harness (`notes/stranger-test.md`) runs against the download, not the build |
+| 4. The web page | A page for the release milestone 1338 publishes | A stranger with a PC, a USB stick and no prior knowledge follows the page to rung 3c's result; the stranger harness (`notes/stranger-test.md`) runs against the download, not the build |
 
 The others it waits on:
 
@@ -46,6 +46,7 @@ The others it waits on:
 - rung 2, milestone 515 (the installer)
 - rung 3b, milestone 494 (a driver for the network card a PC actually has)
 - rung 3c, milestone 801 (packages over the internet)
+- the published release, milestone 1338 (basalt publishes an installable system)
  Milestone 243 (a machine with no serial port has no way to say anything)'s fleet supplies
 the second PC.
 
@@ -55,7 +56,8 @@ the second PC.
 
 - Rungs 1 to 3 pass on a machine that is not xenon, with a USB keyboard, so milestone 242 is
   built.
-- A release exists. `gh release list` returns nothing today (§157's measurement); the download
+- A release exists: milestone 1338 (basalt publishes an installable system) publishes the release.
+  `gh release list` returns nothing today (§157's measurement); the download
   carries a checksum, and a signature if the trust ruling's key signs it. The Secure Boot ruling
   creates no key.
 - The page's first instruction is milestone 500's: turn Secure Boot off, after writing down the
@@ -75,7 +77,8 @@ the second PC.
 Publication is `needs_person`.
 
 Reuse: `stick_maker`, the installer and the package client are the tree's own and are built;
-the release and the page are not surveyed yet, and the lane that builds them owes that survey under
+the release is milestone 1338's (basalt publishes an installable system). The page is not surveyed
+yet, and the lane that builds it owes that survey under
 §46 (thin primitives or whole subsystems).
 
 The package client the stranger meets at rung 4 is `jig`, milestone 809 (the package client
@@ -119,5 +122,5 @@ The door principle 1 names (ruled 2026-08-30 UTC): no third party sees nife unti
 manager and a trivial install. Milestone 198 keeps the package manager. A stranger follows a web
 page from a download to a stick to an installed system that grows by packages over the internet
 (§157). It holds rungs 1d (a second PC) and 4 (the page), and waits on the screen (400), the USB
-keyboard (242), the installer (515), packages over the internet (801) and calef's act of
-publication. Its first instruction is milestone 500's: turn Secure Boot off.
+keyboard (242), the installer (515), packages over the internet (801), the published release (1338)
+and calef's act of publication. Its first instruction is milestone 500's: turn Secure Boot off.
