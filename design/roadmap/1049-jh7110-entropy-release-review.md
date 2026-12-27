@@ -65,8 +65,10 @@ Each line was checked against `partsfoundry/jh7110_entropy` at `2bf731c`, the he
 - The measured poll times in the README: Done, `partsfoundry/jh7110_entropy#34`.
 - Whether a reseed clears `LFSR_LOCKUP`: Proposed: leave unmeasured (in force once the architect
   approves this change). No lockup appeared in any run, the latest of 1,048,576 generations at
-  `v0.3.0-pre.4` on a VisionFive 2 (2026-12-27 UTC), and we know of no software trigger. One candidate
-  is untried: a nonce reseed (`CTRL` command 3) from a chosen seed, such as all zeros. Checked: the
+  `v0.3.0-pre.4` on a VisionFive 2 (2026-12-27 UTC). One attempt to force it, a nonce reseed (`CTRL`
+  command 3) from chosen seeds (2026-12-27 UTC, one run), ended `NOT_FORCED_SEED_UNCONFIRMED`: every
+  nonce reseed reported no `SEED_DONE`, so the nonce path was not shown to run, and the run does not
+  show that a zero seed cannot set the bit. We know of no other software trigger. Checked: the
   crate's register definitions and notes on the manual, not the manual itself. The crate's
   `sequence::reseed` clears the bit itself and fails if the bit comes back, so nothing relies on the
   answer, and its `BUGS` says it is unknown.
