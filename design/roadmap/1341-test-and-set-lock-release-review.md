@@ -1,6 +1,8 @@
 ---
-status: PARTIAL
+status: BUILT
 raised: 2026-12-27
+built: 2026-12-27
+delivered_by: partsfoundry/test_and_set_lock#32
 milestone_dependencies: 1129, 1109
 decision_dependencies: none
 machine_requirements: none
@@ -44,11 +46,21 @@ model-checked proof. [The prior art](#prior-art) gives each difference.
 
 ## Finding status
 
-- P1-1, the package ships repository files: Open.
-- P1-2, the crate page and public items lack examples: Open.
-- P2-1, the guard cannot be mapped or leaked: Open.
-- P2-2, the README's dependency revision is stale: Open.
-- P2-3, the wait loop has no backoff: Open.
+Each line reads against `partsfoundry/test_and_set_lock` at `03d1f27`.
+
+- P1-1, the package ships repository files: Done, partsfoundry/test_and_set_lock#32.
+- P1-2, the crate page and public items lack examples: Done, partsfoundry/test_and_set_lock#32.
+- P2-1, the guard cannot be mapped or leaked: Will not fix for 0.1, ruled provisionally by the
+  maintainer on 2026-12-27 (UTC)
+  ([ruling](https://github.com/nifeos/record/pull/1006#issuecomment-8129895122)). It may follow
+  0.1.0 as an addition, and a mapped guard's type name would go to a names round then.
+- P2-2, the README's dependency revision is stale: At the release, the first release replaces the
+  revision with the version line.
+- P2-3, the wait loop has no backoff: Will not fix for 0.1, ruled provisionally by the maintainer
+  on 2026-12-27 (UTC)
+  ([ruling](https://github.com/nifeos/record/pull/1006#issuecomment-8129895122)). It changes no
+  public item and may follow 0.1.0; a later change to the wait loop needs a measured backoff cap
+  for handoff and fairness.
 
 ## Open decisions
 
@@ -204,12 +216,16 @@ evidence for each shared decision.
 
 ## Follow-on
 
-- **Outstanding.** The P1 findings, which land before the first release, and the three P2 items that
-  may follow 0.1.0.
+- **Done.** P1-1 and P1-2, in
+  [partsfoundry/test_and_set_lock#32](https://github.com/partsfoundry/test_and_set_lock/pull/32).
+- **Recorded.** P2-1 to P2-3 do not hold 0.1.0 and may follow it; the maintainer ruled P2-1 and
+  P2-3 Will not fix for 0.1 provisionally on 2026-12-27 (UTC)
+  ([ruling](https://github.com/nifeos/record/pull/1006#issuecomment-8129895122)), and P2-2 is At
+  the release.
 - **Recorded.** P1-1, P1-2 and P2-1 to P2-3 are two-way; no break needs an architect under
   [the documentation standard](../tenets/documentation-standard.md#a-break-needs-an-architect).
 - **Recorded.** [The first-publish appendix](1109-spin-lock-outside-review/first-publish.md)
-  records condition 3 open with this block as its source, and 5c met.
+  records condition 3 met and 5c met.
 
 ## Done when
 

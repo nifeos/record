@@ -266,10 +266,10 @@ The checks are in [the appendix](1109-spin-lock-outside-review/done-when.md).
   this order) in [nifeos/nife#5052](https://github.com/nifeos/nife/pull/5052).
 - **Refused.** Item 16: `try_lock` already answers `is_locked`, and a `lock_api` impl is a new
   dependency.
-- **Milestone 1129.** [Release review 1341](1341-test-and-set-lock-release-review.md) reads PARTIAL,
-  with two P1 findings before the first release and three P2 findings that may follow. It belongs to
+- **Milestone 1129.** [Release review 1341](1341-test-and-set-lock-release-review.md) reads BUILT.
+  It belongs to
   [milestone 1129 (the combine review: each crate's interface against the best in its space)](1129-crate-interfaces-best-in-class.md)
-  and recommends that the crate stays standalone.
+  and recommends that the crate stays standalone, so condition 3 of the first publish is met.
 
 ## First publish
 
