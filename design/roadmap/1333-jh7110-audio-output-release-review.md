@@ -340,12 +340,12 @@ audio, not this crate.
 
 ## Names
 
-The names round of 2026-12-13 (UTC) ruled the names the review read; the ruling of 2026-12-25
+The names round of 2026-12-13 (UTC) ruled the names the review read. The ruling of 2026-12-25
 (UTC) on [partsfoundry/jh7110_audio_output#24](https://github.com/partsfoundry/jh7110_audio_output/issues/24#issuecomment-8056098303)
 ratifies the names the review adds and the renames of D11, with the six missing-field variants
-named `Missing*` as P0-9 gives them; the pull requests that the finding status cites build them
+named `Missing*` as P0-9 gives them. The pull requests that the finding status cites build them,
 and [partsfoundry/jh7110_audio_output#43](https://github.com/partsfoundry/jh7110_audio_output/pull/43)
-builds the renames; [the appendix](1333-jh7110-audio-output-release-review/provisional-names.md)
+builds the renames. [The appendix](1333-jh7110-audio-output-release-review/provisional-names.md)
 lists them.
 
 ## Evidence for the shared decisions
@@ -383,4 +383,4 @@ are on the crate's `main` for 0.1.0. They are `u32` register offsets, one error 
 refusals as `Result`, private `FieldStore` fields and a checked divider. Named types follow for
 a run, a position, the request and the chain layout, and a refusal for an engine slot past the
 ring. The two store sequences take a channel, and the names follow the register rules. D1 to D12
-have rulings, and the names are ratified.
+have rulings, and the names stand ratified.
