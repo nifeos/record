@@ -81,9 +81,8 @@ the point where a pattern is a convention.
 not be recovered from", and a reader who has met `trust::require` meets the same idea at EL0 under
 the same name. The risk is the mirror of the reason, and it should be weighed. One word meaning two
 related things at two privilege levels is either a recognition or a collision. §31 (the
-foreign-language seam)'s refusal of `witness` and milestone 440 (what `script/ci-build` with no
-arguments should mean)'s refusal of `runner` are both cases where this tree decided a second sense
-cost more than it bought. The difference here is that the two senses are the *same* idea rather than
+foreign-language seam)'s refusal of `witness` and §183 (what `script/ci-build` with no arguments means, and its two tiers)'s refusal of `runner` are both cases where this tree
+decided a second sense cost more than it bought. The difference here is that the two senses are the *same* idea rather than
 two unrelated ones.
 
 ## Would we still choose this if both options cost the same
