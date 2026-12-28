@@ -10,9 +10,9 @@ needs_person: yes
 ---
 # 1017. The contract crates leave in this order
 
-Raised 2026-11-01 (UTC) by the lane `lane/contract-crates-move-order`. It orders the 22 crates the
-first cut's programs link could leave this repository, and the policy that makes breaking change
-safe across repositories. Every new name is provisional.
+Raised 2026-11-01 (UTC) by the lane `lane/contract-crates-move-order`. It orders the departure of
+the 22 crates the first cut's programs link, and sets the policy that makes breaking change safe
+across repositories. Every new name is provisional.
 
 Reuse: `cargo metadata`, git's rename detection, milestone 610's series, milestone 956's constants,
 the crate template and basalt's gate.
@@ -164,7 +164,7 @@ compare against the commit whose manifest last changed version (`--baseline-rev`
 Ruled 2026-11-01 (UTC): for a contract crate the `needs-architect` hold applies to a wire-identity
 change only (`INTERFACE_ID`, `VERSION` or a magic). A Rust-API break must bump the Cargo minor,
 checked mechanically, with no hold. Other crates, `jh7110_entropy` among them (milestone 818), keep
-the hold on every break. Telling them apart needs an identity, and 14 of the 22 have
+the hold on every break. Telling the two apart needs an identity, and 14 of the 22 have
 no `INTERFACE_ID` (the `OWED` table of milestone 956 (the linked interfaces carry checkable
 versions)). Those 14 get one first, and until then their breaks keep the hold.
 
