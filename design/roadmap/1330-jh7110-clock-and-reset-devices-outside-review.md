@@ -184,14 +184,21 @@ Door: one-way at publish. A caller relies on the order and the refusal condition
 ### Decision 4: the return type of `Device::bring_up`
 
 Ruled 2026-12-24 (UTC) on [nifeos/record#786](https://github.com/nifeos/record/issues/786): option
-A, because rule 1 of §329 says a refusal is a `Result`. `Device::bring_up` runs its walk to the end.
-It then returns `Ok(Counts)` when every clock in the plan runs, every reset releases and `refused`
-is zero; otherwise it returns an error of the crate that carries the `Counts`. The error is
-`BringUpError`, provisional in the crate's names review. The change landed before 0.1.0 in
-[partsfoundry/jh7110_clock_and_reset_devices#48](https://github.com/partsfoundry/jh7110_clock_and_reset_devices/pull/48).
+A, because rule 1 of §329 says a refusal is a `Result`. Ruled 2026-12-27 (UTC) on
+[partsfoundry/jh7110_clock_and_reset#73](https://github.com/partsfoundry/jh7110_clock_and_reset/issues/73#issuecomment-8127340382):
+option B, so `Device::bring_up` stops at its first failure, as the plan walks do. Clocks and
+parents still run before resets across the whole device. It keeps the `Result<Counts, BringUpError>`
+return. It returns `Ok(Counts)` when every clock in the plan runs, every reset releases and
+`steps_refused` is zero. Otherwise `Err(BringUpError)` names the failed step and carries the
+`Counts` of the steps taken up to and including the failure. The rulings of 2026-12-26 (UTC) on
+[partsfoundry/jh7110_clock_and_reset#71](https://github.com/partsfoundry/jh7110_clock_and_reset/issues/71)
+settle the name `BringUpError`. The return type landed before 0.1.0 in
+[partsfoundry/jh7110_clock_and_reset_devices#48](https://github.com/partsfoundry/jh7110_clock_and_reset_devices/pull/48);
+the stopping rule lands in
+[partsfoundry/jh7110_clock_and_reset#80](https://github.com/partsfoundry/jh7110_clock_and_reset/pull/80).
 
-Door: one-way at publish. Changing `Device::bring_up`'s return type breaks every caller after
-0.1.0.
+Door: one-way at publish. Changing `Device::bring_up`'s return type or a walk's failure rule
+breaks every caller after 0.1.0.
 
 ## Open decisions
 
@@ -288,9 +295,12 @@ draft check, a README comparison that named Linux v6.19 when v7.4 was out, and t
 The other three are the README's proof section, the `poll_limit` sentence and the public fields of
 `Rate`. Of the two P2 items, the manifest and fuzz gaps closed in
 partsfoundry/jh7110_clock_and_reset_devices#40 and the release commit's own changes wait for the
-release. Decisions 1 to 4, its one-way doors, carry rulings and the crate carries their changes.
+release. Decisions 1 to 4, its one-way doors, carry rulings and the crate carries their changes,
+except that Decision 4's stopping rule, ruled 2026-12-27 (UTC) on
+[partsfoundry/jh7110_clock_and_reset#73](https://github.com/partsfoundry/jh7110_clock_and_reset/issues/73#issuecomment-8127340382),
+lands in [partsfoundry/jh7110_clock_and_reset#80](https://github.com/partsfoundry/jh7110_clock_and_reset/pull/80).
 Decision 1 landed in partsfoundry/jh7110_clock_and_reset_devices#47, Decision 2 in
 partsfoundry/jh7110_clock_and_reset_devices#46, Decision 3 in
-partsfoundry/jh7110_clock_and_reset_devices#45, and Decision 4 in
+partsfoundry/jh7110_clock_and_reset_devices#45, and Decision 4's return type in
 partsfoundry/jh7110_clock_and_reset_devices#48. The eight-device table matches the technical
 reference and the Linux v7.4 binding headers, and the crate stands on 35 Kani harnesses.
