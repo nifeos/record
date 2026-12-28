@@ -38,7 +38,7 @@ Terms, at first use. The MAC (media access controller) sends and receives frames
 layer device) drives the cable. MDIO (management data input/output) is the two-wire bus over which a
 MAC reads and writes a PHY's 16-bit registers. Clause 22 of IEEE 802.3 defines 32 such registers.
 Clause 45 defines a larger space in MMDs (MDIO manageable devices); 7.32 means MMD 7, register 32.
-Autonegotiation is the exchange in which both ends advertise their abilities and settle on the best
+Autonegotiation is the exchange in which both ends advertise abilities and settle on the best
 they share. MDIC is Intel's MAC register for reaching the PHY. OCP is Realtek's on-chip register bus.
 
 ## Goal
@@ -64,7 +64,7 @@ The two drivers already share one inherent shape on their `DataPlane`:
 the copy-in, copy-out shape of Redox's `NetworkAdapter`.
 
 The brief asked this block to weigh `embassy-net-driver` behind a feature, but Embassy removed it
-from its main branch on 2026-08-29. There `embassy-net` drives `xarxa-driver`, whose trait has
+from main on 2026-08-29. There `embassy-net` drives `xarxa-driver`, whose trait has
 changed three times since its 0.1.0 release and which lends the driver buffers it owns. The
 [prior-art appendix](1201-shared-network-driver-pieces/prior-art.md#the-interface-a-stack-drives)
 holds the dates and commits.
@@ -98,7 +98,7 @@ Advertising 2.5GBASE-T takes clause 45; learning the speed does not. Milestone 1
 crate for the Intel I225 and I226) sets bit 0x0080 of 7.32 through clause 22 registers 13 and 14,
 as OpenBSD's `igc_phy.c` does. Milestone 1198 (a driver
 crate for the Realtek RTL8125 2.5-gigabit family) writes the same bits into a vendor copy of 7.32,
-which stays in its crate. Both read the speed from a register of their own. So version 0.1 carries
+which stays in its crate. Both read the speed from a register of their own. Version 0.1 carries
 the reach through registers 13 and 14 as provided methods of `ManagementDataIo` and two public
 helpers (door G5b group 1), as `ieee802_3_miim`'s `mmd.rs` does. 7.32 ships with its 2.5G, 5G and
 10G bits; 7.33 is held (group 5b).
@@ -151,14 +151,14 @@ rates exhaustively; under G4, `designware_ethernet_quality_of_service` takes the
 refuses a link its MAC cannot run with `link::UnsupportedLinkError`. The link appendix gives both rules with their sources.
 
 OpenBSD and FreeBSD keep this vocabulary in `net/if_media.h`, apart from their PHY layer in
-`dev/mii`. virtio-net has no PHY at all and still reports speed and duplex. So the vocabulary gets its
+`dev/mii`. virtio-net has no PHY and still reports speed and duplex. The vocabulary gets its
 own crate, which every driver takes, and the PHY crate depends on it.
 
 ### Piece 4: The DMA region and the register-and-time trait
 
 Milestone 1129 (the combine review: each crate's interface against the best in its space) owns
 both questions; its [shared-shapes table](1129-crate-interfaces-best-in-class.md#across-crates-what-they-share)
-holds the rulings so far. This block adds evidence and decides nothing there, and the first of the
+holds the rulings so far. This block adds evidence and decides nothing, and the first of the
 five new drivers waits for those rulings. All five run descriptor rings, so seven drivers would need
 `DirectMemoryAccessRegion` and its `# Safety` section, against two today. The four PCI chips among
 the five would each declare again the core of `Hardware`: `read(u32) -> u32`, `write(u32, u32)` and
@@ -312,25 +312,25 @@ prior art.
 - **Outstanding.** Registers 7, 8, 11 and 12, the 1000BASE-X pages of registers 4 and 5, and the
     100BASE-T2 layout of registers 9 and 10 have no type in 0.1 (group 5a); each joins with no break
   when a driver needs it.
-- **Outstanding.** The pure decode made public, typed over the register values, so a driver that
-  reads the registers its own way decodes the same `Link`.
+- **Outstanding.** The pure decode made public, typed over the register values, so a driver
+  reading the registers its own way decodes the same `Link`.
 - **Outstanding.** A PHY probe that refuses an identifier of all zeros or all ones, as no PHY
-  answers at that address.
+  answers there.
 - **Outstanding.** The `ClauseFortyFiveFrames` trait, for a bus that sends native clause 45 frames,
   so a driver chooses per PHY (door G5b group 1, amendment A).
 - **Outstanding.** A soft reset through register 0 bit 15 that polls until the bit clears.
 - **Outstanding.** A helper that advertises every ability the PHY reports.
 - **Outstanding.** The PHY crate re-exports `ethernet_link_state`, so a driver needs one
   dependency.
-- **Outstanding.** Documentation of the register 0 bits that clear themselves, of register 10
-  clearing its counters on read, and of address 0 acting as a broadcast on some PHYs.
+- **Outstanding.** Documentation of the register 0 bits that clear themselves, register 10
+  clearing its counters on read, and address 0 acting as a broadcast on some PHYs.
 - **Done.** Documentation that the trailing write of 0 to register 13 follows igc's, in
   partsfoundry/ethernet_physical_layer_device#2.
 
 ## First publish
 
 - `ethernet_link_state`: [its first-publish appendix](1201-shared-network-driver-pieces/ethernet-link-state-first-publish.md). Condition 1 met: [milestone 1337 (what an outside maintainer would fix)](1337-ethernet-link-state-outside-review.md) reads BUILT. Condition 3 open: [1344](1344-ethernet-link-state-release-review.md) reads PARTIAL.
-- `ethernet_physical_layer_device`: [its first-publish appendix](1201-shared-network-driver-pieces/ethernet-physical-layer-device-first-publish.md).
+- `ethernet_physical_layer_device`: [its first-publish appendix](1201-shared-network-driver-pieces/ethernet-physical-layer-device-first-publish.md). Condition 1 met: [milestone 1347 (what an outside maintainer would fix)](1347-ethernet-physical-layer-device-outside-review.md) reads BUILT.
 - [The PHY release review](1346-ethernet-physical-layer-device-release-review.md), under milestone 1129 (the combine review), reads BUILT. Conditions 3 and 4 are met.
 
 ## Index row

@@ -1,6 +1,8 @@
 ---
-status: PARTIAL
+status: BUILT
 raised: 2026-12-27
+built: 2026-12-27
+delivered_by: partsfoundry/ethernet_physical_layer_device#25, partsfoundry/ethernet_physical_layer_device#26, partsfoundry/ethernet_physical_layer_device#29
 milestone_dependencies: 1201
 decision_dependencies: none
 machine_requirements: none
@@ -130,11 +132,11 @@ item 1 first, and item 6 is the release commit's own. They are in
 
 ## Finding status
 
-- Item 1 (P1), the package ships repository files and lacks its documentation link: Open.
-- Item 2 (P1), the crate page and public items lack examples: Open.
-- Item 3 (P2), the template pin cannot read the settings file and the weekly run is red: Open.
-- Item 4 (P2), the scaffold files do not match one template release: Open.
-- Item 5 (P2), the category, the `unsafe` lint and a fuzz target: Open.
+- Item 1 (P1), the package ships repository files and lacks its documentation link: Done, partsfoundry/ethernet_physical_layer_device#26.
+- Item 2 (P1), the crate page and public items lack examples: Done, partsfoundry/ethernet_physical_layer_device#26.
+- Item 3 (P2), the template pin cannot read the settings file and the weekly run is red: Done, partsfoundry/ethernet_physical_layer_device#25, partsfoundry/ethernet_physical_layer_device#27 and weekly run [52162515873](https://github.com/partsfoundry/ethernet_physical_layer_device/actions/runs/52162515873) closing partsfoundry/ethernet_physical_layer_device#24.
+- Item 4 (P2), the scaffold files do not match one template release: Done, partsfoundry/ethernet_physical_layer_device#25.
+- Item 5 (P2), the category, the `unsafe` lint and a fuzz target: Done, partsfoundry/ethernet_physical_layer_device#28.
 - Item 6 (P2), the release commit's own changes: At the release. That commit, at step 16 of
   [the crate move](../../notes/crate-move.md#publication-and-consumption-by-version), removes
   `publish = false` and `allow-unpublished: true`, adds the `cargo add` line, collapses the
@@ -143,13 +145,7 @@ item 1 first, and item 6 is the release commit's own. They are in
 
 ## Done when
 
-- The review ran at a named commit of `partsfoundry/ethernet_physical_layer_device`, and its findings
-  replaced the brief in this block, in the sibling form.
-- Items 1 to 5 close before 0.1.0, or read Will not fix, because condition 1 of the first-publish
-  appendix holds only when this milestone reads BUILT; item 6 waits for the release commit.
-- Every finding reads Done, At the move, At the release or Will not fix.
-- Condition 1 of the first-publish appendix reads met when milestone 1347 reads BUILT, with items
-  1 to 5 closed or ruled and item 6 at the release.
+Items 1 to 5 read Done, item 6 reads At the release, and `script/review-status` lists BUILT. The names round rules the provisional register names under condition 2 of [the first-publish appendix](1201-shared-network-driver-pieces/ethernet-physical-layer-device-first-publish.md).
 
 ## BUGS
 
@@ -162,9 +158,9 @@ item 1 first, and item 6 is the release commit's own. They are in
 
 ## Follow-on
 
-- **Outstanding.** Items 1 to 5 wait for a lane in `partsfoundry/ethernet_physical_layer_device`,
-  and item 6 waits for its release commit; the review checked them against the crate at `2925135`
-  on 2026-12-27 (UTC).
+- **Done.** Items 1 to 5 are Done in the crate pull requests and issues the Finding status names; the
+  review raised them against the crate at `2925135` on 2026-12-27 (UTC). Item 6 is At the release, in
+  the release commit of step 16 of [the crate move](../../notes/crate-move.md#publication-and-consumption-by-version).
 - **Recorded.** The limit in BUGS above: the review checked no device, and the proof covers the
   decode alone.
 
@@ -183,4 +179,4 @@ release, and the manifest lacks the `no-std::no-alloc` category and `unsafe_code
 repository also has no fuzz target. Item 6 waits for the release commit. The review changed
 nothing in the crate repository. The interface review and doors appendix of milestone 1201 (the
 shared network-driver pieces) stay the baseline, the register names stay provisional, and condition
-1 stays open until the milestone reads BUILT.
+1 reads met, with items 1 to 5 Done and item 6 at the release.
