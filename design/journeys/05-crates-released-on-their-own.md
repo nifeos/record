@@ -94,7 +94,7 @@ maintainer, not by a ruling.
 | 15 | 857 | | `static_elf`: [its first publish](../roadmap/1088-elf-outside-review/first-publish.md). The release order's `elf`. Published |
 | 16 | 857 | | `device_tree_blob`: [its first publish](../roadmap/1085-device-tree-blob-outside-review/first-publish.md). Published |
 | 17 | 857 | | `byte_glob`: [its first publish](../roadmap/1092-glob-outside-review/first-publish.md). Not published (ruled 2026-12-09 UTC) |
-| 18 | 857 | | `domain_name_stub_resolver`: [its first publish](../roadmap/1087-domain-name-system-outside-review/first-publish.md). The release order's `domain_name_system`. Not published (ruled 2026-12-04 UTC): [why nife keeps the stub resolver](#why-nife-keeps-the-stub-resolver) |
+| 18 | 857 | | `domain_name_stub_resolver`: [its first publish](../roadmap/1087-domain-name-system-outside-review/first-publish.md). The release order's `domain_name_system`. The architect lifts the hold, 0.1.0 publishes to crates.io once four steps complete, and nife keeps the crate rather than `domain` (ruled 2026-12-27 UTC): [why nife keeps the stub resolver](#why-nife-keeps-the-stub-resolver) |
 | 20 | 857 | | *Provisional.* `intrusive_queue`: [its first publish](../roadmap/1097-intrusive-queue-outside-review/first-publish.md). Not published (ruled 2026-12-09 UTC) |
 | 21 | 857 | | *Provisional.* `line_editor`: [its first publish](../roadmap/1098-line-editor-outside-review/first-publish.md). Not published now (ruled 2026-12-04 UTC) |
 | 22 | 857 | | *Provisional.* `capability_table`: [its first publish](../roadmap/1081-capability-outside-review/first-publish.md). Published |
@@ -144,7 +144,8 @@ owns the work. A blocked issue names its blockers in `Blocked-by:` lines. An iss
 | 8 | the eMMC run (bench), the `memory_address_kinds` release, the names round and a later tag, the publish, nife by version | partsfoundry/designware_mobile_storage#80, partsfoundry/memory_address_kinds#19, partsfoundry/designware_mobile_storage#105, nifeos/nife#5112 |
 | 9 | the two board questions (bench), the names round and a later tag, the publish, nife by version | partsfoundry/jh7110_entropy#69, partsfoundry/jh7110_entropy#70, partsfoundry/jh7110_entropy#71, nifeos/nife#5115 |
 | 11 to 13 and 25 to 32 | nothing; each contract has folded into `moho_abi` |  |
-| 17, 18, 20 and 21 | nothing; not published, as ruled |  |
+| 17, 20 and 21 | nothing; not published, as ruled |  |
+| 18 | the four steps of [the publish decision](../roadmap/1087-domain-name-system-outside-review/first-publish.md#the-publish-decision), the publish, nife by version | partsfoundry/domain_name_stub_resolver#49 |
 | 22 | nothing; trusted publishing only, and the first-publish token is deleted (done) | partsfoundry/capability_table#53 |
 | 23 | nothing; trusted publishing only, and the first-publish token is deleted (done) | partsfoundry/pci_configuration_space#64 |
 | 24 | milestone 200 (a virtual address and a physical address stop being the same type), the outside review of 1250, the combine review, the publish, nife by version | nifeos/nife#5110, nifeos/record#728, partsfoundry/memory_address_kinds#17, partsfoundry/memory_address_kinds#18, partsfoundry/memory_address_kinds#19, nifeos/nife#5118 |
@@ -198,7 +199,11 @@ Nor do the crates useful only to nife or its sibling capability monokernel, whic
 
 ## Why nife keeps the stub resolver
 
-Ruled 2026-12-04 (UTC): `domain_name_stub_resolver` does not publish, and nife keeps it. nife's
+Ruled 2026-12-27 (UTC): the architect lifts the hold of 2026-12-04 on publishing
+`domain_name_stub_resolver`. The crate publishes 0.1.0 to crates.io once four steps complete, and
+nife keeps the crate rather than `domain`. [The first-publish
+appendix](../roadmap/1087-domain-name-system-outside-review/first-publish.md#the-publish-decision)
+lists the four steps. nife's
 resolver program (`components/src/domain_name_resolver.rs`), its socket test client,
 `domain_name_resolution_contract`, that contract's fixture and the boot tests pin it at
 `v0.1.0-pre.4`. They take `Query::for_name` to ask for one name's IPv4 addresses, `Query::accept`
