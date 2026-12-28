@@ -76,10 +76,13 @@ program: it points at the pinned checkout's image definition, so membership stay
 `helpers/packages.py base <nife> <repository> [--triples <t>] [--test]` stages the pin, runs that
 commit's `cargo xtask base-packages` per architecture, copies the packages into the repository
 layout `jig` reads, and writes each package's source archive. `base --test` lays the release
-packages in `rolling` and in a `test` channel beside it. Every package that owns no program of the
-pin's release image goes to `test` only: `fixtures`, `demos` and each test recipe's package. An
-index names them all. `publish` never serves that channel, so a test archive cannot reach a
-published index while the composer still reads it. Without `--test` such a package fails the build.
+packages in `rolling` and in a `test` channel beside it. The release packages are the owners of the
+programs of the pin's release image, and the `kernel` package when the pin's package definitions
+name the `kernel` program. Every other package goes to `test` only: `fixtures`, `demos` and each
+test recipe's package. An index names them all. `publish` never serves the `test` channel, so a
+test archive cannot reach a published index while the composer still reads it. Without `--test`
+such a package fails the build. The `kernel` package that `--test` lays in `rolling` is the test
+image's, so a release image refuses to compose from that `rolling`.
 
 Reused rather than written twice: milestone 611's package definitions and `helpers/packages.py
 --check` as the format's reader, `cargo xtask package`'s one producer (`build`, `write_out`), the
