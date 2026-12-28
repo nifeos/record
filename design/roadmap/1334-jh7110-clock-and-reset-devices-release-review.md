@@ -43,14 +43,15 @@ plans in one crate and takes the 0.x dependency out of the public signatures. Th
 [partsfoundry/jh7110_clock_and_reset#70](https://github.com/partsfoundry/jh7110_clock_and_reset/pull/70).
 The ruling of 2026-12-24 21:18 UTC on
 [partsfoundry/jh7110_clock_and_reset#70](https://github.com/partsfoundry/jh7110_clock_and_reset/pull/70#issuecomment-8046637233)
-settles all but the walk. Both register traits stay, `RegisterAccess<D>` and `Registers`, joined by
-blanket implementations. `Counts` holds `usize` count fields, and `BringUpError` keeps its counts
-in a private field read by a `counts()` method. The crate has no built-in Ethernet transmit
-parent, so the caller states one for each port. The fold keeps both walks: a plan walk stops at the
-first failure, and `Device::bring_up` runs to the end. The difference becomes permanent at the next
-release, so it comes back as an ask before
-[partsfoundry/jh7110_clock_and_reset#73](https://github.com/partsfoundry/jh7110_clock_and_reset/issues/73)
-publishes.
+settles the board setting, the register traits and the counts. Both register traits stay,
+`RegisterAccess<D>` and `Registers`, joined by blanket implementations. `Counts` holds `usize`
+count fields, and `BringUpError` keeps its counts in a private field read by a `counts()` method.
+The crate has no built-in Ethernet transmit parent, so the caller states one for each port. The
+ruling of 2026-12-27 (UTC) on
+[partsfoundry/jh7110_clock_and_reset#73](https://github.com/partsfoundry/jh7110_clock_and_reset/issues/73#issuecomment-8127340382)
+settles the walk: `Device::bring_up` stops at its first failure, as the plan walks do, so the fold
+keeps one walk rule. The stopping rule lands in
+[partsfoundry/jh7110_clock_and_reset#80](https://github.com/partsfoundry/jh7110_clock_and_reset/pull/80).
 
 ## Finding status
 
@@ -207,8 +208,10 @@ and the dependency's rate arithmetic is constant arithmetic over words the calle
   [nifeos/record#832](https://github.com/nifeos/record/pull/832#issuecomment-8042867999): option
   A, the crate folds into `jh7110_clock_and_reset`. The fold is one-way at publish, because it
   adds public items to an interface already on crates.io. It meets four earlier rulings. The
-  ruling of 2026-12-24 21:18 UTC settles the board setting and the register traits; the walk comes
-  back as an ask before the release.
+  ruling of 2026-12-24 21:18 UTC settles the board setting and the register traits, and the ruling
+  of 2026-12-27 (UTC) on
+  [partsfoundry/jh7110_clock_and_reset#73](https://github.com/partsfoundry/jh7110_clock_and_reset/issues/73#issuecomment-8127340382)
+  settles the walk.
   - The crate moved to its own repository (ruled 2026-12-10 UTC), so the fold returns its contents
     to `jh7110_clock_and_reset`.
   - D8 of [1212](1212-jh7110-clock-and-reset-release-review.md#one-way-doors) keeps board items
@@ -219,8 +222,12 @@ and the dependency's rate arithmetic is constant arithmetic over words the calle
   - D1 of [1231](1231-jh7110-clock-and-reset-carries-out-a-bring-up-plan.md#decisions) gives
     `RegisterAccess<D>` as that crate's register trait. Decision 2 of 1330 gives `Registers` as
     this crate's. The ruling of 2026-12-24 21:18 UTC keeps both, joined by blanket implementations.
-  - D4 of 1231 stops a walk at the first failure. Decision 4 of 1330 runs `Device::bring_up` to
-    the end. The fold keeps both walks.
+  - D4 of [1231](1231-jh7110-clock-and-reset-carries-out-a-bring-up-plan.md#decisions) stops a walk
+    at the first failure, and the ruling of 2026-12-27 (UTC) on
+    [partsfoundry/jh7110_clock_and_reset#73](https://github.com/partsfoundry/jh7110_clock_and_reset/issues/73#issuecomment-8127340382)
+    makes Decision 4 of 1330 stop `Device::bring_up` at its first failure too. The fold keeps one
+    walk rule, and the change lands in
+    [partsfoundry/jh7110_clock_and_reset#80](https://github.com/partsfoundry/jh7110_clock_and_reset/pull/80).
 - None other: every other change this review proposes is two-way.
 
 ## Names
@@ -259,14 +266,16 @@ crate's evidence for each shared decision.
   closed on the fold, and its follow-up
   [nifeos/nife#5267](https://github.com/nifeos/nife/issues/5267) moves nife's consumers to
   `jh7110_clock_and_reset` by version after the next release.
-- **Recorded.** The ask on the two walks' failure rules, before the next release,
-  [partsfoundry/jh7110_clock_and_reset#73](https://github.com/partsfoundry/jh7110_clock_and_reset/issues/73).
+- **Recorded.** The walk rule, ruled 2026-12-27 (UTC) on
+  [partsfoundry/jh7110_clock_and_reset#73](https://github.com/partsfoundry/jh7110_clock_and_reset/issues/73#issuecomment-8127340382):
+  `Device::bring_up` stops at its first failure, and the change lands in
+  [partsfoundry/jh7110_clock_and_reset#80](https://github.com/partsfoundry/jh7110_clock_and_reset/pull/80).
 
 ## Done when
 
 The review closes once its P1 items read Done or Will not fix, the fold is built, and
-`script/review-status --check` passes with this block BUILT. The names round and the walk's ask are
-the combined crate's, and [Follow-on](#follow-on) lists both.
+`script/review-status --check` passes with this block BUILT. The names round is the combined
+crate's, and [Follow-on](#follow-on) lists it.
 
 ## BUGS
 
@@ -287,5 +296,5 @@ two integration crates in the table. The crate folds into `jh7110_clock_and_rese
 already there. The block has four P1 items and four P2 items; five read Done by
 [partsfoundry/jh7110_clock_and_reset#70](https://github.com/partsfoundry/jh7110_clock_and_reset/pull/70)
 and three read Will not fix under the fold. Every change is two-way except the fold, which is
-ruled; the block reads BUILT, and condition 3 of the 1330 first-publish appendix reads open until
-a ruling covers the walk.
+ruled; the block reads BUILT, and both walks stop at the first failure under the ruling of
+2026-12-27 (UTC) on [partsfoundry/jh7110_clock_and_reset#73](https://github.com/partsfoundry/jh7110_clock_and_reset/issues/73#issuecomment-8127340382).
