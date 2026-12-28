@@ -94,7 +94,8 @@ Where a crate goes:
   with the crates only it uses)).
 - The architect's approval comes at a crate's first publish, where its name is
   permanent; a repository can be renamed, a published name cannot (ruled 2026-12-10
-  UTC).
+  UTC). Creating the repository is an outward step that the architect confirms first
+  ([the crate move runbook](../../notes/crate-move.md#creating-the-repository), step 5).
 
 | step | crates | where they stand |
 |---|---|---|

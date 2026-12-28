@@ -33,7 +33,8 @@ revision)](../roadmap/1011-a-producer-release-moves-each-consumers-pin.md)).
 A crate a stranger could use starts in its `partsfoundry` repository, made from the crate template
 under a provisional name, and never sits in nife's `crates/`. The architect's approval comes at its
 first publish, where the name becomes permanent (ruled 2026-12-10 (UTC), in milestone 1017's
-"Where a crate goes").
+"Where a crate goes"). Creating the repository is an outward step that the architect confirms first
+([the crate move runbook](../../notes/crate-move.md#creating-the-repository), step 5).
 
 The journey covers every crate that something outside nife could consume (ruled 2026-11-01
 (UTC), recorded in milestone 857). Every move goes bottom-up. A crate's first publish depends on its own readiness alone, under the four
