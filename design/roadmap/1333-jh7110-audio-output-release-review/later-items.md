@@ -37,11 +37,9 @@ Change: add an `include` list with `src/`, `Cargo.toml`, `README.md`, `CHANGELOG
 ### P1-4. `Ring::write` lacks `#[must_use]`
 
 Verified in source.
-`Ring::write` returns `Placement` and lacks `#[must_use]`. `Ring::engine_at` returns `Finished` and
-lacks it too today; under D12's recommended A it returns `Result<Finished, EngineSlotError>`,
-which is already `#[must_use]`.
-Change: add `#[must_use]` to `Ring::write`, and to `Ring::engine_at` if the architect rules D12 so
-it still returns `Finished`. Door: two-way. Effort: XS.
+`Ring::write` returns `Placement` and lacks `#[must_use]`. `Ring::engine_at` returns
+`Result<Finished, EngineSlotError>` under D12, which already carries `#[must_use]`.
+Change: add `#[must_use]` to `Ring::write`. Door: two-way. Effort: XS.
 
 ## P2: may follow
 

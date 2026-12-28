@@ -1,15 +1,18 @@
 # 1333 appendix: the names
 
-The names these changes add are provisional, for a names round. They are:
+An appendix to [the milestone](../1333-jh7110-audio-output-release-review.md). It lists the names
+this review adds or changes. The ruling of 2026-12-25 (UTC) on
+[partsfoundry/jh7110_audio_output#24](https://github.com/partsfoundry/jh7110_audio_output/issues/24#issuecomment-8056098303)
+ratifies each public one, with the six missing-field variants named `Missing*` as below. They are:
 
 - `Divider`, `Divider::new` and `Divider::get`.
 - The six new `ChainError` variants of P0-2: `ZeroBlockFrames`, `TooManyBlockFrames`,
   `DescriptorsNotAligned`, `RingNotAligned`, `DescriptorsOutsideRegion` and `RingOutsideRegion`.
-- The six new `ChainError` variants of P0-9: `RegionBaseUnset`, `RegionSizeUnset`,
-  `DescriptorsUnset`, `RingUnset`, `BlockFramesUnset` and `BlocksUnset`.
+- The six new `ChainError` variants of P0-9: `MissingRegionBase`, `MissingRegionSize`,
+  `MissingDescriptors`, `MissingRing`, `MissingBlockFrames` and `MissingBlocks`.
 - `ChannelError` and `ChannelError::PastChannels`.
 - `FieldStore::offset`, `FieldStore::mask` and `FieldStore::value` (the const accessors of P0-7,
-  under D7's recommended B).
+  under D7, option B).
 - `FrameRun`, `FrameRun::slot` and `FrameRun::frames`.
 - `Position`, `Position::played_frames` and `Position::silence_frames`.
 - `Request`, `Request::new`, `Request::with_rate_hertz`, `Request::with_frame_bytes`,
@@ -24,7 +27,7 @@ The names these changes add are provisional, for a names round. They are:
 - `EngineSlotError` and `EngineSlotError::PastRing`.
 - For P2-1, `blocks()`, `block_frames()` and `Descriptors`.
 
-D11 recommends these renames separately:
+The ruling ratifies these renames of D11 as well:
 
 - `SAMPLE_PORT_REGISTER`, `CONTROL_REGISTER`, `CONFIGURATION_REGISTER`, `CHANNEL_ENABLE_REGISTER`,
   `RESET_REGISTER`, `PIN_OUTPUT_ENABLE_REGISTER`, `PIN_OUTPUT_SELECT_REGISTER` and

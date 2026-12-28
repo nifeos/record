@@ -1,6 +1,8 @@
 ---
-status: PARTIAL
+status: BUILT
 raised: 2026-12-23
+built: 2026-12-28
+delivered_by: partsfoundry/jh7110_audio_output#31, partsfoundry/jh7110_audio_output#32, partsfoundry/jh7110_audio_output#33, partsfoundry/jh7110_audio_output#36, partsfoundry/jh7110_audio_output#41, partsfoundry/jh7110_audio_output#43
 milestone_dependencies: 1321, 1129
 decision_dependencies: 329
 machine_requirements: none
@@ -26,29 +28,60 @@ Reuse: the prior-art table below.
 
 ## Finding status
 
-- P0-1, register offsets: Open.
-- P0-2, `ChainError` causes: Open.
-- P0-3, `core_clock_hertz` and `Channel::new` answer `Option` for a refusal: Open.
-- P0-4, the bare divider: Open.
-- P0-5, `Placement.first`: Open.
-- P0-6, `Ring::position`: Open.
-- P0-7, `FieldStore`: Open.
-- P0-8, the `adjust` arguments: Open.
-- P0-9, `LoopingChain::new`: Open.
-- P0-10, the chain's channel: Open.
-- P0-11, the names: Open.
-- P0-12, the engine slot: Open.
-- P1-1, the value types: Open.
-- P1-2, the examples: Open.
-- P1-3, the package: Open.
-- P1-4, `Ring::write` lacks `#[must_use]`: Open.
-- P2-1, the descriptor iterator: Open.
-- P2-2, the rates: Open.
+Each line reads against `main` at `3cea3ae`.
+
+- P0-1, register offsets: Done,
+  [partsfoundry/jh7110_audio_output#31](https://github.com/partsfoundry/jh7110_audio_output/pull/31).
+- P0-2, `ChainError` causes: Done,
+  [partsfoundry/jh7110_audio_output#32](https://github.com/partsfoundry/jh7110_audio_output/pull/32).
+- P0-3, `core_clock_hertz` and `Channel::new` answer `Option` for a refusal: Done,
+  [partsfoundry/jh7110_audio_output#31](https://github.com/partsfoundry/jh7110_audio_output/pull/31) and
+  [partsfoundry/jh7110_audio_output#32](https://github.com/partsfoundry/jh7110_audio_output/pull/32).
+- P0-4, the bare divider: Done,
+  [partsfoundry/jh7110_audio_output#31](https://github.com/partsfoundry/jh7110_audio_output/pull/31).
+- P0-5, `Placement.first`: Done,
+  [partsfoundry/jh7110_audio_output#41](https://github.com/partsfoundry/jh7110_audio_output/pull/41).
+- P0-6, `Ring::position`: Done,
+  [partsfoundry/jh7110_audio_output#41](https://github.com/partsfoundry/jh7110_audio_output/pull/41).
+- P0-7, `FieldStore`: Done,
+  [partsfoundry/jh7110_audio_output#31](https://github.com/partsfoundry/jh7110_audio_output/pull/31).
+- P0-8, the `adjust` arguments: Done,
+  [partsfoundry/jh7110_audio_output#36](https://github.com/partsfoundry/jh7110_audio_output/pull/36).
+- P0-9, `LoopingChain::new`: Done,
+  [partsfoundry/jh7110_audio_output#33](https://github.com/partsfoundry/jh7110_audio_output/pull/33).
+- P0-10, the chain's channel: Done,
+  [partsfoundry/jh7110_audio_output#32](https://github.com/partsfoundry/jh7110_audio_output/pull/32).
+- P0-11, the names: Done,
+  [partsfoundry/jh7110_audio_output#43](https://github.com/partsfoundry/jh7110_audio_output/pull/43).
+- P0-12, the engine slot: Done,
+  [partsfoundry/jh7110_audio_output#41](https://github.com/partsfoundry/jh7110_audio_output/pull/41).
+- P1-1, the value types: Done,
+  [partsfoundry/jh7110_audio_output#31](https://github.com/partsfoundry/jh7110_audio_output/pull/31),
+  [partsfoundry/jh7110_audio_output#32](https://github.com/partsfoundry/jh7110_audio_output/pull/32),
+  [partsfoundry/jh7110_audio_output#33](https://github.com/partsfoundry/jh7110_audio_output/pull/33),
+  [partsfoundry/jh7110_audio_output#36](https://github.com/partsfoundry/jh7110_audio_output/pull/36) and
+  [partsfoundry/jh7110_audio_output#41](https://github.com/partsfoundry/jh7110_audio_output/pull/41).
+- P1-2, the examples: Done,
+  [partsfoundry/jh7110_audio_output#31](https://github.com/partsfoundry/jh7110_audio_output/pull/31),
+  [partsfoundry/jh7110_audio_output#32](https://github.com/partsfoundry/jh7110_audio_output/pull/32),
+  [partsfoundry/jh7110_audio_output#33](https://github.com/partsfoundry/jh7110_audio_output/pull/33),
+  [partsfoundry/jh7110_audio_output#36](https://github.com/partsfoundry/jh7110_audio_output/pull/36) and
+  [partsfoundry/jh7110_audio_output#41](https://github.com/partsfoundry/jh7110_audio_output/pull/41).
+- P1-3, the package: Done,
+  [partsfoundry/jh7110_audio_output#31](https://github.com/partsfoundry/jh7110_audio_output/pull/31).
+- P1-4, `Ring::write` lacks `#[must_use]`: Done,
+  [partsfoundry/jh7110_audio_output#41](https://github.com/partsfoundry/jh7110_audio_output/pull/41).
+- P2-1, the descriptor iterator: Will not fix: ruled 2026-12-28
+  ([provisional](https://github.com/nifeos/record/pull/1025#issuecomment-8135189118)); it may follow
+  0.1.0 as a two-way addition.
+- P2-2, the rates: Will not fix: ruled 2026-12-28
+  ([provisional](https://github.com/nifeos/record/pull/1025#issuecomment-8135189118)); it may follow
+  0.1.0 as an optional adapter, once the shared feature-name ruling settles its feature name.
 
 ## Open decisions
 
-Existing rulings settle D1 to D3. D4 to D12 are open, each with its recommendation in
-[the door list](#one-way-doors).
+None. The review finds that the crate stays standalone, and D1 to D12 have rulings under the
+one-way doors below.
 
 ## Goal
 
@@ -155,16 +188,16 @@ Verified in source.
 Change: a `Divider` newtype with `Divider::new(u32) -> Result<Divider, DividerError>` and
 `Divider::get(self) -> u32`; `control_word(divider: Divider, duty: DutyCycle) -> u32` and
 `sample_rate_hertz(core_hertz: u64, divider: Divider) -> u64` become infallible, and
-`nearest_divider` returns `Divider`. Door: one-way (D4). Recommend adopting `Divider`; alternative:
-keep the bare `u32` and its checks. Effort: S.
+`nearest_divider` returns `Divider`. Door: one-way (D4), ruled 2026-12-25 (UTC): option A.
+Effort: S.
 
 #### P0-5. `Placement.first` is an unnamed pair
 
 Verified in source.
 `ring::Placement::first` is `(u32, u32)`, a frame slot and a frame count a caller can swap.
 Change: a `FrameRun` type with private `slot` and `frames` fields and const accessors `slot()` and
-`frames()`; `Placement::first: FrameRun`. Door: one-way (D5). Recommend `FrameRun`; alternative:
-two named `u32` fields on `Placement`. Effort: S.
+`frames()`; `Placement::first: FrameRun`. Door: one-way (D5), ruled 2026-12-25 (UTC): option A.
+Effort: S.
 
 #### P0-6. `Ring::position` returns an unnamed pair
 
@@ -172,8 +205,8 @@ Verified in source.
 `ring::Ring::position` returns `(u64, u64)`, the client's played frames and the silence frames,
 which a caller can swap.
 Change: a `Position` type with private `played_frames` and `silence_frames` fields and const
-accessors of those names; `position()` returns `Position`. Door: one-way (D6). Recommend `Position`;
-alternative: two named fields on a non-exhaustive struct. Effort: S.
+accessors of those names; `position()` returns `Position`. Door: one-way (D6), ruled 2026-12-25
+(UTC): option A. Effort: S.
 
 #### P0-7. `FieldStore` is exhaustive with public fields
 
@@ -182,9 +215,7 @@ Verified in source.
 whose value is outside its mask or assign to the fields of one the crate returns. A new field
 would break every literal and exhaustive pattern. Change: make the `offset`, `mask` and `value`
 fields private and add const accessors `offset()`, `mask()` and `value()`. Item 11's ruling does
-not name `FieldStore`. Door: one-way (D7). Recommend B, private fields with const accessors;
-alternative: A, `#[non_exhaustive]` with public fields; alternative: C, keep the exhaustive
-struct. Effort: XS.
+not name `FieldStore`. Door: one-way (D7), ruled 2026-12-25 (UTC): option B. Effort: XS.
 
 #### P0-8. `adjust` takes four adjacent `u32` arguments
 
@@ -194,8 +225,7 @@ Verified in source.
 Change: a `Request` type in the shape 1212's D3 ruled, `#[non_exhaustive]` with private fields,
 built by `Request::new()` and `with_rate_hertz`, `with_frame_bytes`, `with_ring_frames` and
 `with_block_frames`, with const accessors of those four names; `0` keeps today's default meaning;
-`adjust(&Limits, Request)`. Door: one-way (D8). Recommend `Request`; alternative: a newtype for each
-quantity. Effort: S.
+`adjust(&Limits, Request)`. Door: one-way (D8), ruled 2026-12-25 (UTC): option A. Effort: S.
 
 #### P0-9. `LoopingChain::new` takes six positional arguments
 
@@ -208,10 +238,10 @@ built by `ChainLayout::new()` and one `with_` method for each of
 `ring_physical_address`, `block_frames` and `blocks`. The six const accessors return the value, or
 `None` while the field is unset. `ChainLayout::new()` leaves every field
 unset, and `LoopingChain::new` refuses a layout with any field unset, with its own `ChainError`
-variant for each field: `RegionBaseUnset`, `RegionSizeUnset`, `DescriptorsUnset`, `RingUnset`,
-`BlockFramesUnset` and `BlocksUnset`. It refuses an unset field before its other checks, so a
-caller cannot leave an address at 0 and have it accepted; and `LoopingChain::new(layout: ChainLayout)`.
-Door: one-way (D9). Recommend `ChainLayout`; alternative: a `Region` type and `ring::Geometry`.
+variant for each field: `MissingRegionBase`, `MissingRegionSize`, `MissingDescriptors`,
+`MissingRing`, `MissingBlockFrames` and `MissingBlocks`. It refuses an unset field before its other
+checks, so a caller cannot leave an address at 0 and have it accepted; and
+`LoopingChain::new(layout: ChainLayout)`. Door: one-way (D9), ruled 2026-12-25 (UTC): option A.
 Effort: S.
 
 #### P0-10. `LoopingChain::start` and `stop` hard-code channel 0
@@ -220,8 +250,7 @@ Verified in source.
 Both build stores for `CHANNEL`, channel 0, while `Channel` names four channels and every channel
 offset takes one; a driver on channel 1 cannot use either.
 Change: `start(&self, channel: Channel)` and `stop(&self, channel: Channel)`, using the argument in
-each channel store. Door: one-way (D10). Recommend passing the channel; alternative: store a
-channel in `LoopingChain::new`. Effort: S.
+each channel store. Door: one-way (D10), ruled 2026-12-25 (UTC): option A. Effort: S.
 
 #### P0-11. Names that break the register and mask rules
 
@@ -240,10 +269,11 @@ Change: `SAMPLE_PORT_REGISTER`, `CONTROL_REGISTER`, `CONFIGURATION_REGISTER`,
 `channel_interrupt_clear_register`. Item 10 of milestone 1321 (what an outside maintainer would fix
 before its first release) brought this list to the 2026-12-13 (UTC) round. The record does not say
 why these names stayed. The suffix rule is older than the round, so this is a reopening on
-comparator evidence, not a recheck against a later rule. Door: one-way naming (D11). Recommend
-renaming now, before 0.1.0; alternative: keep the ratified names. Evidence: `e1000e_ethernet` and
-`designware_ethernet_quality_of_service` name offsets `_REGISTER` and masks `_MASK`; Linux and
-Zephyr name the same registers with neither public suffix. Effort: S. Note that
+comparator evidence, not a recheck against a later rule. Door: one-way naming (D11), ruled
+2026-12-25 (UTC): option A, the renames above, built by partsfoundry/jh7110_audio_output#43.
+Evidence: `e1000e_ethernet` and `designware_ethernet_quality_of_service` name offsets `_REGISTER`
+and masks `_MASK`; Linux and Zephyr name the same registers with neither public suffix. Effort: S.
+Note that
 `IDLE_WAIT_MICROSECONDS` and `RESET_REGISTER` stay: one is the timeout and one the reset register a
 driver needs, though no crate function reads them.
 
@@ -255,9 +285,7 @@ stopped ring does the same. Rule 1 of section 329 makes what the input decides a
 Change: answer `Result<Finished, EngineSlotError>` with `EngineSlotError::PastRing` for a slot at or
 past the block count and an `# Errors` section. The slot is checked first, so a stopped ring refuses
 a slot past the ring too. A stopped ring and the slot in flight answer `Ok(Finished { count: 0 })`
-otherwise. Door: one-way (D12). Recommend returning the refusal; alternative: a
-`BlockSlot` newtype checked against the ring; alternative: keep the answer and document the
-precondition. Effort: S.
+otherwise. Door: one-way (D12), ruled 2026-12-25 (UTC): option A. Effort: S.
 
 ### P1 and P2
 
@@ -278,46 +306,48 @@ audio, not this crate.
   offset in partsfoundry.
 - D2, the error variants (P0-2). Ruled by section 329 rule 5.
 - D3, the rate and channel refusals (P0-3). Ruled by section 329 rule 1.
-- D4, the divider newtype (P0-4). Open. Recommend A, a `Divider` newtype: a zero or too-wide
-  divider cannot be passed and two functions lose their checks. B keeps the bare `u32` and its
-  checks. Evidence: `jh7110_clock_and_reset` D7; section 329's stricter-choice rule.
-- D5, the first run (P0-5). Open. Recommend A, `FrameRun` with private fields and const accessors.
-  B keeps the pair. Item 10 of 1321 also listed `Placement.first`.
-- D6, the position (P0-6). Open. Recommend A, `Position` with private fields and const accessors.
-  B keeps the pair.
-- D7, `FieldStore` growth (P0-7). Open. Recommend B, private fields with const accessors
-  `offset()`, `mask()` and `value()`. A is `#[non_exhaustive]` with public fields, which still
-  lets a caller assign to the existing fields. C keeps the exhaustive struct. B is the stricter
-  choice: a private field can become public later without a break and a public one cannot become
-  private, as D5 and D6 choose.
-- D8, the `adjust` arguments (P0-8). Open. Recommend A, `Request` in the shape 1212's D3 ruled,
-  with private fields, `new()`, four `with_` methods, const accessors and `#[non_exhaustive]`. B
-  uses a newtype for each quantity. C keeps the four arguments. `FrameRun` and `Position` have
-  private fields and need no attribute.
-- D9, the chain layout (P0-9). Open. Recommend A, `ChainLayout` in the shape 1212's D3 ruled, with
-  private fields, `new()`, one `with_` method for each field, const accessors and
-  `#[non_exhaustive]`. `ChainLayout::new()` leaves every field unset, and the accessors return
-  `None` while a field is unset. `LoopingChain::new` refuses a layout with any field unset, with
-  its own `ChainError` variant for each of the six fields, before its other checks, which follow in
-  their variant order. B has public fields built by literal. C takes a `Region` and a
-  `ring::Geometry`. D keeps the six arguments.
-- D10, the chain's channel (P0-10). Open. Recommend A, pass `Channel` to `start` and `stop`. B
-  stores the channel in `LoopingChain::new`. C keeps channel 0.
-- D11, the names (P0-11). Open. Recommend A, the renames listed at P0-11. B keeps the names.
-  P0-11 gives the round and the evidence. `e1000e_ethernet`'s `DEVICE_CONTROL_REGISTER` and
-  `RECEIVE_FRAME_ERROR_MASK` are the comparator evidence.
-- D12, the engine slot (P0-12). Open. Recommend A, return `Result<Finished, EngineSlotError>` with
-  `PastRing` for a slot at or past the block count, checked first so a stopped ring refuses such a
-  slot too. B takes a `BlockSlot` newtype checked against
-  the ring. C keeps `Finished` and documents the precondition. Section 329 rule 1 is the reason:
-  the input decides a refusal.
+- D4, the divider newtype (P0-4). Ruled 2026-12-25 (UTC): option A, a `Divider` newtype: a zero
+  or too-wide divider cannot be passed and two functions lose their checks
+  ([partsfoundry/jh7110_audio_output#31](https://github.com/partsfoundry/jh7110_audio_output/pull/31)).
+- D5, the first run (P0-5). Ruled 2026-12-25 (UTC): option A, `FrameRun` with private fields and
+  const accessors; built by
+  [partsfoundry/jh7110_audio_output#41](https://github.com/partsfoundry/jh7110_audio_output/pull/41).
+- D6, the position (P0-6). Ruled 2026-12-25 (UTC): option A, `Position` with private fields and
+  const accessors; built by
+  [partsfoundry/jh7110_audio_output#41](https://github.com/partsfoundry/jh7110_audio_output/pull/41).
+- D7, `FieldStore` growth (P0-7). Ruled 2026-12-25 (UTC): option B, private fields with const
+  accessors `offset()`, `mask()` and `value()`; built by
+  [partsfoundry/jh7110_audio_output#31](https://github.com/partsfoundry/jh7110_audio_output/pull/31).
+- D8, the `adjust` arguments (P0-8). Ruled 2026-12-25 (UTC): option A, `Request` in the shape
+  1212's D3 ruled, with private fields, `new()`, four `with_` methods, const accessors and
+  `#[non_exhaustive]`; built by
+  [partsfoundry/jh7110_audio_output#36](https://github.com/partsfoundry/jh7110_audio_output/pull/36).
+- D9, the chain layout (P0-9). Ruled 2026-12-25 (UTC): option A, `ChainLayout` in the shape 1212's
+  D3 ruled, with private fields, `new()`, one `with_` method for each field, const accessors and
+  `#[non_exhaustive]`. `LoopingChain::new` refuses a layout with any field unset, with
+  `MissingRegionBase`, `MissingRegionSize`, `MissingDescriptors`, `MissingRing`,
+  `MissingBlockFrames` and `MissingBlocks`, before its other checks; built by
+  [partsfoundry/jh7110_audio_output#33](https://github.com/partsfoundry/jh7110_audio_output/pull/33).
+- D10, the chain's channel (P0-10). Ruled 2026-12-25 (UTC): option A, pass `Channel` to `start`
+  and `stop`; built by
+  [partsfoundry/jh7110_audio_output#32](https://github.com/partsfoundry/jh7110_audio_output/pull/32).
+- D11, the names (P0-11). Ruled 2026-12-25 (UTC): option A, the renames listed at P0-11; built by
+  [partsfoundry/jh7110_audio_output#43](https://github.com/partsfoundry/jh7110_audio_output/pull/43).
+- D12, the engine slot (P0-12). Ruled 2026-12-25 (UTC): option A, return
+  `Result<Finished, EngineSlotError>` with `PastRing` for a slot at or past the block count,
+  checked first so a stopped ring refuses such a slot too; built by
+  [partsfoundry/jh7110_audio_output#41](https://github.com/partsfoundry/jh7110_audio_output/pull/41).
 
 ## Names
 
-The names these changes add are provisional, for a names round.
-[The appendix](1333-jh7110-audio-output-release-review/provisional-names.md) lists them and the
-renames D11 recommends. The names the 2026-12-13 (UTC) round ratified stand until the architect
-rules D11.
+The names round of 2026-12-13 (UTC) ruled the names the review read. The ruling of 2026-12-25
+(UTC) on [partsfoundry/jh7110_audio_output#24](https://github.com/partsfoundry/jh7110_audio_output/issues/24#issuecomment-8056098303)
+ratifies the names the review adds and the renames of D11, with the six missing-field variants
+named `Missing*` as P0-9 gives them. The pull requests that the finding status cites build them,
+except the P2-1 names, which wait for that addition, and
+[partsfoundry/jh7110_audio_output#43](https://github.com/partsfoundry/jh7110_audio_output/pull/43)
+builds the renames. [The appendix](1333-jh7110-audio-output-release-review/provisional-names.md)
+lists them.
 
 ## Evidence for the shared decisions
 
@@ -326,7 +356,9 @@ evidence for each shared decision.
 
 ## Follow-on
 
-- **Outstanding.** The open P0 and P1 findings, rulings for D4 to D12, and the names round.
+- **Done.** The P0 and P1 findings and their names, by the pull requests that the finding status
+  cites.
+- **Recorded.** P2-1 and P2-2, additions that may follow 0.1.0.
 - **Recorded.** The playback run on a board that
   [the review package](../../notes/crate-reviews/jh7110-audio-output.md#outstanding) names and the
   hardware rows of [1321's BUGS](1321-jh7110-audio-output-outside-review.md#bugs).
@@ -347,9 +379,9 @@ names round has ratified its new names, and `script/review-status` lists BUILT.
 ## Index row
 
 The release review of `jh7110_audio_output` against three neighbor crates, three integration crates,
-Linux v6.12 and Zephyr. Twelve interface changes come before the first published version. They are
-`u32` register offsets, one error variant per cause, refusals as `Result`, private `FieldStore`
-fields and a checked divider. Named types follow for
+Linux v6.12 and Zephyr. Twelve interface changes come before the first published version, and they
+are on the crate's `main` for 0.1.0. They are `u32` register offsets, one error variant per cause,
+refusals as `Result`, private `FieldStore` fields and a checked divider. Named types follow for
 a run, a position, the request and the chain layout, and a refusal for an engine slot past the
-ring. The two store sequences take a channel, and the names follow the register rules. D1 to D3
-follow existing rulings; D4 to D12 wait for the architect.
+ring. The two store sequences take a channel, and the names follow the register rules. D1 to D12
+have rulings, and the names stand ratified.
