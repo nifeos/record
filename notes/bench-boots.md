@@ -120,7 +120,8 @@ recovery step that follows has no pet of its own. A `storage_read_matrix` build 
 watchdog before the matrix, so a hang there waits for a person. At the end the boot prints
 `storage-bench: THIS BUILD RESETS THE BOARD now that it is done.` and calls `reboot::cold_reset`.
 If every reset route refuses, it says so and halts, and the watchdog resets the board only if the
-boot did not disarm it.
+boot did not disarm it. A `storage_read_matrix` build resets from the matrix step instead, with a
+`storage-matrix:` line.
 
 The reset board boots whatever the netboot server offers. Stop the server once the
 `storage-bench:` banner appears, or the bench runs again, the write test included.

@@ -186,8 +186,9 @@ started). A `--force-lockup` build has no long run or capture, and it ends after
 Without `--self-reset`, the board then sits parked; it needs a power cycle before anything else
 boots, which is the person's. With it, the watchdog resets the board 2 s after the end record, a
 refusal or fault included. On a hang it resets 300 s after the last record. The board then boots
-its next image when a netboot server answers. That reset is not a power cycle, so checks 2 and 3
-still need a run after power-on.
+its next image when a netboot server answers. That reset is not a power cycle, so the as-found rows
+(2a, 2b, 2g, 3a to 3d and 3f) still need a run after power-on. The rows read after the reset cycle
+do not.
 
 With `--self-reset`, stop the server and the console as soon as `board-check: end` appears. Also
 stop both at a second `board-check: begin`, which means the watchdog reset a hung run.
