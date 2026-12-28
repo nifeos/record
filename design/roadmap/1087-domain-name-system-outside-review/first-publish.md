@@ -5,7 +5,7 @@ review: met
 names: met
 combine: met
 soak: open
-next: Cut a new pre-release tag at current main, record a green release dry run, a green weekly run and a stranger run from an empty folder at it, pass cargo semver-checks against the tag, then publish 0.1.0 to crates.io (ruled 2026-12-27 UTC)
+next: Cut a new pre-release tag at current main, record a green release dry run and a green weekly run at it and a stranger run from an empty folder, pass cargo semver-checks from the tag to main, then ask the architect to confirm the upload of 0.1.0 and place the first-publish token
 ---
 # First publish
 
@@ -27,12 +27,16 @@ A stranger run on `main` at `703d33e`, in a folder holding only one clone, passe
 
 ## The publish decision
 
-Ruled 2026-12-27 (UTC): the architect lifts the hold of 2026-12-04 on publishing
-`domain_name_stub_resolver`, and the crate publishes 0.1.0 to crates.io once four steps complete.
-Those steps are a new pre-release tag at current `main`, a green release dry run and a green weekly
-run at that tag, and a stranger run from an empty folder with its appendix recorded. Then
-`cargo semver-checks` finds no break from the tag to `main`. Once the four steps complete, the
-upload needs the architect's go and first-publish token, brought as a one-line confirmation with
-the run links. nife keeps the crate rather than `domain`; [why nife keeps the stub
-resolver](../../journeys/05-crates-released-on-their-own.md#why-nife-keeps-the-stub-resolver)
+Ruled [2026-12-27 (UTC)](https://github.com/partsfoundry/domain_name_stub_resolver/issues/49#issuecomment-8114940338):
+the architect lifts the hold of 2026-12-04 on publishing `domain_name_stub_resolver`, and the
+crate publishes 0.1.0 to crates.io once four steps complete:
+
+1. A new pre-release tag at current `main`.
+2. A green release dry run and a green weekly run at that tag.
+3. A stranger run from an empty folder, with its appendix recorded.
+4. `cargo semver-checks` finds no break from the tag to `main`.
+
+Once the four steps complete, the upload needs the architect's go and first-publish token, brought
+as a one-line confirmation with the run links. nife keeps the crate rather than `domain`; [why nife
+keeps the stub resolver](../../journeys/05-crates-released-on-their-own.md#why-nife-keeps-the-stub-resolver)
 weighs `domain` against it.
