@@ -5439,9 +5439,7 @@ design/roadmap/1105-pci-outside-review.md #3974
 design/roadmap/1105-pci-outside-review.md #3974
 
 
-design/roadmap/1105-pci-outside-review/first-publish.md #19
 
-design/roadmap/1105-pci-outside-review/first-publish.md #21
 
 design/roadmap/1106-program-argument-contract-outside-review.md #3567
 
