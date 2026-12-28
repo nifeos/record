@@ -274,8 +274,8 @@ falsification replays pass.
 ## Release review
 
 The release review under milestone 1129 (the combine review: each crate's interface against the
-best in its space) is [1339](1339-sha256-digest-release-review.md). It records open P0 and P1
-findings, one unruled one-way door and the verdict that the crate stays standalone.
+best in its space) is [1339](1339-sha256-digest-release-review.md). It reads BUILT, its one-way
+door D1 is ruled, and its verdict is that the crate stays standalone.
 
 ## First publish
 
