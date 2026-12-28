@@ -6,11 +6,11 @@ built: 2026-09-13
 # 286. One enumeration of the checks that gate a pull request
 
 `script/gates` is retired. `script/ci-build` carries one table of every check a pull request must
-pass, with a tier saying whether a developer waits for it. With no arguments it runs that tier,
+pass, with a tier saying whether a developer waits for it. With no arguments it runs the `check` tier,
 cheapest first. With names it runs exactly those, which is how `.github/workflows/ci.yml` fans
-them into parallel jobs. The tier names and what "no arguments" means are provisional pending
-calef: milestone 440, `design/roadmap/0440-what-no-arguments-means.md`, states the options, their
-costs and the recommendation.
+them into parallel jobs. §183 (what `script/ci-build` with no arguments means, and its two tiers) rules the names `check`
+and `check-world` and the default. Milestone 440, `design/roadmap/0440-what-no-arguments-means.md`,
+carries the rename in nife.
 
 ## The defect, and how it was already failing
 
@@ -104,8 +104,8 @@ now records that it asserted the opposite for a month.
   Naming them in the table without running them would be a fourth kind of prose nothing keeps true;
   leaving them out means the table is the enumeration of `ci.yml`'s checks, not of every check.
   `notes/check-inventory.md` is the whole surface.
-- The tier tags are adjectives where the naming tenet wants nouns. `local` and `ci` are
-  provisional for that reason among others; the proposal carries the refusals.
+- The naming tenet wants nouns. §183 (what `script/ci-build` with no arguments means, and its two tiers) rules the names `check`
+  and `check-world`. Milestone 440 carries the rename in nife.
 - The no-argument path runs `script/bootstrap` first, which `script/gates` did not. The ruling
   of 2026-09-13 set that this is correct and it is the shipped behavior: a machine that cannot
   provision will fail the later rows anyway, and failing early is honest. The residue is real. On a
@@ -146,9 +146,10 @@ now records that it asserted the opposite for a month.
   check out of it; `CONTRIBUTING.md`, `.github/pull_request_template.md`, `notes/scripts.md`,
   `notes/check-inventory.md`, `notes/hvf-leg.md`, `notes/instruction-clock.md` and the six sibling
   scripts that referred to the old name are current.
-- **Milestone 440.** What "no arguments" means and what the two tiers are called is an architect's,
-  and it is milestone 440 (what `script/ci-build` with no arguments should mean); the mechanism
-  shipped under the recommendation. Numbered on 2026-09-19 by milestone 433's drain of the pile.
+- **Milestone 440.** §183 (what `script/ci-build` with no arguments means, and its two tiers) rules what "no arguments"
+  means and the names of the two tiers. Milestone 440
+  (what `script/ci-build` with no arguments should mean) carries the rename in nife. Numbered on
+  2026-09-19 by milestone 433's drain of the pile.
 - **Recorded.** A CI job can still bypass the table, and the gate that would catch it is refused for
   now; in this block's `BUGS`, with the reason.
 - **Recorded.** Live references to the retired name in blocks a lane may not edit, handed to
@@ -174,4 +175,5 @@ wrong, each having been correct when written. `script/gates` is retired rather t
 wrapper (calef: a wrapper to avoid making the changes is an argument from implementation cost, and
 it leaves two names for one thing). `script/ci-build` now carries one table of name, tier and
 command, cheapest first: no arguments runs the `local` tier, names run exactly those, and every CI
-job names one out of it. Tier names and the no-argument default are provisional pending calef.
+job names one out of it. §183 (what `script/ci-build` with no arguments means, and its two tiers) rules the tier names and
+the no-argument default. Milestone 440 carries the rename in nife.
