@@ -188,8 +188,8 @@ A, because rule 1 of §329 says a refusal is a `Result`. Ruled 2026-12-27 (UTC) 
 [partsfoundry/jh7110_clock_and_reset#73](https://github.com/partsfoundry/jh7110_clock_and_reset/issues/73#issuecomment-8127340382):
 option B, so `Device::bring_up` stops at its first failure, as the plan walks do. Clocks and
 parents still run before resets across the whole device. It keeps the `Result<Counts, BringUpError>`
-return: `Ok(Counts)` when every clock in the plan runs, every reset releases and `refused` is zero,
-and otherwise `Err(BringUpError)`, whose error names the failed step and carries the `Counts` of
+return. It returns `Ok(Counts)` when every clock in the plan runs, every reset releases and
+`refused` is zero. Otherwise `Err(BringUpError)` names the failed step and carries the `Counts` of
 the steps taken up to and including the failure. The error is `BringUpError`, provisional in the
 crate's names review. The return type landed before 0.1.0 in
 [partsfoundry/jh7110_clock_and_reset_devices#48](https://github.com/partsfoundry/jh7110_clock_and_reset_devices/pull/48);
