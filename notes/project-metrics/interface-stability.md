@@ -6,9 +6,9 @@
 
 | crate | breaking, 4 weeks | additions, 4 weeks | breaking | additions | commits | crossing another division |
 |---|---:|---:|---:|---:|---:|---:|
-| `globally_unique_id_partition_table` | 207 | 4 | 392 | 357 | 88 | 66 (75%) |
-| `capability_manifest_note` | 114 | 5 | 186 | 162 | 121 | 80 (66%) |
+| `globally_unique_id_partition_table` | 206 | 4 | 392 | 357 | 88 | 66 (75%) |
 | `measured_boot` | 109 | 2 | 112 | 102 | 56 | 45 (80%) |
+| `capability_manifest_note` | 108 | 5 | 186 | 162 | 121 | 80 (66%) |
 | `machine_statistics_contract` | 79 | 15 | 100 | 38 | 54 | 49 (91%) |
 | `nifefs` | 41 | 0 | 51 | 42 | 60 | 47 (78%) |
 | `socket_contract` | 40 | 0 | 113 | 108 | 84 | 65 (77%) |
@@ -16,11 +16,11 @@
 | `graphics_contract` | 30 | 0 | 49 | 33 | 46 | 45 (98%) |
 | `current_cpu_contract` | 21 | 0 | 35 | 26 | 73 | 53 (73%) |
 | `installed_programs` | 14 | 7 | 92 | 182 | 71 | 58 (82%) |
-| `supervision_contract` | 10 | 19 | 32 | 21 | 64 | 61 (95%) |
-| `grant_plan` | 9 | 638 | 1098 | 2111 | 358 | 284 (79%) |
-| `hot_swap_contract` | 2 | 0 | 40 | 126 | 120 | 113 (94%) |
-| `capability_witness_contract` | 2 | 0 | 3 | 15 | 66 | 62 (94%) |
+| `grant_plan` | 9 | 5 | 1098 | 2111 | 358 | 284 (79%) |
+| `supervision_contract` | 6 | 4 | 32 | 21 | 64 | 61 (95%) |
+| `hot_swap_contract` | 1 | 0 | 40 | 126 | 120 | 113 (94%) |
 | `package_archive` | 1 | 1 | 21 | 131 | 45 | 36 (80%) |
+| `capability_witness_contract` | 1 | 0 | 3 | 15 | 66 | 62 (94%) |
 | `file_system_contract` | 0 | 0 | 674 | 639 | 189 | 154 (81%) |
 | `moho_abi` | 0 | 0 | 158 | 0 | 0 | 0 |
 | `calendar` | 0 | 0 | 118 | 6 | 11 | 11 (100%) |
@@ -48,63 +48,31 @@
 | `allocation_cache` | 0 | 0 | 0 | 20 | 0 | 0 |
 | `glob` | 0 | 0 | 0 | 2 | 2 | 2 (100%) |
 
-Sorted by breaking changes in the last four weeks (2026W49 to 2026W52), then by all time. Co-change counts a commit once per contract crate it touches, so a column does not sum to the page's weekly share.
+Sorted by breaking changes in the last four weeks (2026W50 to 2026W53), then by all time. Co-change counts a commit once per contract crate it touches, so a column does not sum to the page's weekly share.
 
-## What broke in 2026W52
+## What broke in 2026W53
 
-Read at `926e6ef51914` against the week before. Each line is one removed or changed public item, quoted as it stood that week; a crate rename is one line for the whole crate.
+Read at `01f78fb11e31` against the week before. Each line is one removed or changed public item, quoted as it stood that week; a crate rename is one line for the whole crate.
 
-> - `compositor`: removed `Window::stride`
-> - `compositor`: changed `commit_damage`
-> - `compositor`: removed `proto::COMMIT`
-> - `compositor`: removed `proto::EBADOP`
-> - `compositor`: removed `proto::FOCUS_NEXT`
-> - `compositor`: removed `proto::HELLO`
-> - `compositor`: removed `proto::ctl::ACKED`
-> - `compositor`: removed `proto::ctl::DAMAGE_H`
-> - `compositor`: removed `proto::ctl::DAMAGE_W`
-> - `compositor`: removed `proto::ctl::DAMAGE_X`
-> - `graphics_contract`: removed `BYTES_PER_PIXEL`
-> - `graphics_contract`: removed `EINVAL`
-> - `graphics_contract`: removed `FORMAT`
-> - `graphics_contract`: removed `HEIGHT`
-> - `graphics_contract`: removed `NO_MISMATCH`
-> - `graphics_contract`: removed `OPERATION_SHIFT`
-> - `graphics_contract`: removed `PIXELS`
-> - `graphics_contract`: removed `RESP_OK_NODATA`
-> - `graphics_contract`: removed `STRIDE`
-> - `graphics_contract`: removed `SURFACE_BYTES`
-> - `measured_boot`: removed `BadLine`
-> - `measured_boot`: removed `BadLine: impl Clone`
-> - `measured_boot`: removed `BadLine: impl Copy`
-> - `measured_boot`: removed `BadLine: impl Debug`
-> - `measured_boot`: removed `BadLine: impl Eq`
-> - `measured_boot`: removed `BadLine: impl PartialEq`
-> - `measured_boot`: removed `BadLine: impl StructuralPartialEq`
-> - `measured_boot`: removed `BadLine::line`
-> - `measured_boot`: removed `BadLine::why`
-> - `measured_boot`: removed `DIGEST_BYTES`
-> - `compositor`: and 22 more removed or changed items, counted in [interface-stability-crates.csv](https://github.com/nifeos/nife/blob/main/notes/project-metrics/interface-stability-crates.csv)
-> - `graphics_contract`: and 20 more removed or changed items, counted in [interface-stability-crates.csv](https://github.com/nifeos/nife/blob/main/notes/project-metrics/interface-stability-crates.csv)
-> - `measured_boot`: and 74 more removed or changed items, counted in [interface-stability-crates.csv](https://github.com/nifeos/nife/blob/main/notes/project-metrics/interface-stability-crates.csv)
+Nothing.
 
 ## Co-change per package
 
-Every package in `packages/`, 2026W29 to 2026W52, by the method of the contracts' co-change: a commit touching the package crosses when it also touches code outside it, and touches another when that code is another package's. The partner is the package most often in the same commit outside a mass change. A package that crosses rarely could take a home of its own; packages that keep naming each other share one, since a home is sized by what changes together.
+Every package in `packages/`, 2026W29 to 2026W53, by the method of the contracts' co-change: a commit touching the package crosses when it also touches code outside it, and touches another when that code is another package's. The partner is the package most often in the same commit outside a mass change. A package that crosses rarely could take a home of its own; packages that keep naming each other share one, since a home is sized by what changes together.
 
 | package | commits | crossing | touching another | crossing, mass excluded | most often with |
 |---|---:|---:|---:|---:|---|
-| `kernel` | 3181 | 1923 (60%) | 1472 (46%) | 55% | `contracts` (358) |
-| `contracts` | 1563 | 1148 (73%) | 1026 (66%) | 66% | `kernel` (358) |
-| `host-tools` | 1526 | 1026 (67%) | 855 (56%) | 60% | `kernel` (333) |
-| `init` | 1241 | 1019 (82%) | 968 (78%) | 75% | `contracts` (291) |
-| `system-tests` | 1228 | 832 (68%) | 796 (65%) | 59% | `kernel` (347) |
-| `fixtures` | 860 | 741 (86%) | 697 (81%) | 77% | `kernel` (136) |
-| `boot` | 386 | 289 (75%) | 261 (68%) | 61% | `host-tools` (84) |
+| `kernel` | 3201 | 1935 (60%) | 1480 (46%) | 55% | `contracts` (358) |
+| `host-tools` | 1575 | 1043 (66%) | 868 (55%) | 59% | `kernel` (339) |
+| `contracts` | 1571 | 1154 (73%) | 1031 (66%) | 66% | `kernel` (358) |
+| `init` | 1259 | 1033 (82%) | 982 (78%) | 75% | `contracts` (296) |
+| `system-tests` | 1243 | 842 (68%) | 806 (65%) | 59% | `kernel` (349) |
+| `fixtures` | 865 | 746 (86%) | 702 (81%) | 77% | `kernel` (137) |
+| `boot` | 387 | 290 (75%) | 262 (68%) | 61% | `host-tools` (84) |
 | `runtime` | 336 | 283 (84%) | 254 (76%) | 71% | `fixtures` (34) |
-| `redoxfs` | 326 | 276 (85%) | 251 (77%) | 65% | `fixtures` (42) |
-| `display` | 312 | 258 (83%) | 239 (77%) | 70% | `kernel` (56) |
-| `swish` | 298 | 272 (91%) | 263 (88%) | 85% | `contracts` (87) |
+| `redoxfs` | 327 | 277 (85%) | 252 (77%) | 65% | `fixtures` (42) |
+| `swish` | 300 | 274 (91%) | 265 (88%) | 85% | `contracts` (89) |
+| `display` | 282 | 238 (84%) | 224 (79%) | 71% | `kernel` (47) |
 | `drivers` | 240 | 219 (91%) | 206 (86%) | 87% | `kernel` (71) |
 | `process-tools` | 215 | 191 (89%) | 184 (86%) | 69% | `init` (16) |
 | `jig` | 195 | 190 (97%) | 188 (96%) | 90% | `fixtures` (29) |

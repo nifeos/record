@@ -8468,7 +8468,6 @@ notes/process-view/the-machine-and-your-share.md #1360
 
 notes/processes.md #1892
 
-notes/project-metrics.md #1404
 
 notes/project-metrics.md #1697
 
