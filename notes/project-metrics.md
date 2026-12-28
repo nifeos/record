@@ -189,10 +189,6 @@ drain it.
 
 ![Rust in the tree, in thousands of lines](https://raw.githubusercontent.com/nifeos/nife/main/notes/project-metrics/lines.svg)
 
-<!-- week-notes: script/metrics writes this -->
-- 2026W40: the kernel code series fell 46,665 to 33,192 lines because milestone 609 (the system tests leave the kernel crate), pull request #1404, moved 66 test-only files unchanged into the system_tests crate; no code was deleted
-<!-- /week-notes -->
-
 Every tracked `.rs` file outside `vendor/`, with `kernel/src` split from the rest, in thousands of lines (volume, not effort). A line with code and a trailing comment counts as code.
 
 ## BUGS sections
@@ -234,7 +230,7 @@ accounts for, read at each week's last merge. Above 5% is a lane (ruled 2026-10-
 save and reason: the drift report ([notes/project-metrics/baseline-drift.md](project-metrics/baseline-drift.md)).
 
 <!-- baseline-drift: script/metrics writes this -->
-2026W52, `main` at `926e6ef51`: unexplained past 5%: aarch64 `yield_switch` +7.98%, aarch64 `ipc_rtt` +6.21%, aarch64 `relay_rtt` +5.06%, x86_64 `ipc_rtt` +5.31%, x86_64 `relay_rtt` +5.23%.
+2026W53, `main` at `01f78fb11`: unexplained past 5%: aarch64 `yield_switch` +7.98%, aarch64 `ipc_rtt` +6.21%, aarch64 `relay_rtt` +5.06%, x86_64 `ipc_rtt` +5.31%, x86_64 `relay_rtt` +5.23%.
 <!-- /baseline-drift -->
 
 ## Interface stability
@@ -246,7 +242,7 @@ and wire-format value changes. [definitions](interface-stability.md),
 per crate and package ([notes/project-metrics/interface-stability.md](project-metrics/interface-stability.md)).
 
 <!-- interface-stability: script/metrics writes this -->
-interface, 2026W49 to 2026W52: 1 breaking changes (0 additions); 0 system call numbers changed, 1 format bumps; 85% co-change, 49% across packages.
+interface, 2026W50 to 2026W53: 1 breaking changes (0 additions); 0 system call numbers changed, 1 format bumps; 86% co-change, 46% across packages.
 <!-- /interface-stability -->
 
 ## The crates 857 releases
@@ -270,10 +266,6 @@ code: unharnessed code is outside it ([what each ratio is of](denominators.md#th
 ## Action items the corrections of error still owe
 
 ![Action items the corrections of error still owe](https://raw.githubusercontent.com/nifeos/nife/main/notes/project-metrics/coe-actions.svg)
-
-<!-- week-notes: script/metrics writes this -->
-- 2026W40: open items fell 3 to 0 on 2026-10-04 UTC. Milestone 641 (a mechanism that reports clean), 725 (count every vendor) and 640 (a gate is not evidence) turned BUILT.
-<!-- /week-notes -->
 
 Open while what an item names is not done; the direction is down (`script/roadmap --coe-actions`).
 Each week is read from its own commit, so 2026W39 is the first correction, already in this form.
