@@ -160,7 +160,7 @@ owns the work. A blocked issue names its blockers in `Blocked-by:` lines. An iss
 | 42 | the release-tag pin, the soak's end condition 5c, the `moho_abi` release or a manifest without the version, the `memory_address_kinds` release, the combine review (the open findings and names of [1335](../roadmap/1335-page-tables-release-review.md)), the publish, nife by version | partsfoundry/page_tables#53, partsfoundry/page_tables#39, nifeos/moho_abi#108, partsfoundry/memory_address_kinds#19, nifeos/nife#5447, nifeos/record#955 |
 | 43 | a second pre-release tag, the `measured_boot` and nife pins at it, the soak, the publish, nife by version | partsfoundry/sha256_digest#40, partsfoundry/sha256_digest#38 |
 | 44 | the hardware litmus run (bench), a first tag and the soak judged at it, the publish, nife by version | partsfoundry/test_and_set_lock#27; the bench hold is in [the review package](../../notes/crate-reviews/test-and-set-lock.md#what-still-blocks) |
-| 45 | the outside review (the open items of [1347](../roadmap/1347-ethernet-physical-layer-device-outside-review.md)), the names round, the publish, nife by version | partsfoundry/ethernet_physical_layer_device#20; none for the names round, which follows the release review |
+| 45 | the names round, the publish, nife by version | none for the names round, which follows the release review |
 
 ## Order, and what has no row
 
