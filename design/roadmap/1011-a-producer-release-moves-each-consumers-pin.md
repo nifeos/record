@@ -34,22 +34,24 @@ for it. Every pin of one crate in one repository moves in the same change. Cargo
 a `rev` as two sources, even at one commit. So when a crate that nife takes pins another of our
 crates in its own manifest, that crate moves its pin first.
 
-Five tagged crates have not moved yet, because other crates of ours still pin them by `rev`:
+Six tagged crates have not moved yet, because other crates of ours still pin them by `rev`:
 
 - `memory_address_kinds`
 - `moho_abi`
 - `ethernet_link_state`
 - `intrusive_queue`
 - `domain_name_stub_resolver`
+- `master_boot_record`
 
-Each may stay on its `rev` until its move lands
+The first five may stay on their `rev` until their moves land
 ([ruled 2026-12-26 (UTC)](https://github.com/nifeos/record/pull/901#issuecomment-8080928267)).
+`master_boot_record` joined on 2026-12-27 (UTC), after its `v0.1.0-pre.1` tag, and that ruling does not name it. It cannot move in nife until [partsfoundry/globally_unique_id_partition_table#40](https://github.com/partsfoundry/globally_unique_id_partition_table/issues/40) lands, which moves the `rev` pin that `globally_unique_id_partition_table` holds to the tag and cuts a new pre-release tag.
 nifeos/nife#5402 holds the work and what pins each crate.
 
 nifeos/nife#5357 moved nife's pins of the other tagged crates, except
 `extensible_host_controller_interface`: no release tag names the version nife uses. §305 asks for a
 tag there, and the ruling above does not name this crate, so it needs a release first. What is left is
-nifeos/nife#5402, which moves it and those five.
+nifeos/nife#5402, which moves it and those six.
 
 ## Alternatives
 
