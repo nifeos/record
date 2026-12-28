@@ -12,7 +12,7 @@ ratifies each public one, with the six missing-field variants named `Missing*` a
   `MissingDescriptors`, `MissingRing`, `MissingBlockFrames` and `MissingBlocks`.
 - `ChannelError` and `ChannelError::PastChannels`.
 - `FieldStore::offset`, `FieldStore::mask` and `FieldStore::value` (the const accessors of P0-7,
-  under D7's recommended B).
+  under D7, option B).
 - `FrameRun`, `FrameRun::slot` and `FrameRun::frames`.
 - `Position`, `Position::played_frames` and `Position::silence_frames`.
 - `Request`, `Request::new`, `Request::with_rate_hertz`, `Request::with_frame_bytes`,

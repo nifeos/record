@@ -344,7 +344,8 @@ The names round of 2026-12-13 (UTC) ruled the names the review read. The ruling 
 (UTC) on [partsfoundry/jh7110_audio_output#24](https://github.com/partsfoundry/jh7110_audio_output/issues/24#issuecomment-8056098303)
 ratifies the names the review adds and the renames of D11, with the six missing-field variants
 named `Missing*` as P0-9 gives them. The pull requests that the finding status cites build them,
-and [partsfoundry/jh7110_audio_output#43](https://github.com/partsfoundry/jh7110_audio_output/pull/43)
+except the P2-1 names, which wait for that addition, and
+[partsfoundry/jh7110_audio_output#43](https://github.com/partsfoundry/jh7110_audio_output/pull/43)
 builds the renames. [The appendix](1333-jh7110-audio-output-release-review/provisional-names.md)
 lists them.
 
@@ -355,7 +356,7 @@ evidence for each shared decision.
 
 ## Follow-on
 
-- **Done.** The P0 and P1 findings and the names, by the pull requests that the finding status
+- **Done.** The P0 and P1 findings and their names, by the pull requests that the finding status
   cites.
 - **Recorded.** P2-1 and P2-2, additions that may follow 0.1.0.
 - **Recorded.** The playback run on a board that
