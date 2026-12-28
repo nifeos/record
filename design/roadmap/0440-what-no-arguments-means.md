@@ -37,7 +37,8 @@ it.
 
 ## Index row
 
-Milestone 286 gave `script/ci-build` one table of checks, each with a tier tag. §183
+The table comes from milestone 286 (one enumeration of the checks that gate a pull request),
+which gave `script/ci-build` one row per check with a tier tag. §183
 (what `script/ci-build` with no arguments means, and what the two tiers are called) rules that
 `script/ci-build` with no arguments runs the `check` tier and that the two tiers are `check` and
 `check-world`. The work left is the rename in nife and the removal of the PROVISIONAL header.
