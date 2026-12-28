@@ -21,8 +21,10 @@ released on its own), and every later extraction runs the same list.
 ## At each extraction
 
 - The architect's hand code review (condition 4 of §247 (the split begins with basalt holding nife))
-  does not gate the extraction. A lane creates the repository, and the review and the architect's
-  approval come at the crate's first publish (ruled 2026-12-10 UTC).
+  does not gate the extraction. A lane posts the one-line confirmation and creates the repository
+  after the architect confirms ([the crate move runbook](../../../notes/crate-move.md#creating-the-repository), step 5).
+  The review and the architect's approval of the publish come at the crate's first publish (ruled
+  2026-12-10 UTC).
 - The path dependency becomes a git dependency, `{ version, git, tag }`, where `tag` is the
   crate's first release tag and `version` is the version that tag's manifest carries, as the main
   page rules. While the crate has no release tag the pin is by `rev` to its landed commit.

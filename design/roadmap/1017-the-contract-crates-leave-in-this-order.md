@@ -10,9 +10,9 @@ needs_person: yes
 ---
 # 1017. The contract crates leave in this order
 
-Raised 2026-11-01 (UTC) by the lane `lane/contract-crates-move-order`. It answers in what order the
-22 crates the first cut's programs link could leave this repository, and what policy makes
-breaking change safe across repositories. Every new name is provisional.
+Raised 2026-11-01 (UTC) by the lane `lane/contract-crates-move-order`. It orders the departure of
+the 22 crates the first cut's programs link, and sets the policy that makes breaking change safe
+across repositories. Every new name is provisional.
 
 Reuse: `cargo metadata`, git's rename detection, milestone 610's series, milestone 956's constants,
 the crate template and basalt's gate.
@@ -52,8 +52,8 @@ Measured at `nifeos/nife@a8b7524d7` with one script, reproduced in the measureme
 
 Each crate inherits `license` and `lints` from nife's workspace manifest; each move writes them as
 literals. `system_tests` is a dev-dependency of most of them; that edge points from nife to the
-crate, which the direction permits. All five references that blocked a move when measured are gone.
-The last was a `capability_manifest_note` test that read nife's `fuzz/seeds/`; its seeds and fuzz
+crate, which the direction permits. All five references that blocked a move are gone.
+The last was a `capability_manifest_note` test reading nife's `fuzz/seeds/`; its seeds and fuzz
 target left with the crate ([nifeos/nife#5076](https://github.com/nifeos/nife/pull/5076)).
 
 Six more of the 22 have fuzz targets in nife's `fuzz/` workspace, which point from nife to the
@@ -62,7 +62,7 @@ crate and do not block.
 ## The order, and where each crate goes
 
 The architect reads each crate's code by hand once, at its first publish (condition 4 of §247 (the
-split begins with basalt holding nife, and `procps` moves first), ruled 2026-12-10 UTC). A crate also needs a tagged release whose commit carries its Cargo version, the baseline
+split begins with basalt holding nife, and `procps` moves first), ruled 2026-12-10 UTC). A crate also needs a tagged release carrying its Cargo version, the baseline
 for `cargo-semver-checks --baseline-rev`. A crate whose interface still breaks may leave, each
 break a new tagged release.
 
@@ -90,11 +90,12 @@ Where a crate goes:
 - A milestone that produces a crate a stranger could use creates its `partsfoundry` repository from
   the crate template (`partsfoundry/crate-workflows`) under a provisional name; the crate lives
   there from its first commit. nife pins it; none goes in nife's `crates/`. Any other shared crate
-  leaves the same way as a repository of its own (§316 (a program package leaves as one repository,
+  leaves as its own repository (§316 (a program package leaves as one repository,
   with the crates only it uses)).
 - The architect's approval comes at a crate's first publish, where its name is
   permanent; a repository can be renamed, a published name cannot (ruled 2026-12-10
-  UTC).
+  UTC). Creating the repository needs the architect's one-line confirmation
+  ([the crate move runbook](../../notes/crate-move.md#creating-the-repository), step 5).
 
 | step | crates | where they stand |
 |---|---|---|
@@ -163,7 +164,7 @@ compare against the commit whose manifest last changed version (`--baseline-rev`
 Ruled 2026-11-01 (UTC): for a contract crate the `needs-architect` hold applies to a wire-identity
 change only (`INTERFACE_ID`, `VERSION` or a magic). A Rust-API break must bump the Cargo minor,
 checked mechanically, with no hold. Other crates, `jh7110_entropy` among them (milestone 818), keep
-the hold on every break. Telling the two apart needs an identity to compare, and 14 of the 22 have
+the hold on every break. Telling the two apart needs an identity, and 14 of the 22 have
 no `INTERFACE_ID` (the `OWED` table of milestone 956 (the linked interfaces carry checkable
 versions)). Those 14 get one first, and until then their breaks keep the hold.
 
