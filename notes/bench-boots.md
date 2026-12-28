@@ -106,8 +106,24 @@ microSD slot (slot 1) and then the eMMC socket (slot 0), every line `storage-ben
    sector, `WRITE` must be `EROFS` and a block past the window `EINVAL`. In a write build it is the
    scratch range, and one block is read, overwritten, read back and restored.
 
-Then one verdict line about the microSD slot, and a halt. The design of the driver is
+Then one verdict line about the microSD slot. A recovery step follows on each slot where a card
+answered, and a write build adds a busy step on the microSD slot. Then the boot halts. A
+`storage_read_matrix` build resets the board after the matrix instead. The design of the driver is
 [designware-mobile-storage.md](designware-mobile-storage.md).
+
+The provisional feature `storage_bench_self_reset` (riscv64 only, implies `storage_bench`) resets
+the board in place of the halt. It arms the JH7110 watchdog on entry and prints
+`storage-bench: watchdog armed, 300 s per step.` or
+`storage-bench: watchdog NOT ARMED; a hang waits for a person.`. It pets the watchdog after the
+verdict, after the microSD recovery step and, in a write build, after the busy step. The eMMC
+recovery step that follows has no pet of its own. A `storage_read_matrix` build disarms the
+watchdog before the matrix, so a hang there waits for a person. At the end the boot prints
+`storage-bench: THIS BUILD RESETS THE BOARD now that it is done.` and calls `reboot::cold_reset`.
+If every reset route refuses, it says so and halts, and the watchdog resets the board only if the
+boot did not disarm it.
+
+The reset board boots whatever the netboot server offers. Stop the server once the
+`storage-bench:` banner appears, or the bench runs again, the write test included.
 
 BUGS:
 
@@ -116,7 +132,8 @@ BUGS:
   53's block.
 - It re-initializes the card U-Boot booted from. `CMD0` puts the card back to idle, which is
   harmless (the next power-on does the same) and means the boot cannot hand the card back to
-  anything that expected it selected, so it halts.
+  anything that expected it selected, so it halts. A `storage_bench_self_reset` build resets the
+  board instead, and U-Boot starts the card over.
 - The eMMC socket is probed read-only, always. Whether radon has a module fitted is a bench fact the
   boot reports, and nothing writes to one.
 

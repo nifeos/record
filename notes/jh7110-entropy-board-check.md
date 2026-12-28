@@ -23,7 +23,8 @@ The crate `partsfoundry/jh7110_entropy` holds the JH7110 TRNG's register map and
 decides whether a generation succeeded. Its README records which commit has run on a board.
 This session runs a commit on one: a small bare-metal payload, built against one commit of the
 crate, performs the register sequences below and prints one checksummed line per result, and a
-script on the host judges the log. One boot runs every check, in about fifteen minutes.
+script on the host judges the log. One boot runs every check, in about fifteen minutes. A `--force-lockup` build is the exception:
+it runs checks 0 to 3 and the lockup probe.
 
 A row of the results table is PASS or FAIL against a criterion, or RECORDED where the board answers
 a question, such as what the block resets to. The statistics in check 9 are a measurement of one capture, never
@@ -86,12 +87,16 @@ on a board is under [What has run, and what has not](#what-has-run-and-what-has-
 tools/jh7110_entropy_board_check/build.sh --crate-commit <commit>
 ```
 
-It must exit 0 and print three lines: the crate commit, the payload's SHA-256, and the
-`script/board-netboot` command. It stages `target/jh7110-entropy-board-check/serve/`, which holds
+It must exit 0 and print four lines: the crate commit, the long run's length, the payload's
+SHA-256 and the `script/board-netboot` command. It stages `target/jh7110-entropy-board-check/serve/`, which holds
 the payload as `nife-vf2.img` and a small placeholder as `nife-initial-ramdisk.img`: the card's
 boot script asks for those two names and falls back to the card unless both transfers succeed. A
 build error that names a missing constant means the crate renamed something this page uses; stop
 and report it.
+
+Two provisional flags change what the payload does. `--self-reset` (feature `self_reset`) makes
+the watchdog reset the board after the run or a hang. `--force-lockup` (feature `force_lockup`)
+replaces checks 4 to 9 with the lockup probe.
 
 ### Step 3: rehearse under QEMU
 
@@ -163,15 +168,41 @@ Stop on any of these, report the last 50 lines of the log, and leave the console
 | `fault scause=...` | an exception; the line gives the cause, the instruction address and the faulting address |
 | `first_reseed done=0`, or a generation outcome other than `ready` | the block did not answer; finish the run, since later checks still record what it does |
 
+A `--self-reset` build prints `board-check: watchdog armed=<0|1> source=<tree|fallback|none>`
+before `begin`. With `armed=0 source=none`, the board parks at the end.
+
+With `--self-reset`, also stop the server and the console at any stop condition above. The
+exception is `first_reseed done=0` or a generation outcome other than `ready`. There stop only the
+server, and leave the console running until `board-check: end`.
+
 ### Step 7: wait for the end
 
 The run prints `long_run_progress` every 131,072 generations and then about six minutes of
 `capture` lines at 115200 baud. It is over at `board-check: end complete=1`. Poll for that line in
 calls of up to ten minutes, then stop the console and the server (`kill` the two processes you
-started). The board then sits parked; it needs a power cycle before anything else boots, which is
-the person's.
+started). A `--force-lockup` build has no long run or capture, and it ends after
+`lockup_verdict`.
+
+Without `--self-reset`, the board then sits parked; it needs a power cycle before anything else
+boots, which is the person's. With it, the watchdog resets the board 2 s after the end record, a
+refusal or fault included. On a hang it resets 300 s after the last record. The board then boots
+its next image when a netboot server answers. That reset is not a power cycle, so checks 2 and 3
+still need a run after power-on.
+
+With `--self-reset`, stop the server and the console as soon as `board-check: end` appears. Also
+stop both at a second `board-check: begin`, which means the watchdog reset a hung run.
 
 ### Step 8: judge the log
+
+The board can boot the payload again before the server stops. So with `--self-reset`, first cut
+the log, and give `run.log` to `summarize` in place of `board.log`:
+
+```
+LC_ALL=C awk '/board-check: begin /{if(n++)exit} {print} /board-check: end complete=/{exit}' \
+    target/jh7110-entropy-board-check/board.log > target/jh7110-entropy-board-check/run.log
+```
+
+The cut changes nothing in a log that holds one run of a build without the flag.
 
 ```
 python3 -I tools/jh7110_entropy_board_check/results.py summarize \
@@ -192,6 +223,11 @@ exits 1 when a row fails, is blank, or carries a verdict its values do not suppo
 has an outside suite (`ent`, or `dieharder -a -g 201 -f capture.bin`), run it on `capture.bin` and put
 its name and one-line summary in row 9g instead of "not run".
 
+For a `--force-lockup` log, `check` reports exactly rows 4a, 4b, 5a to 5c, 6a to 6e, 7b, 7c,
+8a to 8c and 9a to 9f as not filled, after R4 and 9g are filled. It exits 1. Any other problem is
+real. Judge the probe by hand from
+[`lockup_verdict`](jh7110-entropy-board-check/the-checks.md#the-lockup-probe).
+
 ### Step 9: record the result
 
 - Show the person the filled table and the checker's last line. Report each FAIL row with its
@@ -207,84 +243,8 @@ its name and one-line summary in row 9g instead of "not run".
 
 ## The checks
 
-Each check names its register sequence and its rows; the criterion column of
-`tools/jh7110_entropy_board_check/results-template.md` holds each row's bar. Every offset and bit
-is a `jh7110_entropy` constant, so the run tests the crate's map. The offsets: `CTRL` `0x00`, `STAT` `0x04`,
-`MODE` `0x08`, `SMODE` `0x0C`, `IE` `0x10`, `ISTAT` `0x14` (write-1-to-clear), `FEATURES` `0x1C`,
-`RAND0..7` `0x20..0x3C`, `AUTO_RQSTS` `0x60`, `AUTO_AGE` `0x64` and `BCONF` `0x68`, from base
-`0x1600_C000`. A poll gives up after one second of the `time` CSR and counts a timeout. Ticks are
-of `timebase_hertz` on the `begin` line, 4 MHz on this board.
-
-### Check 0: the run itself (rows R1 to R9)
-
-The payload enables STG clocks 15 and 16 and releases STG reset 3 at `0x1023_0000`, the plan
-`jh7110_clock_and_reset::ENTROPY_BRING_UP` gives, printing each word before and after.
-
-### Check 1: a reseed and a generation by polling (rows 1a to 1e)
-
-Write `SEED_DONE` (bit 1) to `ISTAT`, `RESEED` (2) to `CTRL`, poll `ISTAT` for bit 1 and write it
-back. Then twice: write `RAND_RDY` (bit 0) to `ISTAT` and `GENERATE` (1) to `CTRL`, hand each
-`(STAT, ISTAT)` poll to `generation_outcome` until it answers anything but `NotReady`, and write
-`RAND_RDY` back after a `Ready`. This is the driver path the later checks reuse.
-
-### Check 2: STAT.SEEDED and LAST_RESEED after reset (rows 2a to 2c)
-
-The first read of `STAT`, before any write to the block, gives `SEEDED` (bit 9) and `LAST_RESEED`
-(bits 16 to 18), where the manual gives 7 as unseeded. Row 2c reads `LAST_RESEED` again after
-check 1's reseed.
-
-### Check 3: the output width (rows 3a to 3g, and 7a)
-
-The same first read gives `STAT.R256` (bit 3), `MODE`, `FEATURES` and `BCONF`. Then the crate's
-bring-up: write 0 to `AUTO_AGE` and `AUTO_RQSTS`, write `0x1F` to `ISTAT` and read the residue (7a),
-set bit 3 in `MODE`, write 0 to `IE`, and read `STAT` (3e). Row 3f reads which value of `BCONF`
-bit 3 means 256 bits off the width the block reset to, which holds only if nothing wrote `MODE`
-since reset.
-
-### Check 4: RAND_RDY and RAND_GENERATING together (rows 4a, 4b)
-
-A snapshot reads `STAT`, `ISTAT`, `STAT`. It counts as `together` when both `STAT` reads show
-`RAND_GENERATING` (bit 30) beside `RAND_RDY`, and as `together_loose` when one does. In 4a, 1000
-trials acknowledge `RAND_RDY`, write `GENERATE` and snapshot until the generation ends. In 4b, 1000
-trials write a second `GENERATE` over a latched `RAND_RDY` and snapshot until a generation starts
-and ends, or 64 quiet snapshots pass; 4b also counts commands accepted and `RAND` words changed.
-
-### Check 5: the width of LAST_RESEED (rows 5a to 5c)
-
-The payload ORs every `STAT` read together and keeps each `LAST_RESEED` value it saw. A board can
-show that bits 19 to 23 stayed clear; it cannot prove the field ends at bit 18.
-
-### Check 6: how long a generation and a reseed take (rows 6a to 6e)
-
-Around 1000 generations and 100 reseeds, read the time CSR, write the command, poll `ISTAT` alone
-for `RAND_RDY` or `SEED_DONE`, and read the time CSR. Row 6e is one read's own cost.
-
-### Check 7: the ISTAT residue and the alarm bits (rows 7a to 7c)
-
-Write 1 to `AUTO_RQSTS`, run four generations and OR every `ISTAT` read, then write 0, clear and
-read the residue. Write 1 to `AUTO_AGE`, poll `ISTAT` for bit 2 for two seconds, write 0, clear and
-read the residue. A reseed follows, since an automatic one may have run.
-
-### Check 8: LFSR_LOCKUP over a long run (rows 8a, 8b)
-
-1,048,576 generations on the driver path, counting each outcome. On the first `Lockup` (`ISTAT`
-bit 4) the payload reseeds without acknowledging bit 4 and reads `ISTAT`, then writes bit 4 back,
-reads `ISTAT` again, and runs one more generation. A run with no lockup records "none seen", and
-whether a reseed clears the bit stays open.
-
-### Check 9: a capture through a statistical suite (rows 9a to 9g)
-
-40,960 generations on the driver path, each a checksummed line, 1.25 MiB in all. `results.py` keeps
-the verified lines and runs the FIPS 140-2 battery over 20,000-bit blocks, where a good source fails
-about one block in 1,250. It adds Shannon entropy, a chi-square over byte values, the mean byte, the
-lag-1 serial correlation and a count of repeated generations. A pass says the capture shows no gross defect, not
-that the source is unpredictable.
-
-## The records
-
-Each line is `board-check: <record> *<crc32>`, a kind and its `key=value` tokens followed by zlib's
-CRC-32 of them. `src/checks.rs` prints them and `results.py` reads them; `begin` carries `format=1`,
-which a change to any record raises.
+[The checks, the records and the lockup probe](jh7110-entropy-board-check/the-checks.md) give each
+check's register sequence and rows, and the record format.
 
 ## What has run, and what has not
 
@@ -296,7 +256,13 @@ run, a zero capture, a short one) and holds `results-template.md` to the code.
 
 Run on a VisionFive 2 twice, on 2026-11-09 and 2026-11-10 (UTC), against crate commit `ee0bde8`; every
 check ran (`nifeos/nife:bench/radon-2026-11-09/README-1049.md`,
-`nifeos/nife:bench/radon-2026-11-10/README-1049.md`). A later `src/` change has not run.
+`nifeos/nife:bench/radon-2026-11-10/README-1049.md`).
+
+On 2026-12-27 (UTC) a VisionFive 2 ran crate `v0.3.0-pre.4` from an unmerged nife build, which
+[milestone 1049 (`jh7110_entropy` is ready to publish)](../design/roadmap/1049-jh7110-entropy-release-review.md)
+records. One forced-lockup attempt there ended `NOT_FORCED_SEED_UNCONFIRMED`. No board run of a
+`--self-reset` build is recorded. The `--force-lockup` build as merged has no recorded run. The
+crate's `main` has `src/` changes after `v0.3.0-pre.4` that have not run.
 
 ## BUGS
 
@@ -306,7 +272,10 @@ check ran (`nifeos/nife:bench/radon-2026-11-09/README-1049.md`,
   TRNG driver makes the reading wrong without saying so.
 - Firmware may emulate the time CSR on this board, so one read can cost more than a tick; row 6e
   records the cost, and every timing includes it.
-- The payload parks at the end, and nothing but a power cycle frees the board, which is a person.
+- Without `--self-reset` the payload parks at the end, and only a person's power cycle frees the
+  board. With it, the reset is not a power-on.
+- A `--force-lockup` table fails `check` on checks 4 to 9, so a person judges the probe
+  from `lockup_verdict`.
 - `results.py` reads only the last run in a log, so a log of two boots keeps the second.
 - A card written before 2026-11-10 asks for `nife-initrd.img`, so its first boot silently falls back to
   the card; rewrite it with `script/board-image --tftp`.
