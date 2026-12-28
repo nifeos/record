@@ -145,7 +145,7 @@ item 1 first, and item 6 is the release commit's own. They are in
 
 ## Done when
 
-Items 1 to 5 read Done, item 6 reads At the release, and `script/review-status` lists BUILT. The names round rules the provisional register names under condition 2 of [the first-publish appendix](1201-shared-network-driver-pieces/ethernet-physical-layer-device-first-publish.md).
+Items 1 to 5 read Done, item 6 reads At the release, and `script/review-status` lists BUILT. The provisional register names wait for the names round under condition 2 of [the first-publish appendix](1201-shared-network-driver-pieces/ethernet-physical-layer-device-first-publish.md).
 
 ## BUGS
 
