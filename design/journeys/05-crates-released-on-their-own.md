@@ -93,7 +93,7 @@ maintainer, not by a ruling.
 | 15 | 857 | | `static_elf`: [its first publish](../roadmap/1088-elf-outside-review/first-publish.md). The release order's `elf`. Published |
 | 16 | 857 | | `device_tree_blob`: [its first publish](../roadmap/1085-device-tree-blob-outside-review/first-publish.md). Published |
 | 17 | 857 | | `byte_glob`: [its first publish](../roadmap/1092-glob-outside-review/first-publish.md). Not published (ruled 2026-12-09 UTC) |
-| 18 | 857 | | `domain_name_stub_resolver`: [its first publish](../roadmap/1087-domain-name-system-outside-review/first-publish.md). The release order's `domain_name_system`. Not published (ruled 2026-12-04 UTC): [why nife keeps the stub resolver](#why-nife-keeps-the-stub-resolver) |
+| 18 | 857 | | `domain_name_stub_resolver`: [its first publish](../roadmap/1087-domain-name-system-outside-review/first-publish.md). The release order's `domain_name_system`. The architect lifts the hold, 0.1.0 publishes to crates.io once four steps complete, and nife keeps the crate rather than `domain` (ruled 2026-12-27 UTC): [why nife keeps the stub resolver](#why-nife-keeps-the-stub-resolver) |
 | 20 | 857 | | *Provisional.* `intrusive_queue`: [its first publish](../roadmap/1097-intrusive-queue-outside-review/first-publish.md). Not published (ruled 2026-12-09 UTC) |
 | 21 | 857 | | *Provisional.* `line_editor`: [its first publish](../roadmap/1098-line-editor-outside-review/first-publish.md). Not published now (ruled 2026-12-04 UTC) |
 | 22 | 857 | | *Provisional.* `capability_table`: [its first publish](../roadmap/1081-capability-outside-review/first-publish.md). Published |
@@ -197,7 +197,11 @@ Nor do the crates useful only to nife or its sibling capability monokernel, whic
 
 ## Why nife keeps the stub resolver
 
-Ruled 2026-12-04 (UTC): `domain_name_stub_resolver` does not publish, and nife keeps it. nife's
+Ruled 2026-12-27 (UTC): the architect lifts the hold of 2026-12-04 on publishing
+`domain_name_stub_resolver`. The crate publishes 0.1.0 to crates.io once four steps complete, and
+nife keeps the crate rather than `domain`. [The first-publish
+appendix](../roadmap/1087-domain-name-system-outside-review/first-publish.md#the-publish-decision)
+lists the four steps. nife's
 resolver program (`components/src/domain_name_resolver.rs`), its socket test client,
 `domain_name_resolution_contract`, that contract's fixture and the boot tests pin it at
 `v0.1.0-pre.4`. They take `Query::for_name` to ask for one name's IPv4 addresses, `Query::accept`
