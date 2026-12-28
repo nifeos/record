@@ -15,8 +15,9 @@ Raised by the outside review of `partsfoundry/ethernet_physical_layer_device` at
 head of its `main` on 2026-12-27, under
 [partsfoundry/ethernet_physical_layer_device#20](https://github.com/partsfoundry/ethernet_physical_layer_device/issues/20),
 as step 11a of [the crate move](../../notes/crate-move.md) (run the outside review). The review
-stayed read-only on the crate repository and left it as it found it. What follows is work for the
-next lanes. At `2925135`, `check` (run
+stayed read-only on the crate repository and left it as it found it. Later lanes built items 1 to 5
+in the crate repository, and [Finding status](#finding-status) says where each stands. At `2925135`,
+`check` (run
 [52106065231](https://github.com/partsfoundry/ethernet_physical_layer_device/actions/runs/52106065231))
 and `proofs` (run
 [52106065224](https://github.com/partsfoundry/ethernet_physical_layer_device/actions/runs/52106065224))
@@ -61,8 +62,8 @@ the weekly settings drift is green, and the manifest states what the crate is an
   [52105712427](https://github.com/partsfoundry/ethernet_physical_layer_device/actions/runs/52105712427)
   at `61760cb` failed `settings-drift` with `unclassified` and opened
   [partsfoundry/ethernet_physical_layer_device#24](https://github.com/partsfoundry/ethernet_physical_layer_device/issues/24),
-  which stays open; no weekly run has run at `2925135`. The repository has no fuzz target and no
-  `fuzz` workflow run.
+  which has since closed; no weekly run had run at `2925135` when the review read it. The
+  repository has no fuzz target and no `fuzz` workflow run.
 - Mutation run
   [52105716279](https://github.com/partsfoundry/ethernet_physical_layer_device/actions/runs/52105716279),
   dispatched at `61760cb`, tested 599 mutants: 526 caught, 73 unviable and 0 missed. The scheduled
@@ -121,7 +122,7 @@ a falsification patch. `ieee802_3_miim` is the closest
 comparable, and its bus cannot report an error and its decode has the gaps named above. The other
 two register crates stop before a decode.
 [The measured demand](1201-shared-network-driver-pieces/prior-art.md#measured-demand) in the 1201
-appendix is a reading of 2026-12-08. Condition 3 of the first-publish appendix stays open.
+appendix is a reading of 2026-12-08.
 
 ## The items
 

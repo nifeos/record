@@ -151,14 +151,14 @@ rates exhaustively; under G4, `designware_ethernet_quality_of_service` takes the
 refuses a link its MAC cannot run with `link::UnsupportedLinkError`. The link appendix gives both rules with their sources.
 
 OpenBSD and FreeBSD keep this vocabulary in `net/if_media.h`, apart from their PHY layer in
-`dev/mii`. virtio-net has no PHY and still reports speed and duplex. The vocabulary gets its
+`dev/mii`. virtio-net has no PHY yet reports speed and duplex. The vocabulary gets its
 own crate, which every driver takes, and the PHY crate depends on it.
 
 ### Piece 4: The DMA region and the register-and-time trait
 
 Milestone 1129 (the combine review: each crate's interface against the best in its space) owns
 both questions; its [shared-shapes table](1129-crate-interfaces-best-in-class.md#across-crates-what-they-share)
-holds the rulings so far. This block adds evidence and decides nothing, and the first of the
+holds the rulings so far. This block adds evidence and decides nothing there, and the first of the
 five new drivers waits for those rulings. All five run descriptor rings, so seven drivers would need
 `DirectMemoryAccessRegion` and its `# Safety` section, against two today. The four PCI chips among
 the five would each declare again the core of `Hardware`: `read(u32) -> u32`, `write(u32, u32)` and
