@@ -145,6 +145,83 @@ All four doors are ruled, each on 2026-12-08 (UTC). The rulings, with their back
 4. On a machine without an IOMMU the host server is refused unless a bench-proof board constant
    and an owner-only opt-in exist (door 4).
 
+## One USB host stack: the controllers are ruled, the crate is proposed
+
+Neither part changes a step, a door or the scope of this milestone.
+
+### Ruled: which controllers the stack drives
+
+Ruled by calef, 2026-12-29 (UTC). Asked about DWC2 and DWC3: "Yes, drop DWC2 and keep the thin DWC3
+layer".
+
+- xHCI is the one controller interface the stack targets. EHCI and DWC2 are out.
+- DWC3 stays, as a thin host-only setup layer over the same xHCI driver. It sets up the core and
+  selects host mode, with no device mode. Each chip's clocks and PHYs stay outside the shared stack.
+
+The layer can be thin because a DWC3 core's host side is xHCI. OpenBSD's `sys/dev/fdt/xhci_fdt.c`
+forces host mode, then starts its ordinary xHCI driver. Linux's `drivers/usb/dwc3/host.c` also hands
+the core's registers to its ordinary xHCI driver.
+
+### Proposed: one stack for both kernels, in its own library crate
+
+Proposed 2026-12-29 (UTC), not ruled. The crate, the reading of §46 (we take what meets our bar, and
+write with a reason) and the `Reuse:` wording all await calef's review.
+
+calef's stated requirements (2026-12-29 UTC):
+
+> I buy the boards to build the OS. I'm not building the OS to specific boards.
+
+> I want a stack that can be used in both kernels, because I want to build two kernels from the same
+> pieces and test them against each other.
+
+Journey 8 (a second kernel serves Moho, with its services in the kernel) plans the same: both
+kernels link one driver, and its
+[sharing appendix](../journeys/08-a-second-kernel-for-moho/sharing.md) calls a kernel-side copy a
+fork.
+
+**Take or write.** The maintainer reads those requirements, under §46, as favoring our own stack over
+`crab-usb`. The facts are for version 0.12.1, read 2026-12-29 (UTC):
+
+- It carries no proofs. By a regular-expression count, 32 of its 116 `unsafe` sites outside tests
+  and the libusb back end carry a safety argument.
+- Its waits for controller reset, commands and transfers set no time limit. Here no sequence of
+  device replies may wedge the server.
+- Its endpoint handle is a shared pointer inside one process. Door 1 gives each class driver a
+  process of its own.
+- It does not meet §46's kernel bar: it needs an allocator, and its direct dependencies alone pass
+  the cap of three new crates. So the two kernels could not share it.
+- It is ahead of our code in two ways that count here: upstream's QEMU tests cover bulk transfers,
+  and it has isochronous transfers on xHCI. It also drives EHCI and DWC2, which
+  the ruling above leaves out.
+
+Still owed: §46 sends a crate that falls short upstream before it allows writing. The `Reuse:` line
+needs the cost of that against the cost of writing, in numbers. Proposed wording for that line, not
+in force: "`crab-usb` 0.12.1 considered and not taken: both kernels must share one host stack, and it
+does not meet the kernel bar."
+
+**The constraint.** One host stack serves both kernels, as a library crate in partsfoundry. Only what
+the caller supplies differs: register access, DMA memory, a clock, a way to wait, and where the stack
+runs.
+
+- It holds controller reset, rings, enumeration, hubs, and control, bulk, interrupt and isochronous
+  transfers. calef expects webcams and USB audio, so isochronous transfers are in the interface from
+  the start. Building them is not this milestone's work.
+- Boards are where the stack is tested, not what decides its scope.
+- It sits on `universal_serial_bus_host` and `extensible_host_controller_interface`. Neither takes in
+  the driver's code, and the two do not merge: that would tie the protocol crate to xHCI and mix
+  proven logic with hardware access.
+- nife's confinement and wire formats, interface 27 included, stay in nife.
+- Its name is open, and is the architect's.
+- Before it publishes, a keyboard, a hub and a storage stick have run on real hardware through it,
+  and `extensible_host_controller_interface` is on crates.io
+  (partsfoundry/extensible_host_controller_interface#69).
+
+**Open: how cleanly does the existing code separate?** At nife `cdaf54df6` the decisions are mostly
+separate and the hardware access is not. `usb_control_transfer.rs` and `usb_hub_bring_up.rs` are
+pure. `usb_keyboard_driver` needs the real work: its ring, reset and enumeration code reaches the
+mapped windows and the clock directly and shares one `Host` with the keyboard. `usb_host_prober`
+holds a second, polled copy, which one crate would replace. `usb_transfer_service` stays in nife.
+
 ## Steps
 
 1. The bulk-only transaction state machine, in `universal_serial_bus_host`: the states of the
