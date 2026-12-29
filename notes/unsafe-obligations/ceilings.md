@@ -203,15 +203,15 @@ rest (`GlobalAlloc`, `intrusive_queue::Node`, `ns16550::RegisterSpace`, and `Dir
 At most 30 `static mut` declarations <!--count-at-most:static-mut-declarations--> in the Rust that
 runs on nife, outside the system tests and the fixtures. The marker's name is provisional, and it
 is a ratchet ceiling (`RATCHET_CEILINGS` in `helpers/counted_claims_check.py`): a rise or fall
-fails, so lower it in the commit that converts a static. Milestone 891 (a mutable static becomes an
-atomic, a lock or a recorded cell) added it on 2026-10-12 (UTC). The census read 52 in tracked Rust
-and 42 in scope; the milestone took the scope to 27, all in `components/`. Milestone 812 (real
-threads in one address space) converted none. The row buffers of `ps`, `pgrep` and `top` are in the
-count: each is 48 KiB, too big for a child stack, and each program has one thread. The TCP reply
-buffer of `socket_test_client` is in the count: it holds a DNS message up to 64 KiB, too big for a
-child stack, and the program has one thread. The riscv64 kernel's `BOOT_PAGE_TABLE` is in the count:
-`boot.s` writes the device tree's read-only alias into it before Rust runs, so it cannot be
-immutable, and no Rust writes it. The three additions are `ZONES` and `ZONE_LENGTHS` in
+fails, so lower it when basalt's nife pin takes a conversion. Milestone 891 (a mutable static
+becomes an atomic, a lock or a recorded cell) added it on 2026-10-12 (UTC). The census read 52 in
+tracked Rust and 42 in scope; the milestone took the scope to 27, all in `components/`. Milestone
+812 (real threads in one address space) converted none. The row buffers of `ps`, `pgrep` and `top`
+are in the count: each is 48 KiB, too big for a child stack, and each program has one thread. The
+TCP reply buffer of `socket_test_client` is in the count: it holds a DNS message up to 64 KiB, too
+big for a child stack, and the program has one thread. The riscv64 kernel's `BOOT_PAGE_TABLE` is in
+the count: `boot.s` writes the device tree's read-only alias into it before Rust runs, so it cannot
+be immutable, and no Rust writes it. The three additions are `ZONES` and `ZONE_LENGTHS` in
 `components/src/swish/vouch_confirmation.rs`, and `TABLE` in
 `components/src/non_volatile_memory_express_data_plane.rs`, a partition table buffer. Its one-thread
 program shows a `DATA_PARTITION_BADGE` client the Moho data partition as the whole device, or
