@@ -52,7 +52,7 @@ Sorted by breaking changes in the last four weeks (2026W50 to 2026W53), then by 
 
 ## What broke in 2026W53
 
-Read at `01f78fb11e31` against the week before. Each line is one removed or changed public item, quoted as it stood that week; a crate rename is one line for the whole crate.
+Read at `ba7d614e6733` against the week before. Each line is one removed or changed public item, quoted as it stood that week; a crate rename is one line for the whole crate.
 
 Nothing.
 
@@ -62,34 +62,34 @@ Every package in `packages/`, 2026W29 to 2026W53, by the method of the contracts
 
 | package | commits | crossing | touching another | crossing, mass excluded | most often with |
 |---|---:|---:|---:|---:|---|
-| `kernel` | 3201 | 1935 (60%) | 1480 (46%) | 55% | `contracts` (358) |
-| `host-tools` | 1575 | 1043 (66%) | 868 (55%) | 59% | `kernel` (339) |
-| `contracts` | 1571 | 1154 (73%) | 1031 (66%) | 66% | `kernel` (358) |
-| `init` | 1259 | 1033 (82%) | 982 (78%) | 75% | `contracts` (296) |
-| `system-tests` | 1243 | 842 (68%) | 806 (65%) | 59% | `kernel` (349) |
-| `fixtures` | 865 | 746 (86%) | 702 (81%) | 77% | `kernel` (137) |
-| `boot` | 387 | 290 (75%) | 262 (68%) | 61% | `host-tools` (84) |
-| `runtime` | 336 | 283 (84%) | 254 (76%) | 71% | `fixtures` (34) |
-| `redoxfs` | 327 | 277 (85%) | 252 (77%) | 65% | `fixtures` (42) |
-| `swish` | 300 | 274 (91%) | 265 (88%) | 85% | `contracts` (89) |
-| `display` | 282 | 238 (84%) | 224 (79%) | 71% | `kernel` (47) |
-| `drivers` | 240 | 219 (91%) | 206 (86%) | 87% | `kernel` (71) |
-| `process-tools` | 215 | 191 (89%) | 184 (86%) | 69% | `init` (16) |
+| `kernel` | 3214 | 1946 (61%) | 1490 (46%) | 55% | `contracts` (363) |
+| `host-tools` | 1594 | 1056 (66%) | 875 (55%) | 59% | `kernel` (343) |
+| `contracts` | 1587 | 1165 (73%) | 1039 (65%) | 66% | `kernel` (363) |
+| `init` | 1266 | 1040 (82%) | 989 (78%) | 75% | `contracts` (299) |
+| `system-tests` | 1252 | 850 (68%) | 814 (65%) | 59% | `kernel` (351) |
+| `fixtures` | 872 | 753 (86%) | 709 (81%) | 78% | `kernel` (139) |
+| `boot` | 390 | 292 (75%) | 263 (67%) | 62% | `host-tools` (84) |
+| `runtime` | 342 | 289 (85%) | 260 (76%) | 72% | `fixtures` (36) |
+| `redoxfs` | 331 | 280 (85%) | 255 (77%) | 65% | `fixtures` (42) |
+| `swish` | 301 | 275 (91%) | 266 (88%) | 85% | `contracts` (89) |
+| `display` | 284 | 240 (85%) | 226 (80%) | 71% | `kernel` (48) |
+| `drivers` | 242 | 221 (91%) | 208 (86%) | 87% | `kernel` (72) |
+| `process-tools` | 216 | 192 (89%) | 185 (86%) | 69% | `init` (16) |
 | `jig` | 195 | 190 (97%) | 188 (96%) | 90% | `fixtures` (29) |
-| `timetable` | 193 | 162 (84%) | 158 (82%) | 58% | `init` (20) |
-| `network` | 171 | 152 (89%) | 148 (87%) | 82% | `init` (47) |
-| `login` | 165 | 144 (87%) | 139 (84%) | 71% | `init` (24) |
+| `timetable` | 195 | 164 (84%) | 160 (82%) | 59% | `init` (20) |
+| `network` | 172 | 153 (89%) | 149 (87%) | 82% | `init` (47) |
+| `login` | 166 | 145 (87%) | 140 (84%) | 71% | `init` (24) |
 | `nife-libc` | 131 | 110 (84%) | 106 (81%) | 56% | `fixtures` (9) |
-| `terminal` | 130 | 122 (94%) | 120 (92%) | 88% | `init` (39) |
-| `core-tools` | 123 | 117 (95%) | 116 (94%) | 85% | `init` (14) |
-| `filesystem` | 99 | 97 (98%) | 95 (96%) | 93% | `init` (13) |
+| `terminal` | 131 | 123 (94%) | 121 (92%) | 88% | `init` (39) |
+| `core-tools` | 124 | 118 (95%) | 117 (94%) | 85% | `init` (14) |
+| `filesystem` | 100 | 98 (98%) | 96 (96%) | 93% | `init` (13) |
 | `mdr` | 81 | 81 (100%) | 80 (99%) | 100% | `fixtures` (4) |
-| `time` | 78 | 77 (99%) | 76 (97%) | 96% | `init` (13) |
-| `disk-tools` | 72 | 72 (100%) | 72 (100%) | 100% | `core-tools` (9) |
-| `entropy` | 66 | 63 (95%) | 63 (95%) | 90% | `init` (15) |
+| `time` | 79 | 78 (99%) | 77 (97%) | 96% | `init` (13) |
+| `disk-tools` | 73 | 73 (100%) | 73 (100%) | 100% | `core-tools` (9) |
+| `entropy` | 67 | 64 (96%) | 64 (96%) | 90% | `init` (15) |
 | `cryptography` | 61 | 55 (90%) | 52 (85%) | 82% | `fixtures` (21) |
-| `system_installer` | 49 | 49 (100%) | 48 (98%) | 100% | `host-tools` (6) |
-| `demos` | 33 | 32 (97%) | 32 (97%) | 75% | `fixtures` (3) |
+| `system_installer` | 51 | 51 (100%) | 50 (98%) | 100% | `init` (7) |
+| `demos` | 34 | 33 (97%) | 33 (97%) | 75% | `fixtures` (3) |
 | `ext4-oracle` | 16 | 14 (88%) | 6 (38%) | 91% | `ext4` (2) |
 | `ext4` | 10 | 9 (90%) | 9 (90%) | 83% | `ext4-oracle` (2) |
 
