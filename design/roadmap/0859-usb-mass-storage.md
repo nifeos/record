@@ -145,6 +145,59 @@ All four doors are ruled, each on 2026-12-08 (UTC). The rulings, with their back
 4. On a machine without an IOMMU the host server is refused unless a bench-proof board constant
    and an owner-only opt-in exist (door 4).
 
+## Proposed constraint: the host driver is its own library crate
+
+Proposed 2026-12-29 (UTC), not ruled. No step or door of this milestone changes until the architect
+rules.
+
+The reuse question comes first. Under §46 (we take what meets our bar, and write with a reason)
+nife takes a crate that meets the four-part bar and contributes upstream to one that falls short. It
+writes its own only for a reason stated in the milestone's `Reuse:` line. The candidate is
+`crab-usb`, which the `Reuse:` line above does not weigh. That comparison is outstanding. The
+constraint below applies only if it ends in writing our own.
+
+The constraint: the reusable part of the USB host server is a separate library crate in
+partsfoundry, a USB host driver whose first back end is xHCI. It sits on top of
+`universal_serial_bus_host` (the chapter 9 protocol, for any controller), and its xHCI back end on
+top of `extensible_host_controller_interface` (the xHCI logic). Neither crate takes in the driver's
+code, and the two do not merge. Step 1's pure state machine still goes into
+`universal_serial_bus_host`.
+
+- The new crate holds controller reset, the rings, enumeration, hubs, and control, bulk and
+  interrupt transfers. Its caller supplies register access, DMA memory, a clock and a way to wait
+  for interrupts.
+- Its interface leaves room for controllers other than xHCI and for isochronous transfers. calef
+  expects both (2026-12-29 UTC): "I'm sure we will be adding EHCI, DWC2, webcams and USB audio."
+  That is an expectation, not a ruling, and it adds nothing to this milestone's scope.
+- nife's process confinement and wire formats stay in nife and out of the crate's interface. That
+  includes interface 27, the transfer interface of door 2.
+- Why a separate crate: outside users need a working host driver, not only the protocol layer. A
+  merge would tie the protocol crate to xHCI and mix proven pure logic with hardware access. This
+  milestone gives the crate a real user, and a second device type beyond keyboards.
+- The crate's name is open, and is the architect's.
+- Before it publishes, a keyboard, a hub and a storage stick have run on real hardware through it,
+  and `extensible_host_controller_interface` is on crates.io
+  (partsfoundry/extensible_host_controller_interface#69).
+
+Open questions:
+
+1. Does §46 favor taking `crab-usb` over writing this crate? The comparison is outstanding, so this
+   text gives no answer. What it starts from: version 0.12.1 (Apache-2.0) is a `no_std` host stack
+   that needs an allocator. It has xHCI, EHCI and DWC2 back ends, hub support and all four transfer
+   types, and no mass-storage class (source read 2026-12-29 UTC at `rcore-os/tgoskits@33ced40b9`).
+2. How cleanly does the existing logic separate? A first reading of nife at `cdaf54df6` finds the
+   decisions mostly separate and the hardware access not:
+   - `usb_control_transfer.rs` is pure and depends on nothing of nife's, though it builds xHCI
+     blocks, so it belongs to the xHCI back end. `usb_hub_bring_up.rs` is pure too, but it reports
+     failures in nife's `BringUpStep` codes and mixes hub plans with xHCI contexts.
+   - `usb_keyboard_driver` needs the real work. Its ring, reset and enumeration code reaches the
+     mapped windows and the clock directly, takes its memory layout and error codes from
+     `driver_process_contract`, and shares one `Host` with the keyboard. Its event routing and hub
+     walk both ask whether a keyboard is served.
+   - `usb_host_prober` carries a second, polled copy of that register and ring code, and adds bulk
+     endpoints. One crate would replace both copies.
+   - `usb_transfer_service` is the server's side of interface 27, so it stays in nife.
+
 ## Steps
 
 1. The bulk-only transaction state machine, in `universal_serial_bus_host`: the states of the
