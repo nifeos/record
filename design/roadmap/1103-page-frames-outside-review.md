@@ -255,7 +255,7 @@ The checks are in [the appendix](1103-page-frames-outside-review/done-when.md).
 
 ## First publish
 
-- [The first-publish appendix](1103-page-frames-outside-review/first-publish.md) records the crate's four conditions and next step.
+- [The first-publish appendix](1103-page-frames-outside-review/first-publish.md) records the crate's four conditions and next step; the soak judgment reads the pre-release tag `v0.1.0-pre.1`, at `dc33b99`.
 
 ## Index row
 
