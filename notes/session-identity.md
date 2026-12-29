@@ -14,9 +14,11 @@ the state before it:
 
 - One session: start it again without `NIFE_SMELTER=1`. Its `gh` and `git` use calef's login and
   SSH key exactly as before.
-- Every session on the machine: `security delete-generic-password -s nife-smelter -a private-key`.
+- Every session on the machine: delete the App private key file named by `NIFE_SMELTER_KEY_FILE`.
   An opted-in session then refuses `gh` once its cached token expires, within the hour. Delete the
-  cache too (`rm -rf ~/Library/Caches/nife-smelter`) to make that immediate.
+  cache too to make that immediate: it lives under `NIFE_SMELTER_CACHE` when set, else
+  `XDG_CACHE_HOME/nife-smelter` or `~/.cache/nife-smelter`, for example
+  `rm -rf "${NIFE_SMELTER_CACHE:-${XDG_CACHE_HOME:-$HOME/.cache}/nife-smelter}"`.
 - The identity everywhere: on GitHub, organization Settings, GitHub Apps, `nife-smelter`, Suspend.
   That stops every token it has minted, workflows' included, until it is unsuspended.
 
@@ -36,17 +38,19 @@ All four on 2026-10-07 (UTC), on #1828:
 
 ## The gap this closes
 
-Without it, an agent session on patagonia runs `gh` and `git push` as calef. His classic `gh` token
+Without it, an agent session on a developer machine runs `gh` and `git push` as calef. His classic `gh` token
 carries the scopes repo, workflow, admin:public_key, gist and read:org, so such a lane holds a
 credential that reaches his personal repositories and his SSH keys. Every pull request, comment and
 label it makes carries his name. The scheduled workflows run as the `nife-smelter` App.
 
 ## How a session becomes the App
 
-`helpers/smelter-token` signs a JSON Web Token (JWT) with the App's private key, finds the App's
-installation on `nifeos`, and exchanges the JWT for an installation token that lives an hour. It
-caches the token per scope (mode 0600, under `~/Library/Caches/nife-smelter/`) and remints it with
-ten minutes left. The key goes to `openssl` on a pipe and is never written to disk.
+`helpers/smelter-token` reads the App's private key from the PEM file named by
+`NIFE_SMELTER_KEY_FILE`, the only key source, and passes it to `openssl` on a pipe rather than on
+its argument list. It signs a JSON Web Token (JWT) with that key, finds the App's installation on
+`nifeos`, and exchanges the JWT for an installation token that lives an hour. It caches the token
+per scope in mode 0600 inside a mode 0700 directory under `NIFE_SMELTER_CACHE` when set, else
+`XDG_CACHE_HOME/nife-smelter` or `~/.cache/nife-smelter`, and remints it with ten minutes left.
 
 A session opts in by setting `NIFE_SMELTER=1`. Then `helpers/smelter-token env` prints environment
 variables for that session, as shell lines (`env --json` gives JSON). Without the opt-in it prints a
@@ -56,8 +60,8 @@ comment and changes nothing, whether or not the key is installed. The variables 
   `GH_TOKEN`, and refuses to run, rather than fall back to the stored login, when it has none. It is
   on PATH only in an opted-in session.
 - Through `GIT_CONFIG_COUNT` and its key and value pairs, they make the helper git's only credential
-  helper for `https://github.com`. Any configured before it is cleared, because the macOS system
-  git asks osxkeychain, which may hold a personal credential.
+  helper for `https://github.com`. The configuration clears any earlier helper, because a system
+  helper could answer with a stored personal credential.
 - The same way, they rewrite `nifeos` SSH remotes to HTTPS, so the SSH key is never offered to the
   organization. Remotes outside it are left alone.
 
@@ -103,15 +107,16 @@ set before this, so widening the App for sessions widens no workflow.
    belongs to one organization, so this reaches every `nifeos` repository as the monorepo splits,
    and nothing outside it.
 3. On the App's General page, Generate a private key. It is a second key, kept apart from the one in
-   the `automation` environment so either can be revoked alone. Store it in the login keychain,
-   base64 on one line (`security -w` prints a value containing newlines as hex), then delete the
-   download:
+   the `automation` environment so either can be revoked alone. Store the generated PEM as the
+   owner-only key file and point `NIFE_SMELTER_KEY_FILE` at it, then delete the download:
 
-       security add-generic-password -s nife-smelter -a private-key -T /usr/bin/security \
-         -w "$(base64 < ~/Downloads/nife-smelter.*.private-key.pem | tr -d '\n')"
+       mkdir -m 700 -p ~/.config/nife-smelter
+       install -m 600 ~/Downloads/nife-smelter.*.private-key.pem ~/.config/nife-smelter/private-key.pem
        rm ~/Downloads/nife-smelter.*.private-key.pem
+       export NIFE_SMELTER_KEY_FILE=~/.config/nife-smelter/private-key.pem
 
-   `-T /usr/bin/security` lets the helper read it without a prompt on every mint.
+   `NIFE_SMELTER_KEY_FILE` is the only key source: an unset variable or an unreadable file refuses
+   to mint.
 4. Check it from the repository: `helpers/smelter-token identity` prints `nife-smelter[bot]`. Then
    `NIFE_SMELTER_SCOPE=maintainer helpers/smelter-token token >/dev/null && echo ok` prints `ok`; an
    HTTP 422 there means step 1's Administration was not approved.
@@ -141,21 +146,22 @@ Checked against the tree and the `main` ruleset on 2026-10-07 (UTC):
 ## EXAMPLES
 
 ```sh
+export NIFE_SMELTER_KEY_FILE=~/.config/nife-smelter/private-key.pem
 helpers/smelter-token identity                       # nife-smelter[bot]
 helpers/smelter-token check                          # warns if opted in but not applied
 eval "$(NIFE_SMELTER=1 helpers/smelter-token env)"; gh pr list   # one opted-in command
 GH_TOKEN="$(helpers/smelter-token token)" gh api /repos/nifeos/nife --jq .full_name
 NIFE_SMELTER_SCOPE=maintainer gh api -X PATCH /repos/nifeos/nife -F allow_auto_merge=true
-helpers/smelter-token --selftest                      # no network, no keychain
+helpers/smelter-token --selftest                      # no network, never reads a real key
 ```
 
 ## BUGS
 
-- The two scopes are a guard against accident, not a boundary. Every session runs as calef's macOS
-  user, so a session can read the App key from the keychain and mint `maintainer` itself, and can
-  read calef's `gh` login and SSH key the same way. What changes is what a session uses by default
-  and what a leaked token reaches: the `nifeos` organization, for an hour. A boundary needs the key
-  out of the session's reach (another macOS user, or a sandbox that denies the keychain).
+- The two scopes are a guard against accident, not a boundary. Every session runs as the machine's
+  user, so it can read the App key file and mint `maintainer` itself, and can read calef's `gh`
+  login and SSH key the same way. What changes is what a session uses by default and what a leaked
+  token reaches: the `nifeos` organization, for an hour. A boundary needs the key out of the
+  session's reach (a separate user, or a sandbox that denies the file).
 - calef's classic `gh` token stays on the machine, as he ruled on 2026-10-07 (UTC), and stays
   within reach of any session (`gh auth token` works for whoever runs it as his user). This is
   the audit finding left open; confinement, the key and the token out of a session's reach, is
@@ -164,10 +170,8 @@ helpers/smelter-token --selftest                      # no network, no keychain
   Claude Code and opencode after a trial, a session is on the App only for commands that carry the
   `eval` prefix. A session that set `NIFE_SMELTER=1` and forgot the prefix acts as calef; `check`
   says so at `script/claim`, but nothing refuses it.
-- Deleting the key does not stop an opted-in session at once: the shim serves the cached token until
-  it expires, within the hour. The first section says how to make that immediate.
-- Step 3's command puts the base64 key on `security`'s argument list while it runs, visible to
-  `ps` for that moment.
+- Deleting the key file does not stop an opted-in session at once: the shim serves the cached token
+  until it expires, within the hour. The first section says how to make that immediate.
 - Nothing checks the App's granted permissions against the table above. A widening in the web UI
   is invisible here, as [automation-identity.md](automation-identity.md)'s BUGS already says of the
   workflows.
