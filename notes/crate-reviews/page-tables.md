@@ -103,14 +103,7 @@ BUGS says.
 
 ## Names
 
-Every name in the table is ratified (2026-11-20 UTC). Seven public constants in the crate still
-carry `Name: provisional, minted 2026-10-31 (UTC)`: `aarch64::THE_DESCRIPTOR_FIELDS_SHARE_NO_BIT`,
-`sv39::THE_PAGE_TABLE_ENTRY_FIELDS_SHARE_NO_BIT`, `sv39::THE_MEMORY_TYPE_BITS_SHARE_NO_BIT`,
-`x86_64::THE_ENTRY_FIELDS_SHARE_NO_BIT`, `x86_64::THE_VTD_ENTRY_FIELDS_SHARE_NO_BIT`,
-`x86_64::THE_AMD_VI_ENTRY_FIELDS_SHARE_NO_BIT` and
-`x86_64::THE_DEVICE_TABLE_ENTRY_FIELDS_SHARE_NO_BIT`. The public names minted after the ratification,
-`MapError::ReservedPage`, `PageFormat::LOW_HALF_MAPPING_END`, `PageSize::size_bytes`, `NextMapped`
-and `Mapper::next_mapped`, also read provisional.
+Every name in the table is ratified (2026-11-20 UTC). Release review [1335](../../design/roadmap/1335-page-tables-release-review.md) reopened `MapError`, renamed `Error` under decision 0329 rule 10, and `MapError::Misaligned`, split by rule 5. The rulings of 2026-12-27 (UTC) on [nifeos/record#1009](https://github.com/nifeos/record/issues/1009) to [nifeos/record#1016](https://github.com/nifeos/record/issues/1016) rule the doors, and the names round of 2026-12-30 (UTC) at [comment 8236952008](https://github.com/nifeos/record/pull/1090#issuecomment-8236952008) ratified every public name in [the names appendix](../../design/roadmap/1335-page-tables-release-review/provisional-names.md). Seven constants minted 2026-10-31 (UTC) became `pub(crate)` under D3, so they add no public name.
 
 | item | kind | status | note |
 |---|---|---|---|
@@ -128,9 +121,9 @@ and `Mapper::next_mapped`, also read provisional.
 | `aarch64::memory_attribute_indirection` | module | ratified | aliases `MAIR_EL1`, `MAIR`, `mair` and `memory attribute indirection register` |
 | `x86_64::page_attribute_table` | module | ratified | aliases `PAT`, `pat` and `page attribute table` |
 | `TranslationLookasideBufferFlush` | struct | ratified | the doc opens with the full name; aliases `TLB`, `TlbFlush` and `translation lookaside buffer` |
-| `Mapper`, `Half`, `MapError` and its variants, `Walk`, `WalkEnd`, `WalkStep`, `PageTable`, `PAGE_SIZE`, `ENTRIES` | | ratified as built | |
+| `Mapper`, `Half`, `Error` and its variants, `Walk`, `WalkEnd`, `WalkStep`, `PageTable`, `PAGE_SIZE`, `ENTRIES` | | ratified as built | |
 | `Mapper::unlink_table`, `walk`, `makes_writable_executable_pair`, `is_write_combining`, `write_combining`, `user_device_read_only` | | ratified as built | `script/names` lists them as crossing into the kernel and `system_tests` |
-| `MapError::WritableAndExecutable` | variant | ratified | stays in `MapError` |
+| `Error::WritableAndExecutable` | variant | ratified | stays in `Error` |
 
 No alias carries an old nife spelling except the variants' `x86_64` spellings, which are foreign terms
 of art, and `TlbFlush`, `mair` and `pat`, which are the abbreviations of the terms the new names
