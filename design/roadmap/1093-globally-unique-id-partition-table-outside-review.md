@@ -312,15 +312,15 @@ The checks are in [the appendix](1093-globally-unique-id-partition-table-outside
 
 ## Release review
 
-The release review of this crate under milestone [1129](../1129-crate-interfaces-best-in-class.md)
+The release review of this crate under milestone [1129](1129-crate-interfaces-best-in-class.md)
 (the combine review: each crate's interface against the best in its space) is
-[1340](1340-globally-unique-id-partition-table-release-review.md). It reads BUILT, its one-way
-doors D2, D6 and D8 are ruled, and P0-1 to P0-7 and P1-1 to P1-4 are Done in
+[1340](1340-globally-unique-id-partition-table-release-review.md). It reads BUILT: the architect
+ruled its one-way doors D2, D6 and D8, and
 [partsfoundry/globally_unique_id_partition_table#38](https://github.com/partsfoundry/globally_unique_id_partition_table/pull/38),
-merged at `partsfoundry/globally_unique_id_partition_table@1483b77dba937e3bdb92ea2b1af03326fe6981f0`.
-Its verdict is that the crate stays standalone, so condition 3 of
-[the first-publish appendix](1093-globally-unique-id-partition-table-outside-review/first-publish.md)
-is met.
+merged at `partsfoundry/globally_unique_id_partition_table@1483b77dba937e3bdb92ea2b1af03326fe6981f0`,
+built P0-1 to P0-7 and P1-1 to P1-4. Its verdict is that the crate stays standalone, so condition 3
+of [the first-publish appendix](1093-globally-unique-id-partition-table-outside-review/first-publish.md)
+reads met.
 
 ## First publish
 

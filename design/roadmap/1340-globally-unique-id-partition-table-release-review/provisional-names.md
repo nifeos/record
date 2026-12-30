@@ -4,13 +4,13 @@ An appendix to [the milestone](../1340-globally-unique-id-partition-table-releas
 lists the names the review replaces and adds.
 
 [The block](../1340-globally-unique-id-partition-table-release-review.md#names) says which names
-stand. The names round of 2026-12-27 (UTC) ratified the names D8 replaces and adds, and the
+stand. The names round of 2026-12-27 (UTC) ratified the names D8 replaces and adds. The
 rulings of 2026-12-28 (UTC) ratified the four D6 newtype names `LogicalBlockAddress`,
 `BlockSize`, `ByteOffset` and `ByteLength`, their `new` constructors and the four accessors
 `LogicalBlockAddress::get()`, `BlockSize::size_bytes()`, `ByteOffset::offset_bytes()` and
-`ByteLength::length_bytes()`. `SpanError::OffsetPastUsize` was dropped before the first release,
-replacing its earlier ratification. The names of the P2-3 addition below remain provisional for
-that later addition.
+`ByteLength::length_bytes()`. The ruling of 2026-12-28 (UTC) at comment 8137597422 dropped
+`SpanError::OffsetPastUsize` before the first release, replacing its earlier ratification. The
+names of the P2-3 addition below remain provisional for that later addition.
 
 D8 keeps `Span::buffer_size_bytes`, `Header::entry_size_bytes`, `Span::offset()` and the
 `transfer_size_bytes` parameter of `Span::covering` and `Span::buffer_size_bytes`. It renames

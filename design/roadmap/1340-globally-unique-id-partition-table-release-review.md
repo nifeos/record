@@ -62,7 +62,7 @@ Each line reads against `main` at `1483b77`.
 
 ## Open decisions
 
-None. D2, D6 and D8 are ruled, each with its ruling linked under [One-way doors](#one-way-doors).
+None. D2, D6 and D8 have rulings, each linked under [One-way doors](#one-way-doors).
 
 ## Goal
 
@@ -163,12 +163,12 @@ forces.
 - D3, the refusals of `Span` and `Entry` (P0-3). Ruled by §329 (one error convention for the
   library crates) rules 1 and 8: `Result` with an error enum, `#[non_exhaustive]`, one variant per
   cause, and one `SpanError` because `Span::covering` and `Span::buffer_size_bytes` share
-  `ZeroTransferSize`. The names `SpanError`, `EntryRangeError` and their variants are ratified
-  under D8 on 2026-12-27 (UTC).
+  `ZeroTransferSize`. D8 ratified the names `SpanError`, `EntryRangeError` and their variants on
+  2026-12-27 (UTC).
 - D4, the `Error` variants, their attributes and the splits (P0-4, P0-5). Ruled by §329 rules 4, 5,
   6 and 8: one variant per cause, named fields, `#[non_exhaustive]` on every named-field variant, a
   byte `offset` on each refusal that has one, and a separate error type where entry points share no
-  variant. The new type and variant names are ratified under D8 on 2026-12-27 (UTC).
+  variant. D8 ratified the new type and variant names on 2026-12-27 (UTC).
 - D5, the block-size refusal on the table methods (P0-6). Ruled by the documentation standard, "A
   close call takes the stricter option": refuse the mismatched block. "A break needs an architect"
   records that while a crate is unpublished, refusing mistaken input is a fix and not a break.
@@ -176,19 +176,18 @@ forces.
 - D7, the error chain (P1-4). Ruled by §329 rules 2, 3 and 10: `BackupMismatch` implements
   `core::error::Error` as `BackupMismatchError`, and `Error::source` returns the wrapped error that
   `Display` leaves out.
-- D8, the names (P0-7 and the names the findings add). Ruled by [the ruling of 2026-12-27 (UTC)](https://github.com/partsfoundry/globally_unique_id_partition_table/pull/38#issuecomment-8129460159): option A, keep `Span::buffer_size_bytes`, `Header::entry_size_bytes` and `Span::offset()`, rename `PartitionTable::block_size_bytes` and `create`'s parameter to `logical_block_size_bytes`, and take the replacements and new names in [the appendix](1340-globally-unique-id-partition-table-release-review/provisional-names.md). The names round of 2026-12-27 (UTC) at [comment 8127834251](https://github.com/partsfoundry/globally_unique_id_partition_table/pull/38#issuecomment-8127834251) ratified the names in the appendix; the ruling of 2026-12-28 (UTC) at [comment 8135368768](https://github.com/partsfoundry/globally_unique_id_partition_table/pull/38#issuecomment-8135368768) ratified the four D6 newtype names and their four accessors, and [comment 8137597422](https://github.com/partsfoundry/globally_unique_id_partition_table/pull/38#issuecomment-8137597422) ratified `new` and dropped `SpanError::OffsetPastUsize`.
+- D8, the names (P0-7 and the names the findings add). Ruled by [the ruling of 2026-12-27 (UTC)](https://github.com/partsfoundry/globally_unique_id_partition_table/pull/38#issuecomment-8129460159): option A, keep `Span::buffer_size_bytes`, `Header::entry_size_bytes` and `Span::offset()`, rename `PartitionTable::block_size_bytes` and `create`'s parameter to `logical_block_size_bytes`, and take the replacements and new names in [the appendix](1340-globally-unique-id-partition-table-release-review/provisional-names.md). The names round of 2026-12-27 (UTC) at [comment 8127834251](https://github.com/partsfoundry/globally_unique_id_partition_table/pull/38#issuecomment-8127834251) ratified the names in the appendix. The ruling of 2026-12-28 (UTC) at [comment 8135368768](https://github.com/partsfoundry/globally_unique_id_partition_table/pull/38#issuecomment-8135368768) ratified the four D6 newtype names and their four accessors, and [comment 8137597422](https://github.com/partsfoundry/globally_unique_id_partition_table/pull/38#issuecomment-8137597422) ratified `new` and dropped `SpanError::OffsetPastUsize`.
 
 ## Names
 
 The crate name of 2026-12-03 (UTC), the names the architect ratified on 2026-11-20 (UTC) and the
 ruling of 2026-12-26 (UTC) that named `MasterBootRecordError` stand. The names round of 2026-12-27
-(UTC) ratified the names D8 replaces and adds, and the rulings of 2026-12-28 (UTC) ratified the
-four D6 newtype names `LogicalBlockAddress`, `BlockSize`, `ByteOffset` and `ByteLength`, their
-four accessors `get()`, `size_bytes()`, `offset_bytes()` and `length_bytes()`, and `new` as their
-constructor name. `SpanError::OffsetPastUsize` was dropped before the first release, replacing its
-earlier ratification. Four constants of the P2-3 later addition remain provisional for that
-addition. [The appendix](1340-globally-unique-id-partition-table-release-review/provisional-names.md)
-lists the ratified names and those four.
+(UTC) ratified the names D8 replaces and adds. The rulings of 2026-12-28 (UTC) ratified the four
+D6 newtype names `LogicalBlockAddress`, `BlockSize`, `ByteOffset` and `ByteLength`, their four
+accessors `get()`, `size_bytes()`, `offset_bytes()` and `length_bytes()`, and `new` as their
+constructor name. [The appendix](1340-globally-unique-id-partition-table-release-review/provisional-names.md)
+lists the ratified names, the names D8 replaces, the dropped `SpanError::OffsetPastUsize` and the
+four P2-3 constants that remain provisional for that later addition.
 
 ## Evidence for the shared decisions
 
@@ -200,8 +199,8 @@ this crate's evidence for each shared decision of milestone 1129.
 - **Done.** P0-1 to P0-7, P1-1 to P1-4 and P2-2 under D6 option B, in
   [partsfoundry/globally_unique_id_partition_table#38](https://github.com/partsfoundry/globally_unique_id_partition_table/pull/38),
   merged at `partsfoundry/globally_unique_id_partition_table@1483b77dba937e3bdb92ea2b1af03326fe6981f0`;
-  D2, D6 and D8 are ruled and the names round ratified the names this review adds and the D6
-  names.
+  the architect ruled D2, D6 and D8, and the names round ratified the names this review adds and
+  the D6 names.
 - **Recorded.** P2-1, P2-3 and P2-4 do not hold 0.1.0, ruled provisionally 2026-12-30 (UTC); each
   may follow 0.1.0 as a two-way change.
 - **Recorded.** The P0 changes break the interface of a crate that nife pins by commit, so the
