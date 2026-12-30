@@ -52,7 +52,7 @@ Sorted by breaking changes in the last four weeks (2026W50 to 2026W53), then by 
 
 ## What broke in 2026W53
 
-Read at `ba7d614e6733` against the week before. Each line is one removed or changed public item, quoted as it stood that week; a crate rename is one line for the whole crate.
+Read at `2911d7b984fc` against the week before. Each line is one removed or changed public item, quoted as it stood that week; a crate rename is one line for the whole crate.
 
 Nothing.
 
@@ -62,12 +62,12 @@ Every package in `packages/`, 2026W29 to 2026W53, by the method of the contracts
 
 | package | commits | crossing | touching another | crossing, mass excluded | most often with |
 |---|---:|---:|---:|---:|---|
-| `kernel` | 3214 | 1946 (61%) | 1490 (46%) | 55% | `contracts` (363) |
-| `host-tools` | 1594 | 1056 (66%) | 875 (55%) | 59% | `kernel` (343) |
+| `kernel` | 3218 | 1950 (61%) | 1493 (46%) | 55% | `contracts` (363) |
+| `host-tools` | 1595 | 1056 (66%) | 875 (55%) | 59% | `kernel` (343) |
 | `contracts` | 1587 | 1165 (73%) | 1039 (65%) | 66% | `kernel` (363) |
-| `init` | 1266 | 1040 (82%) | 989 (78%) | 75% | `contracts` (299) |
-| `system-tests` | 1252 | 850 (68%) | 814 (65%) | 59% | `kernel` (351) |
-| `fixtures` | 872 | 753 (86%) | 709 (81%) | 78% | `kernel` (139) |
+| `init` | 1267 | 1041 (82%) | 990 (78%) | 76% | `contracts` (299) |
+| `system-tests` | 1258 | 853 (68%) | 817 (65%) | 59% | `kernel` (352) |
+| `fixtures` | 873 | 754 (86%) | 710 (81%) | 78% | `kernel` (140) |
 | `boot` | 390 | 292 (75%) | 263 (67%) | 62% | `host-tools` (84) |
 | `runtime` | 342 | 289 (85%) | 260 (76%) | 72% | `fixtures` (36) |
 | `redoxfs` | 331 | 280 (85%) | 255 (77%) | 65% | `fixtures` (42) |
@@ -84,7 +84,7 @@ Every package in `packages/`, 2026W29 to 2026W53, by the method of the contracts
 | `core-tools` | 124 | 118 (95%) | 117 (94%) | 85% | `init` (14) |
 | `filesystem` | 100 | 98 (98%) | 96 (96%) | 93% | `init` (13) |
 | `mdr` | 81 | 81 (100%) | 80 (99%) | 100% | `fixtures` (4) |
-| `time` | 79 | 78 (99%) | 77 (97%) | 96% | `init` (13) |
+| `time` | 80 | 79 (99%) | 78 (98%) | 97% | `init` (14) |
 | `disk-tools` | 73 | 73 (100%) | 73 (100%) | 100% | `core-tools` (9) |
 | `entropy` | 67 | 64 (96%) | 64 (96%) | 90% | `init` (15) |
 | `cryptography` | 61 | 55 (90%) | 52 (85%) | 82% | `fixtures` (21) |
