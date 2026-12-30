@@ -309,7 +309,7 @@ The checks are in [the appendix](1102-network-time-protocol-outside-review/done-
 
 ## First publish
 
-- [The first-publish appendix](1102-network-time-protocol-outside-review/first-publish.md) records the crate's four conditions and next step.
+- [The first-publish appendix](1102-network-time-protocol-outside-review/first-publish.md) records the crate's four conditions and next step; the soak judgment reads the pre-release tag `v0.1.0-pre.1`, at `88920d4`.
 
 ## Index row
 
