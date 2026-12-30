@@ -1,6 +1,8 @@
 ---
-status: PARTIAL
+status: BUILT
 raised: 2026-12-26
+built: 2026-12-30
+delivered_by: partsfoundry/page_frames#21, partsfoundry/page_frames#26
 milestone_dependencies: 1129, 1103
 decision_dependencies: 329
 machine_requirements: none
@@ -26,14 +28,14 @@ The verdict of the combine question is that the crate stays standalone. No compa
 - P0-3, the contiguous allocations fold refusals into `None`: Done, partsfoundry/page_frames@c96c9fd459b65b5af3e49ca969e3cd09891b6628 (partsfoundry/page_frames#21).
 - P1-1, three public names await a names round: Done, partsfoundry/page_frames@c96c9fd459b65b5af3e49ca969e3cd09891b6628 (partsfoundry/page_frames#21).
 - P1-2, the value types lack traits: Done, partsfoundry/page_frames@c96c9fd459b65b5af3e49ca969e3cd09891b6628 (partsfoundry/page_frames#21).
-- P1-3, the crate page and public items lack examples: Open.
-- P1-4, a span past `2^64` breaks the top frame: Open.
-- P1-5, the package ships repository files: Open.
-- P2-1, a 0.x dependency appears in every signature: Open.
-- P2-2, allocation takes no placement or upper bound: Open.
-- P2-3, no iterator over free frames or runs: Open.
-- P2-4, contiguous allocation scans from frame 0 each call: Open.
-- P2-5, the proof surface has gaps: Open.
+- P1-3, the crate page and public items lack examples: Done, partsfoundry/page_frames@5a37bacdc383427db81fad04dd6af88111a97509 (partsfoundry/page_frames#26).
+- P1-4, a span past `2^64` breaks the top frame: Done, partsfoundry/page_frames@5a37bacdc383427db81fad04dd6af88111a97509 (partsfoundry/page_frames#26).
+- P1-5, the package ships repository files: Done, partsfoundry/page_frames@5a37bacdc383427db81fad04dd6af88111a97509 (partsfoundry/page_frames#26).
+- P2-1, a 0.x dependency appears in every signature: Will not fix: ruled 2026-12-30 ([provisional](https://github.com/nifeos/record/pull/1081#issuecomment-8215049390)); condition 3 of [the 1.0.0 rule](../../notes/first-publish.md#from-0x-to-100) holds it for the 1.0 release.
+- P2-2, allocation takes no placement or upper bound: Will not fix: ruled 2026-12-30 ([provisional](https://github.com/nifeos/record/pull/1081#issuecomment-8215049390)); it may follow 0.1.0 as a two-way addition.
+- P2-3, no iterator over free frames or runs: Will not fix: ruled 2026-12-30 ([provisional](https://github.com/nifeos/record/pull/1081#issuecomment-8215049390)); it may follow 0.1.0 as a two-way addition.
+- P2-4, contiguous allocation scans from frame 0 each call: Will not fix: ruled 2026-12-30 ([provisional](https://github.com/nifeos/record/pull/1081#issuecomment-8215049390)); it may follow 0.1.0 as a two-way fix.
+- P2-5, the proof surface has gaps: Will not fix: ruled 2026-12-30 ([provisional](https://github.com/nifeos/record/pull/1081#issuecomment-8215049390)); it may follow 0.1.0 as a two-way addition.
 
 ## Open decisions
 
@@ -158,11 +160,10 @@ The names that the 2026-11-20 (UTC) ruling ratified stand, except one parameter.
 
 ## Follow-on
 
-- **Outstanding.** P1-3 to P1-5, still unbuilt in the crate's main at partsfoundry/page_frames#21, checked on 2026-12-27 (UTC).
-- **Done.** P0-1 to P0-3, P1-1 and P1-2, and the rulings for D1 to D4, in partsfoundry/page_frames#21, merged at `partsfoundry/page_frames@c96c9fd459b65b5af3e49ca969e3cd09891b6628`.
+- **Done.** P0-1 to P0-3 and P1-1 to P1-5 in partsfoundry/page_frames#21 merged at `partsfoundry/page_frames@c96c9fd459b65b5af3e49ca969e3cd09891b6628` and partsfoundry/page_frames#26 merged at `partsfoundry/page_frames@5a37bacdc383427db81fad04dd6af88111a97509`, and the rulings for D1 to D4.
 - **Recorded.** The P0 changes broke the interface of a crate that nife pins, so the pull request that made them in `partsfoundry/page_frames` carried the `needs-architect` label, under [the documentation standard](../tenets/documentation-standard.md#a-break-needs-an-architect).
-- **Recorded.** P2-1 to P2-5 may follow 0.1.0 as two-way fixes and additions.
-- **Recorded.** The first-publish appendix [1103](1103-page-frames-outside-review/first-publish.md) records condition 2 met, condition 3 open with this block as its source, and condition 4's item 5c open on the block's open interface findings.
+- **Recorded.** P2-1 to P2-5 are ruled Will not fix for 0.1.0 provisionally and may follow 0.1.0 as two-way fixes and additions.
+- **Recorded.** The first-publish appendix [1103](1103-page-frames-outside-review/first-publish.md) records condition 2 met, condition 3 met with this block as its source, and condition 4 met, its item 5c having no proposed break.
 
 ## Done when
 
@@ -177,4 +178,4 @@ The review closes once its P0 and P1 items read Done or Will not fix and `script
 
 ## Index row
 
-The release review of `page_frames` against `buddy_system_allocator` 0.13.0, `customizable-buddy` 0.0.4, `bitmap-allocator` 0.4.6, `free-list` 0.3.4, `frame-alloc` 0.1.0, `osdk-frame-allocator` 0.19.0, `x86_64` 0.15.5, `bootloader_api` 0.11.17 and `buddy-alloc` 0.6.0. It finds that the crate stays standalone: it borrows its bitmap, carries typed physical frames, has no `unsafe` and proves its invariants with Kani. Three P0 items and five P1 items come before 0.1.0: P0-1 to P0-3, P1-1 and P1-2 are done, and P1-3 to P1-5 remain open. Five P2 items may follow, and D1 to D4 are ruled.
+The release review of `page_frames` against `buddy_system_allocator` 0.13.0, `customizable-buddy` 0.0.4, `bitmap-allocator` 0.4.6, `free-list` 0.3.4, `frame-alloc` 0.1.0, `osdk-frame-allocator` 0.19.0, `x86_64` 0.15.5, `bootloader_api` 0.11.17 and `buddy-alloc` 0.6.0. It finds that the crate stays standalone: it borrows its bitmap, carries typed physical frames, has no `unsafe` and proves its invariants with Kani. Three P0 items and five P1 items come before 0.1.0, and P0-1 to P0-3 and P1-1 to P1-5 are done. Five P2 items may follow, and D1 to D4 are ruled.
