@@ -39,13 +39,13 @@ these formats, so no fold has a subject.
 
 ## Finding status
 
-- P0-1, `MapError` is exhaustive: Open.
-- P0-2, `MapError` does not follow rule 10 of §329: Open.
+- P0-1, `MapError` is exhaustive: Done, [partsfoundry/page_tables#60](https://github.com/partsfoundry/page_tables/pull/60).
+- P0-2, `MapError` does not follow rule 10 of §329: Done, [partsfoundry/page_tables#60](https://github.com/partsfoundry/page_tables/pull/60).
 - P0-3, seven compile-time check constants are public: Open.
 - P0-4, `DirectMemoryAccessRegion`, `WalkStep` and `PageTable` expose public fields: Open.
-- P0-5, `MapError::WrongHalf` folds three causes and caps the IOMMU range: Open.
-- P0-6, the encoders silently mask a physical address outside the format's field: Open.
-- P0-7, the AMD-Vi device-table constructors answer `Option` for a refusal: Open.
+- P0-5, `MapError::WrongHalf` folds three causes and caps the IOMMU range: Done, [partsfoundry/page_tables#60](https://github.com/partsfoundry/page_tables/pull/60).
+- P0-6, the encoders silently mask a physical address outside the format's field: Done, [partsfoundry/page_tables#60](https://github.com/partsfoundry/page_tables/pull/60).
+- P0-7, the AMD-Vi device-table constructors answer `Option` for a refusal: Done, [partsfoundry/page_tables#60](https://github.com/partsfoundry/page_tables/pull/60).
 - P0-8, a safe `PageFormat` implementation can break memory safety: Open.
 - P1-1, common traits are missing: Open.
 - P1-2, the crate page and most public items have no example: Open.
