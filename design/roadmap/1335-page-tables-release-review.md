@@ -1,6 +1,8 @@
 ---
-status: PARTIAL
+status: BUILT
 raised: 2026-12-26
+built: 2026-12-30
+delivered_by: partsfoundry/page_tables#54, partsfoundry/page_tables#60, partsfoundry/page_tables#61
 milestone_dependencies: 1129, 1104
 decision_dependencies: 329
 machine_requirements: none
@@ -41,23 +43,24 @@ these formats, so no fold has a subject.
 
 - P0-1, `MapError` is exhaustive: Done, [partsfoundry/page_tables#60](https://github.com/partsfoundry/page_tables/pull/60).
 - P0-2, `MapError` does not follow rule 10 of §329: Done, [partsfoundry/page_tables#60](https://github.com/partsfoundry/page_tables/pull/60).
-- P0-3, seven compile-time check constants are public: Open.
-- P0-4, `DirectMemoryAccessRegion`, `WalkStep` and `PageTable` expose public fields: Open.
+- P0-3, seven compile-time check constants are public: Done, [partsfoundry/page_tables#54](https://github.com/partsfoundry/page_tables/pull/54).
+- P0-4, `DirectMemoryAccessRegion`, `WalkStep` and `PageTable` expose public fields: Done, [partsfoundry/page_tables#54](https://github.com/partsfoundry/page_tables/pull/54).
 - P0-5, `MapError::WrongHalf` folds three causes and caps the IOMMU range: Done, [partsfoundry/page_tables#60](https://github.com/partsfoundry/page_tables/pull/60).
 - P0-6, the encoders silently mask a physical address outside the format's field: Done, [partsfoundry/page_tables#60](https://github.com/partsfoundry/page_tables/pull/60).
 - P0-7, the AMD-Vi device-table constructors answer `Option` for a refusal: Done, [partsfoundry/page_tables#60](https://github.com/partsfoundry/page_tables/pull/60).
-- P0-8, a safe `PageFormat` implementation can break memory safety: Open.
-- P1-1, common traits are missing: Open.
-- P1-2, the crate page and most public items have no example: Open.
-- P1-3, no fallible function has an `# Errors` section: Open.
-- P1-4, the package ships the repository's own files: Open.
-- P2-1, types from `memory_address_kinds` 0.1.0-pre.1 appear in signatures: Open.
-- P2-2, no Kani harness names `Sv39Mae` or the AMD-Vi leaf and directory entries: Open.
+- P0-8, a safe `PageFormat` implementation can break memory safety: Done, [partsfoundry/page_tables#54](https://github.com/partsfoundry/page_tables/pull/54).
+- P1-1, common traits are missing: Done, [partsfoundry/page_tables#54](https://github.com/partsfoundry/page_tables/pull/54) and [partsfoundry/page_tables#60](https://github.com/partsfoundry/page_tables/pull/60).
+- P1-2, the crate page and most public items have no example: Done, [partsfoundry/page_tables#61](https://github.com/partsfoundry/page_tables/pull/61).
+- P1-3, no fallible function has an `# Errors` section: Done, [partsfoundry/page_tables#61](https://github.com/partsfoundry/page_tables/pull/61).
+- P1-4, the package ships the repository's own files: Done, [partsfoundry/page_tables#54](https://github.com/partsfoundry/page_tables/pull/54).
+- P2-1, types from `memory_address_kinds` 0.1.0-pre.1 appear in signatures: Will not fix: ruled 2026-12-30 ([provisional](https://github.com/nifeos/record/pull/1090#issuecomment-8232014006)); condition 3 of [the 1.0.0 rule](../../notes/first-publish.md#from-0x-to-100) holds it for the 1.0 release.
+- P2-2, no Kani harness names `Sv39Mae` or the AMD-Vi leaf and directory entries: Will not fix: ruled 2026-12-30 ([provisional](https://github.com/nifeos/record/pull/1090#issuecomment-8232014006)); it may follow 0.1.0 as a two-way addition.
 
 ## Open decisions
 
-None. §329 settles D1 and D7, and the architect ruled D2 to D6, D8 and D9 on 2026-12-27 (UTC); [the
-door list](#one-way-doors) records each. A names round follows.
+None. §329 settles D1 and D7, and the architect ruled D2 to D6, D8 and D9 on 2026-12-27 (UTC). The
+names round of 2026-12-30 (UTC) at [comment 8236952008](https://github.com/nifeos/record/pull/1090#issuecomment-8236952008)
+ratified the names the appendix lists; [the door list](#one-way-doors) records each ruling.
 
 ## Goal
 
@@ -237,14 +240,16 @@ Not run. [Axis 9](1335-page-tables-release-review/what-was-checked.md#the-compar
 - D4, the public fields (P0-4). Ruled 2026-12-27 (UTC) on
   [nifeos/record#1010](https://github.com/nifeos/record/issues/1010): option A, private fields with
   const accessors on all three structs, a constructor
-  `DirectMemoryAccessRegion::new(base, size, writable)`, and private `PageTable::entries` with
-  `entries(&self) -> &[u64; ENTRIES]`.
+  `DirectMemoryAccessRegion::new(base, size_bytes, is_writable)`, and private `PageTable::entries`
+  with `entries(&self) -> &[u64; ENTRIES]`. The names round of 2026-12-30 (UTC) replaced the
+  spellings `size` and `writable`.
 - D5, the `WrongHalf` causes and the IOMMU ceiling (P0-5). §329 rule 5 decides the splits of
   `WrongHalf`, `Misaligned`, `BadRegion` and `AlreadyMapped`. Confirmed 2026-12-27 (UTC) on
   [nifeos/record#1016](https://github.com/nifeos/record/issues/1016): `Misaligned` ends and each
   cause gets its own variant. Ruled 2026-12-27 (UTC) on
   [nifeos/record#1011](https://github.com/nifeos/record/issues/1011): option A, `SPLIT_SHIFT` 48
-  for `Vtd` and `AmdVi` and `LOW_HALF_MAPPING_END` `1 << 48`.
+  for `Vtd` and `AmdVi` and `LOW_HALF_MAPPING_END_VIRTUAL_ADDRESS` `1 << 48`. The names round of
+  2026-12-30 (UTC) replaced the spelling `LOW_HALF_MAPPING_END`.
 - D6, the physical address width (P0-6). §329 rule 1 decides that a too-wide address is refused.
   Ruled 2026-12-27 (UTC) on [nifeos/record#1012](https://github.com/nifeos/record/issues/1012):
   option A, `PageFormat` exposes `PHYSICAL_ADDRESS_MASK`.
@@ -263,11 +268,13 @@ Not run. [Axis 9](1335-page-tables-release-review/what-was-checked.md#the-compar
 The names ratified as built on 2026-11-20 (UTC) stand, except `MapError`, renamed `Error` under rule
 10 of §329 as confirmed on 2026-12-27 (UTC) (D2), and `MapError::Misaligned`, which rule 5 splits as
 confirmed on 2026-12-27 (UTC) (D5). The seven compile-time check constants become crate-private
-under D3, so they add no public name. The public names added after the ratification are provisional
-and wait for a names round: `MapError::ReservedPage`, `PageFormat::LOW_HALF_MAPPING_END`,
-`PageSize::size_bytes`, `NextMapped`, `Mapper::next_mapped` and `VirtualAddressKind` with its methods
-`new` and `get`. [The appendix](1335-page-tables-release-review/provisional-names.md) lists them and
-the names the changes add.
+under D3, so they add no public name. The names round of 2026-12-30 (UTC) at
+[comment 8236952008](https://github.com/nifeos/record/pull/1090#issuecomment-8236952008) ratified the
+provisional public names and the names the findings add, with two changes:
+`DirectMemoryAccessRegion::size` becomes `size_bytes` and `PageFormat::LOW_HALF_MAPPING_END` becomes
+`LOW_HALF_MAPPING_END_VIRTUAL_ADDRESS`. It kept `DirectMemoryAccessRegion::is_writable` as the crate
+spells it under `design/naming.md` (D4's ruling wrote `writable`). [The
+appendix](1335-page-tables-release-review/provisional-names.md) lists the ratified names.
 
 ## Evidence for the shared decisions
 
@@ -276,23 +283,28 @@ each shared decision of milestone 1129.
 
 ## Follow-on
 
-- **Outstanding.** The eight P0 and four P1 findings, which
-  [partsfoundry/page_tables#53](https://github.com/partsfoundry/page_tables/issues/53) builds before
-  the first publish.
-- **Outstanding.** The names round that ratifies the provisional public names and the names D4 to
-  D6 add.
+- **Done.** P0-1 to P0-8 and P1-1 to P1-4, built by
+  [partsfoundry/page_tables#54](https://github.com/partsfoundry/page_tables/pull/54),
+  [partsfoundry/page_tables#60](https://github.com/partsfoundry/page_tables/pull/60) and
+  [partsfoundry/page_tables#61](https://github.com/partsfoundry/page_tables/pull/61);
+  [partsfoundry/page_tables#53](https://github.com/partsfoundry/page_tables/issues/53) closed on
+  the last merge. The names round of 2026-12-30 (UTC) at
+  [comment 8236952008](https://github.com/nifeos/record/pull/1090#issuecomment-8236952008) ratified
+  the names this review lists as provisional and the names its findings add.
 - **Recorded.** The rulings of 2026-12-27 (UTC) on D2 to D6, D8 and D9, confirmed on
   [nifeos/record#1009](https://github.com/nifeos/record/issues/1009) to
-  [nifeos/record#1016](https://github.com/nifeos/record/issues/1016).
+  [nifeos/record#1016](https://github.com/nifeos/record/issues/1016), and the ruling of
+  2026-12-30 (UTC) at
+  [partsfoundry/page_tables#60](https://github.com/partsfoundry/page_tables/pull/60#issuecomment-8211044099)
+  on `WalkEnd::NotCanonical` and the device-table constructors' `Result` return.
 - **Recorded.** The limits the crate's README `BUGS` names: no permission change on a live mapping,
   no `unmap_block`, no range walk and no reclamation of an emptied table. It also names the public
   raw table words, the Sv39 and IOMMU limits, and the five host-test patches replayed by hand.
-- **Recorded.** P2-1, the dependency on `memory_address_kinds` 0.1.0-pre.1, which waits on that
-  crate's first release; and P2-2, the missing Kani harnesses for `Sv39Mae` and the AMD-Vi leaf and
-  directory entries.
+- **Recorded.** P2-1 and P2-2 are Will not fix for 0.1.0, ruled provisionally 2026-12-30 (UTC) at
+  [comment 8232014006](https://github.com/nifeos/record/pull/1090#issuecomment-8232014006): P2-1
+  waits on `memory_address_kinds` 1.0, and P2-2 may follow 0.1.0 as a two-way addition.
 - **Recorded.** The first release of `page_tables` 0.1.0, which
-  [partsfoundry/page_tables#38](https://github.com/partsfoundry/page_tables/issues/38) and
-  [partsfoundry/page_tables#39](https://github.com/partsfoundry/page_tables/issues/39) hold.
+  [partsfoundry/page_tables#59](https://github.com/partsfoundry/page_tables/issues/59) holds.
 
 ## Done when
 
@@ -313,10 +325,6 @@ the names round has ratified its new names, and `script/review-status` lists BUI
 The release review of `page_tables` against `x86_64` 0.15.5, `aarch64-paging` 0.12.3,
 `page_table_entry` 0.6.2 and `page_table_multiarch` 0.6.2, with `memory_address_kinds`, `moho_abi`
 and `embedded-hal` in the table and Linux v6.12 and BSD `pmap(9)` reused from 1104. It finds that
-the crate stays standalone. Eight P0 findings block 0.1.0. `MapError` is exhaustive and named
-against rule 10, `WrongHalf` folds three causes and caps the IOMMU range, and two device-table
-constructors answer `Option` for a refusal. A safe `PageFormat`
-implementation can break memory safety. Seven compile-time check constants are public, three
-public structs expose fields, and the encoders silently mask a too-wide address. Four P1 and two P2
-items follow. §329 settles D1 and D7; the architect ruled D2 to D6, D8 and D9 on 2026-12-27 (UTC),
-and the block reads PARTIAL.
+the crate stays standalone. Eight P0 items and four P1 items came before 0.1.0, and two P2 items
+follow it. §329 settles D1 and D7; the architect ruled D2 to D6, D8 and D9 on 2026-12-27 (UTC),
+the names round of 2026-12-30 (UTC) ratified the names, and the block reads BUILT.

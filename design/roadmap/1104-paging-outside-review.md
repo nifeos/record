@@ -293,6 +293,17 @@ The checks are in [the appendix](1104-paging-outside-review/done-when.md).
 - **Done.** The move landed in `nifeos/nife#5054`: items 1, 3, 4, 9 and 11 are in
   `partsfoundry/page_tables`, and its README's BUGS section carries the lines of items 15 and 18.
 
+## Release review
+
+The release review of this crate under milestone [1129](1129-crate-interfaces-best-in-class.md)
+(the combine review: each crate's interface against the best in its space) is
+[1335](1335-page-tables-release-review.md). It reads BUILT: the architect ruled its one-way doors
+D1 to D9, and [partsfoundry/page_tables#54](https://github.com/partsfoundry/page_tables/pull/54),
+[partsfoundry/page_tables#60](https://github.com/partsfoundry/page_tables/pull/60) and
+[partsfoundry/page_tables#61](https://github.com/partsfoundry/page_tables/pull/61) built P0-1 to
+P0-8 and P1-1 to P1-4. The review finds that the crate stays standalone, and condition 3 of
+[the first-publish appendix](1104-paging-outside-review/first-publish.md) reads met.
+
 ## First publish
 
 - [The first-publish appendix](1104-paging-outside-review/first-publish.md) records the crate's four conditions and next step; the soak judgment reads the pre-release tag `v0.1.0-pre.1`, at `6832f25`.
