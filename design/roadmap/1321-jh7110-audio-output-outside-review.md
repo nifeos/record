@@ -176,7 +176,7 @@ house reason for the stricter choice on a close call.
 ## First publish
 
 Each condition of [the publishing rule](../../notes/first-publish.md), met or open, with its source:
-[the first-publish appendix](1321-jh7110-audio-output-outside-review/first-publish.md).
+[the first-publish appendix](1321-jh7110-audio-output-outside-review/first-publish.md). The soak judgment reads the pre-release tag `v0.1.0-pre.3`, at `3cea3ae`.
 
 ## Index row
 
