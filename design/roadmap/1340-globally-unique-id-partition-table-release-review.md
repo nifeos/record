@@ -1,6 +1,8 @@
 ---
-status: PARTIAL
+status: BUILT
 raised: 2026-12-27
+built: 2026-12-30
+delivered_by: partsfoundry/globally_unique_id_partition_table#38
 milestone_dependencies: 1129, 1093
 decision_dependencies: 329
 machine_requirements: none
@@ -40,28 +42,27 @@ repository. [The prior art](#prior-art) gives the differences.
 
 ## Finding status
 
-Each line reads against `main` at `dcf6916`.
+Each line reads against `main` at `1483b77`.
 
-- P0-1, `Header` and `Entry` expose decoded fields: Open.
-- P0-2, `Span` exposes public fields: Open.
-- P0-3, fallible value queries answer `Option`: Open.
-- P0-4, `Error` folds distinct causes into one variant: Open.
-- P0-5, named-field variants of `Error` are exhaustive: Open.
-- P0-6, table writes and checks accept a block of another size: Open.
-- P0-7, public names wait on the names round under the units rule: Open.
-- P1-1, the value types derive no `Hash`: Open.
-- P1-2, the documentation lacks examples and `# Errors` sections: Open.
-- P1-3, the package ships repository files and names no documentation URL: Open.
-- P1-4, the wrapped errors are not chained: Open.
-- P2-1, no public item is `#[must_use]`: Open.
-- P2-2, block addresses and block sizes are bare values: Open.
-- P2-3, four named GUID types have no public constant: Open.
-- P2-4, a type of another 0.x crate appears in the interface: Open.
+- P0-1, `Header` and `Entry` expose decoded fields: Done, partsfoundry/globally_unique_id_partition_table@1483b77dba937e3bdb92ea2b1af03326fe6981f0 (partsfoundry/globally_unique_id_partition_table#38).
+- P0-2, `Span` exposes public fields: Done, partsfoundry/globally_unique_id_partition_table@1483b77dba937e3bdb92ea2b1af03326fe6981f0 (partsfoundry/globally_unique_id_partition_table#38).
+- P0-3, fallible value queries answer `Option`: Done, partsfoundry/globally_unique_id_partition_table@1483b77dba937e3bdb92ea2b1af03326fe6981f0 (partsfoundry/globally_unique_id_partition_table#38).
+- P0-4, `Error` folds distinct causes into one variant: Done, partsfoundry/globally_unique_id_partition_table@1483b77dba937e3bdb92ea2b1af03326fe6981f0 (partsfoundry/globally_unique_id_partition_table#38).
+- P0-5, named-field variants of `Error` are exhaustive: Done, partsfoundry/globally_unique_id_partition_table@1483b77dba937e3bdb92ea2b1af03326fe6981f0 (partsfoundry/globally_unique_id_partition_table#38).
+- P0-6, table writes and checks accept a block of another size: Done, partsfoundry/globally_unique_id_partition_table@1483b77dba937e3bdb92ea2b1af03326fe6981f0 (partsfoundry/globally_unique_id_partition_table#38).
+- P0-7, public names wait on the names round under the units rule: Done, partsfoundry/globally_unique_id_partition_table@1483b77dba937e3bdb92ea2b1af03326fe6981f0 (partsfoundry/globally_unique_id_partition_table#38).
+- P1-1, the value types derive no `Hash`: Done, partsfoundry/globally_unique_id_partition_table@1483b77dba937e3bdb92ea2b1af03326fe6981f0 (partsfoundry/globally_unique_id_partition_table#38).
+- P1-2, the documentation lacks examples and `# Errors` sections: Done, partsfoundry/globally_unique_id_partition_table@1483b77dba937e3bdb92ea2b1af03326fe6981f0 (partsfoundry/globally_unique_id_partition_table#38).
+- P1-3, the package ships repository files and names no documentation URL: Done, partsfoundry/globally_unique_id_partition_table@1483b77dba937e3bdb92ea2b1af03326fe6981f0 (partsfoundry/globally_unique_id_partition_table#38).
+- P1-4, the wrapped errors are not chained: Done, partsfoundry/globally_unique_id_partition_table@1483b77dba937e3bdb92ea2b1af03326fe6981f0 (partsfoundry/globally_unique_id_partition_table#38).
+- P2-2, block addresses and block sizes are bare values: Done under D6 option B, partsfoundry/globally_unique_id_partition_table@1483b77dba937e3bdb92ea2b1af03326fe6981f0 (partsfoundry/globally_unique_id_partition_table#38).
+- P2-1, no public item is `#[must_use]`: Will not fix for 0.1.0, ruled provisionally 2026-12-30 (UTC): it may follow 0.1.0 as a two-way change.
+- P2-3, four named GUID types have no public constant: Will not fix for 0.1.0, ruled provisionally 2026-12-30 (UTC): it may follow 0.1.0 as a two-way change.
+- P2-4, a type of another 0.x crate appears in the interface: Will not fix for 0.1.0, ruled provisionally 2026-12-30 (UTC): it may follow 0.1.0 as a two-way change.
 
 ## Open decisions
 
-D1, D3, D4, D5 and D7 follow standing rules and record their rulings below. D2, D6 and D8 are
-open, each with its recommendation under [One-way doors](#one-way-doors).
+None. D2, D6 and D8 have rulings, each linked under [One-way doors](#one-way-doors).
 
 ## Goal
 
@@ -158,48 +159,35 @@ forces.
 - D1, the `Header` and `Entry` fields (P0-1). Ruled by the documentation standard, "Decoded input
   has accessors, not public fields": D5 of [1211](1211-pci-configuration-space-release-review.md)
   and D3 of [1210](1210-static-elf-release-review.md).
-- D2, the `Span` fields (P0-2). Open. Recommend A, private fields with const accessors
-  `first_block()`, `blocks()` and `offset()`. B keeps the public fields.
+- D2, the `Span` fields (P0-2). Ruled by [the ruling of 2026-12-27 (UTC)](https://github.com/partsfoundry/globally_unique_id_partition_table/pull/38#issuecomment-8129460159): option A, private fields with const accessors `first_block()`, `blocks()` and `offset()`. B keeps the public fields.
 - D3, the refusals of `Span` and `Entry` (P0-3). Ruled by §329 (one error convention for the
   library crates) rules 1 and 8: `Result` with an error enum, `#[non_exhaustive]`, one variant per
   cause, and one `SpanError` because `Span::covering` and `Span::buffer_size_bytes` share
-  `ZeroTransferSize`. The names `SpanError`, `EntryRangeError` and their variants are provisional
-  for D8.
+  `ZeroTransferSize`. D8 ratified the names `SpanError`, `EntryRangeError` and their variants on
+  2026-12-27 (UTC).
 - D4, the `Error` variants, their attributes and the splits (P0-4, P0-5). Ruled by §329 rules 4, 5,
   6 and 8: one variant per cause, named fields, `#[non_exhaustive]` on every named-field variant, a
   byte `offset` on each refusal that has one, and a separate error type where entry points share no
-  variant. The new type and variant names are provisional for D8.
+  variant. D8 ratified the new type and variant names on 2026-12-27 (UTC).
 - D5, the block-size refusal on the table methods (P0-6). Ruled by the documentation standard, "A
   close call takes the stricter option": refuse the mismatched block. "A break needs an architect"
   records that while a crate is unpublished, refusing mistaken input is a fix and not a break.
-- D6, typed block addresses and block sizes (P2-2). Open. Recommend A, keep bare `u64` block
-  addresses and `usize` block sizes for 0.1.0, record the reason in the crate's `BUGS` section, and
-  revisit at 1.0. B adds a `LogicalBlockAddress` newtype and a `BlockSize` newtype before 0.1.0,
-  as `gpt_disk_types` does.
+- D6, typed block addresses and block sizes (P2-2). Ruled by [the ruling of 2026-12-27 (UTC)](https://github.com/partsfoundry/globally_unique_id_partition_table/pull/38#issuecomment-8129460159) and [its confirmation](https://github.com/partsfoundry/globally_unique_id_partition_table/pull/38#issuecomment-8130440219): option B, add `LogicalBlockAddress` and `BlockSize` newtypes before 0.1.0, changing every field, constructor and table method that takes one. The ruling of 2026-12-28 (UTC) at [comment 8135368768](https://github.com/partsfoundry/globally_unique_id_partition_table/pull/38#issuecomment-8135368768) adds `ByteOffset` and `ByteLength` for the adjacent values in `Span::covering`, ratifies all four type names, and names their accessors `LogicalBlockAddress::get()`, `BlockSize::size_bytes()`, `ByteOffset::offset_bytes()` and `ByteLength::length_bytes()`. The ruling at [comment 8137597422](https://github.com/partsfoundry/globally_unique_id_partition_table/pull/38#issuecomment-8137597422) ratifies `new` as the constructor name of the four newtypes. A keeps the bare values for 0.1.0, records the reason in the crate's `BUGS` section, and revisits at 1.0.
 - D7, the error chain (P1-4). Ruled by §329 rules 2, 3 and 10: `BackupMismatch` implements
   `core::error::Error` as `BackupMismatchError`, and `Error::source` returns the wrapped error that
   `Display` leaves out.
-- D8, the names (P0-7 and the names the findings add). Open. Names wait on the names round under
-  P0-7. Recommend keeping `Span::buffer_size_bytes`, `Header::entry_size_bytes` and
-  `Span::offset()`, renaming `PartitionTable::block_size_bytes` and `create`'s parameter to
-  `logical_block_size_bytes`, and replacing the ratified names P0-7 lists as
-  [the appendix](1340-globally-unique-id-partition-table-release-review/provisional-names.md)
-  recommends. Ratify the names of P0-7 and the names the findings add at the names round. B
-  renames any the architect refuses.
+- D8, the names (P0-7 and the names the findings add). Ruled by [the ruling of 2026-12-27 (UTC)](https://github.com/partsfoundry/globally_unique_id_partition_table/pull/38#issuecomment-8129460159): option A, keep `Span::buffer_size_bytes`, `Header::entry_size_bytes` and `Span::offset()`, rename `PartitionTable::block_size_bytes` and `create`'s parameter to `logical_block_size_bytes`, and take the replacements and new names in [the appendix](1340-globally-unique-id-partition-table-release-review/provisional-names.md). The names round of 2026-12-27 (UTC) at [comment 8127834251](https://github.com/partsfoundry/globally_unique_id_partition_table/pull/38#issuecomment-8127834251) ratified the names in the appendix. The ruling of 2026-12-28 (UTC) at [comment 8135368768](https://github.com/partsfoundry/globally_unique_id_partition_table/pull/38#issuecomment-8135368768) ratified the four D6 newtype names and their four accessors, and [comment 8137597422](https://github.com/partsfoundry/globally_unique_id_partition_table/pull/38#issuecomment-8137597422) ratified `new` and dropped `SpanError::OffsetPastUsize`.
 
 ## Names
 
 The crate name of 2026-12-03 (UTC), the names the architect ratified on 2026-11-20 (UTC) and the
-ruling of 2026-12-26 (UTC) that named `MasterBootRecordError` stand. Public names wait on the
-names round under P0-7. Three are names the crate changed on 2026-12-09 (UTC):
-`Span::buffer_size_bytes`, `Header::entry_size_bytes`, and `PartitionTable::block_size_bytes`,
-with `create`'s parameter of the same name. The last breaks the logical-block rule, and D8
-recommends `logical_block_size_bytes` for both. The others are ratified names that predate the
-units rule or follow the renamed entry size, and D8 recommends their replacements in
-[the appendix](1340-globally-unique-id-partition-table-release-review/provisional-names.md).
-The accessor `Span::offset()` keeps its spelling under §329 rule 6.
-[The appendix](1340-globally-unique-id-partition-table-release-review/provisional-names.md) lists
-those names, their replacements and the names this review adds.
+ruling of 2026-12-26 (UTC) that named `MasterBootRecordError` stand. The names round of 2026-12-27
+(UTC) ratified the names D8 replaces and adds. The rulings of 2026-12-28 (UTC) ratified the four
+D6 newtype names `LogicalBlockAddress`, `BlockSize`, `ByteOffset` and `ByteLength`, their four
+accessors `get()`, `size_bytes()`, `offset_bytes()` and `length_bytes()`, and `new` as their
+constructor name. [The appendix](1340-globally-unique-id-partition-table-release-review/provisional-names.md)
+lists the ratified names, the names D8 replaces, the dropped `SpanError::OffsetPastUsize` and the
+four P2-3 constants that remain provisional for that later addition.
 
 ## Evidence for the shared decisions
 
@@ -208,22 +196,27 @@ this crate's evidence for each shared decision of milestone 1129.
 
 ## Follow-on
 
-- **Outstanding.** The open P0 and P1 findings, rulings for D2, D6 and D8, and the names round.
+- **Done.** P0-1 to P0-7, P1-1 to P1-4 and P2-2 under D6 option B, in
+  [partsfoundry/globally_unique_id_partition_table#38](https://github.com/partsfoundry/globally_unique_id_partition_table/pull/38),
+  merged at `partsfoundry/globally_unique_id_partition_table@1483b77dba937e3bdb92ea2b1af03326fe6981f0`;
+  the architect ruled D2, D6 and D8, and the names round ratified the names this review adds and
+  the D6 names.
+- **Recorded.** P2-1, P2-3 and P2-4 do not hold 0.1.0, ruled provisionally 2026-12-30 (UTC); each
+  may follow 0.1.0 as a two-way change.
 - **Recorded.** The P0 changes break the interface of a crate that nife pins by commit, so the
-  pull request that makes them in `partsfoundry/globally_unique_id_partition_table` carries
+  pull request that made them in `partsfoundry/globally_unique_id_partition_table` carried
   `needs-architect` under
   [the documentation standard](../tenets/documentation-standard.md#a-break-needs-an-architect).
-- **Recorded.** P2-1, P2-3 and P2-4 may follow 0.1.0 as two-way changes; D6 settles P2-2 before
-  0.1.0.
 - **Recorded.** The first-publish appendix
   [1093](1093-globally-unique-id-partition-table-outside-review/first-publish.md) records condition
-  3 open with this block as its source and condition 2 open on the names of P0-7.
-  Condition 4 stays open on the empty tag and the open P0 findings.
+  2 met and condition 3 met with this block as its source; condition 4 stays open on the soak,
+  whose end condition 5c stays open on [1342](1342-master-boot-record-release-review.md) P0-5.
 
 ## Done when
 
-The review closes once its P0 and P1 items read Done or Will not fix, D2, D6 and D8 have rulings,
-the names round ratifies its new names, and `script/review-status` lists BUILT.
+The review closes once every finding reads Done or Will not fix, D2, D6 and D8 have rulings, the
+names round ratifies the new names, the changes land in
+`partsfoundry/globally_unique_id_partition_table`, and `script/review-status` lists BUILT.
 
 ## BUGS
 
@@ -241,5 +234,5 @@ The release review of `globally_unique_id_partition_table` against `gpt` 4.1.0, 
 `hadris-part` 3.0.0-rc.5, `gpt_disk_types` 0.16.1, `gpt_disk_io` 0.17.0, `uguid` 2.2.1, `mbrman`
 0.7.0 and `uuid` 1.30.0. It finds that the crate stays standalone: it parses, checks and builds a
 GPT from the caller's bytes with no allocation, no I/O, no `unsafe` and seventeen Kani proofs.
-Seven P0 items and four P1 items come before 0.1.0, and four P2 items may follow; D2, D6 and D8
-wait for the architect.
+Seven P0 items and four P1 items came before 0.1.0, and three P2 items follow it; D2, D6 and D8
+have rulings.
