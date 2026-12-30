@@ -1,29 +1,24 @@
 # The names
 
 An appendix to [the milestone](../1340-globally-unique-id-partition-table-release-review.md). It
-lists the names the review holds for the names round or adds as provisional.
+lists the names the review replaces and adds.
 
 [The block](../1340-globally-unique-id-partition-table-release-review.md#names) says which names
-stand. Public names await the names round (P0-7). Three are names the crate built on
-2026-12-09 (UTC):
+stand. The names round of 2026-12-27 (UTC) ratified the names D8 replaces and adds, and the
+rulings of 2026-12-28 (UTC) ratified the four D6 newtype names `LogicalBlockAddress`,
+`BlockSize`, `ByteOffset` and `ByteLength`, their `new` constructors and the four accessors
+`LogicalBlockAddress::get()`, `BlockSize::size_bytes()`, `ByteOffset::offset_bytes()` and
+`ByteLength::length_bytes()`. `SpanError::OffsetPastUsize` was dropped before the first release,
+replacing its earlier ratification. The names of the P2-3 addition below remain provisional for
+that later addition.
 
-- `Span::buffer_size_bytes`, which carries `Name: provisional, minted 2026-12-09 (UTC)` in
-  `src/span.rs`. The spelling follows the 2026-12-09 naming rule, and D8 recommends keeping it.
-- `Header::entry_size_bytes`, in place of the ratified `Header::entry_bytes` on 2026-12-09 (UTC),
-  with its `Name:` block still reading ratified. The spelling follows the 2026-12-09 naming rule,
-  and D8 recommends keeping it.
-- `PartitionTable::block_size_bytes`, and `create`'s parameter of the same name, in place of the
-  ratified `block_bytes` on 2026-12-09 (UTC), with the `Name:` block still reading ratified. The
-  name breaks the units rule in [the naming guide](../../naming.md#units) ("A logical block is
-  `logical_block_size_bytes` everywhere"), and D8 recommends `logical_block_size_bytes` for both in
-  its place.
+D8 keeps `Span::buffer_size_bytes`, `Header::entry_size_bytes`, `Span::offset()` and the
+`transfer_size_bytes` parameter of `Span::covering` and `Span::buffer_size_bytes`. It renames
+`PartitionTable::block_size_bytes` and `create`'s parameter to `logical_block_size_bytes`. The
+accessor `Span::offset()` keeps its spelling under rule 6 of §329 (one error convention for the
+library crates).
 
-The parameter `transfer_size_bytes` of `Span::covering` and `Span::buffer_size_bytes` is in place
-of the ratified `transfer_bytes` on 2026-12-09 (UTC); it follows the units rule, and D8 recommends
-keeping it.
-
-These ratified names predate the units rule, or follow the renamed entry size, and wait on the
-names round too. Each replacement below is provisional for D8:
+The names D8 replaces are:
 
 - `EntryArrayTruncated` and its fields `needed_bytes` and `supplied_length_bytes`, in place of
   `Error::EntryArrayLen { need, have }`.
@@ -39,9 +34,7 @@ names round too. Each replacement below is provisional for D8:
 - `BackupMismatchError::EntrySize`, in place of `BackupMismatch::EntryBytes`.
 
 The accessors P0-1 and P0-2 add take the field spellings, and only their use as accessors is new.
-`entry_size_bytes()` is the unratified spelling of P0-7; the rest reuse ratified spellings.
-`Span::offset()` keeps its spelling under rule 6 of §329 (one error convention for the library
-crates).
+`entry_size_bytes()` is the replacement spelling of P0-7; the rest reuse ratified spellings.
 
 - `Header`: `my_logical_block_address()`, `alternate_logical_block_address()`,
   `first_usable_logical_block_address()`, `last_usable_logical_block_address()`, `disk_guid()`,
@@ -55,13 +48,13 @@ P0-1 adds one builder method for a caller-built entry:
 
 - `Entry::with_attributes(self, attributes: u64) -> Entry`.
 
-The refusals P0-3 move to errors add two error types and their variants, provisional for D8:
+The refusals P0-3 move to errors add two error types and their variants:
 
 - `SpanError`: `ZeroTransferSize`, `ZeroLength`, `RangeOverflow`, `BlockOverflow`,
-  `OffsetPastUsize`, `BufferOverflow` and `BufferTooLarge`.
+  `BufferOverflow` and `BufferTooLarge`.
 - `EntryRangeError`: `EndsBeforeStart` and `SizeOverflow`.
 
-The splits of P0-4 and the refusal of P0-6 add these error types and variants, provisional for D8:
+The splits of P0-4 and the refusal of P0-6 add these error types and variants:
 
 - `EntryNameError`, with `NameTooLong`, in place of `Error::NameTooLong`, for `Entry::with_name`.
 - `EntryNameBufferError`, with `NameBufferTooSmall`, for `Entry::name_utf8`.
@@ -81,7 +74,7 @@ The splits of P0-4 and the refusal of P0-6 add these error types and variants, p
 - From P0-6: `BlockSizeMismatch`.
 - From P0-4: the `offset` field on `PartitionRange`, `PartitionOutsideUsable` and `PartitionsOverlap`.
 
-The named fields of the new variants are provisional for D8 too:
+The named fields of the new variants are:
 
 - `size_bytes` in `BlockSizeTooSmall`, `BlockSizeTooLarge`, `BlockSizeNotPowerOfTwo`,
   `HeaderSizeTooSmall`, `HeaderSizePastBlock`, `EntrySizeTooSmall` and
@@ -91,12 +84,17 @@ The named fields of the new variants are provisional for D8 too:
   `EntryArrayTooManyEntries`.
 - `table_logical_block_size_bytes` and `block_length_bytes` in `BlockSizeMismatch`.
 
-The rename P1-4 makes carries this error type name, provisional for D8:
+The rename P1-4 makes carries this error type name:
 
 - `BackupMismatchError`, in place of `BackupMismatch`.
 
-The additions of P2-3 and the alternatives of D6 carry these names as provisional:
+The D6 option B addition carries these names, ratified 2026-12-28 (UTC):
+
+- `LogicalBlockAddress`, `BlockSize`, `ByteOffset` and `ByteLength`, with their `new`
+  constructors and the accessors `LogicalBlockAddress::get()`, `BlockSize::size_bytes()`,
+  `ByteOffset::offset_bytes()` and `ByteLength::length_bytes()`.
+
+The P2-3 later addition carries these names, still provisional:
 
 - `guid::types::BIOS_BOOT`, `guid::types::LINUX_SWAP`, `guid::types::LINUX_ROOT_ARM64` and
-  `guid::types::LINUX_LUKS` (P2-3).
-- `LogicalBlockAddress` and `BlockSize` (P2-2 option B only).
+  `guid::types::LINUX_LUKS`.
