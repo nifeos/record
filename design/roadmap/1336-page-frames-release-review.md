@@ -15,11 +15,11 @@ needs_person: yes
 
 The release review of `partsfoundry/page_frames` at commit `362e3fad6135e384b4494caa78449c7e803b7648`, version 0.1.0, under milestone 1129 (the combine review: each crate's interface against the best in its space), whose [block](1129-crate-interfaces-best-in-class.md) sets its form. The crate moved to partsfoundry after 1129 measured its scope and joins at its move. The baseline is milestone 1103 (`page_frames`: what an outside maintainer would fix before 0.1.0), [its block](1103-page-frames-outside-review.md), and the cleared package [`notes/crate-reviews/page-frames.md`](../../notes/crate-reviews/page-frames.md). The package, the bitmap design, the all-used start, the rounded-in and rounded-out range rules, and the ten Kani harnesses stay closed. The review reopens the public `Stats` fields, the two refusal paths that answer `Option`, the three provisional names, and one ratified parameter name, `bytes`.
 
-Reuse: the prior-art table below and the outside review's reading of the Linux, FreeBSD, OpenBSD, seL4 and Zephyr allocators.
+Reuse: the prior-art table below and the outside review's reading of Linux, FreeBSD, OpenBSD, seL4 and Zephyr allocators.
 
 ## The combine question
 
-The verdict of the combine question is that the crate stays standalone. No comparator offers its combination of a borrowed bitmap, typed physical addresses, no `unsafe`, no allocation, and ten Kani proofs with falsification patches. The comparators serve different contracts: `buddy_system_allocator` owns free lists in a global allocator, `bitmap-allocator` allocates bit indices with no address type, and `free-list` owns ranges in a `SmallVec` and makes deallocation `unsafe`. `customizable-buddy` hands out raw pointers over memory that it takes through an unsafe call. None replaces `page_frames`, and none shares an interface shape with it. [The prior art](#prior-art) gives each difference.
+The combine question's verdict: the crate stays standalone. No comparator offers its combination of a borrowed bitmap, typed physical addresses, no `unsafe`, no allocation, and ten Kani proofs with falsification patches. The comparators serve different contracts: `buddy_system_allocator` owns free lists in a global allocator, `bitmap-allocator` allocates bit indices with no address type, and `free-list` owns ranges in a `SmallVec` and makes deallocation `unsafe`. `customizable-buddy` hands out raw pointers over memory that it takes through an unsafe call. None replaces `page_frames` or shares its interface shape. [The prior art](#prior-art) gives each difference.
 
 ## Finding status
 
@@ -47,7 +47,7 @@ A stranger with a physical memory map picks this crate over the buddy, segment-t
 
 ## What the review read and ran
 
-[The appendix](1336-page-frames-release-review/what-was-checked.md) lists the files, commands, comparators and the comparison on each axis.
+[The appendix](1336-page-frames-release-review/what-was-checked.md) lists the files, commands, comparators and each axis's comparison.
 [The guidelines table](1336-page-frames-release-review/api-guidelines.md) marks all 54 items.
 
 ## Prior art
@@ -160,10 +160,10 @@ The names that the 2026-11-20 (UTC) ruling ratified stand, except one parameter.
 
 ## Follow-on
 
-- **Done.** P0-1 to P0-3 and P1-1 to P1-5 in partsfoundry/page_frames#21 merged at `partsfoundry/page_frames@c96c9fd459b65b5af3e49ca969e3cd09891b6628` and partsfoundry/page_frames#26 merged at `partsfoundry/page_frames@5a37bacdc383427db81fad04dd6af88111a97509`, and the rulings for D1 to D4.
+- **Done.** P0-1 to P0-3 and P1-1 to P1-5 in partsfoundry/page_frames#21 merged at `partsfoundry/page_frames@c96c9fd459b65b5af3e49ca969e3cd09891b6628` and partsfoundry/page_frames#26 merged at `partsfoundry/page_frames@5a37bacdc383427db81fad04dd6af88111a97509`, and D1 to D4 ruled.
 - **Recorded.** The P0 changes broke the interface of a crate that nife pins, so the pull request that made them in `partsfoundry/page_frames` carried the `needs-architect` label, under [the documentation standard](../tenets/documentation-standard.md#a-break-needs-an-architect).
-- **Recorded.** P2-1 to P2-5 are ruled Will not fix for 0.1.0 provisionally and may follow 0.1.0 as two-way fixes and additions.
-- **Recorded.** The first-publish appendix [1103](1103-page-frames-outside-review/first-publish.md) records condition 2 met, condition 3 met with this block as its source, and condition 4 met, its item 5c having no proposed break.
+- **Recorded.** P2-1 to P2-5 are ruled Will not fix for 0.1.0 provisionally and may follow as two-way fixes and additions.
+- **Recorded.** The first-publish appendix [1103](1103-page-frames-outside-review/first-publish.md) records condition 2 met, condition 3 met with this block as its source, and condition 4 met, item 5c having no proposed break.
 
 ## Done when
 
@@ -178,4 +178,4 @@ The review closes once its P0 and P1 items read Done or Will not fix and `script
 
 ## Index row
 
-The release review of `page_frames` against `buddy_system_allocator` 0.13.0, `customizable-buddy` 0.0.4, `bitmap-allocator` 0.4.6, `free-list` 0.3.4, `frame-alloc` 0.1.0, `osdk-frame-allocator` 0.19.0, `x86_64` 0.15.5, `bootloader_api` 0.11.17 and `buddy-alloc` 0.6.0. It finds that the crate stays standalone: it borrows its bitmap, carries typed physical frames, has no `unsafe` and proves its invariants with Kani. Three P0 items and five P1 items come before 0.1.0, and P0-1 to P0-3 and P1-1 to P1-5 are done. Five P2 items may follow, and D1 to D4 are ruled.
+The release review of `page_frames` against `buddy_system_allocator` 0.13.0, `customizable-buddy` 0.0.4, `bitmap-allocator` 0.4.6, `free-list` 0.3.4, `frame-alloc` 0.1.0, `osdk-frame-allocator` 0.19.0, `x86_64` 0.15.5, `bootloader_api` 0.11.17 and `buddy-alloc` 0.6.0. It finds that the crate stays standalone: it borrows its bitmap, carries typed physical frames, has no `unsafe` and proves its invariants with Kani. Three P0 and five P1 items come before 0.1.0, and P0-1 to P0-3 and P1-1 to P1-5 are done. Five P2 items may follow, and D1 to D4 are ruled.
