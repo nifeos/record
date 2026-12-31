@@ -43,8 +43,8 @@ Reuse: the prior-art table weighs each hardware random number generator crate a 
 
 ## Open decisions
 
-None. The architect ruled the doors on 2026-12-01 (UTC), under *One-way doors*. The architect
-ruled the names on 2026-12-31 (UTC), under *Names*.
+None. The architect ruled the doors on 2026-12-01 (UTC), under *One-way doors*, and the names
+under *Names*.
 
 ## Goal
 
@@ -292,21 +292,18 @@ The architect ruled each door on 2026-12-01 (UTC), option A.
 
 ## Names
 
-The architect ruled the names on 2026-12-31 (UTC) on
+The ruling of 2026-12-31 (UTC) on
 [partsfoundry/jh7110_entropy#83](https://github.com/partsfoundry/jh7110_entropy/pull/83#issuecomment-8238756318):
-the four groups below stand, with three renames. `sequence::SequenceError` is `sequence::Error`;
-`Error::bytes_served` is `served_length_bytes`; and `TakenBytes::byte_count`, with the `byte_count`
-parameter of `Pool::take`, is `length_bytes`, which replaces the earlier ratification of
-`byte_count`. The six `sequence::Error` messages and the `Debug` text `Ready(..)` stay unchanged.
+the four groups stand, three renamed: `sequence::SequenceError` is `sequence::Error`,
+`Error::bytes_served` is `served_length_bytes`, and `TakenBytes::byte_count` and `Pool::take`'s
+parameter are `length_bytes`, replacing the earlier ratification of `byte_count`.
 
 - partsfoundry/jh7110_entropy#43: `Error`, its fields `served_length_bytes` and `source`, and the message text
   `the generator refused after N bytes were served`.
-- partsfoundry/jh7110_entropy#45: `Status`, `InterruptStatus`, `Status::from_bits`, `Status::bits`,
-  `InterruptStatus::from_bits`, `InterruptStatus::bits`, and the `Debug` text `Ready(..)`.
-- partsfoundry/jh7110_entropy#46: the module `sequence`; `RegisterAccess`, `RegisterAccess::read` and
-  `RegisterAccess::write`; `bring_up`, `reseed` and `generate`; `sequence::Error` and its variants
-  `Busy`, `ReseedTimedOut`, `GenerationTimedOut`, `Lockup`, `Unseeded` and `WrongOutputWidth`,
-  with their six messages.
+- partsfoundry/jh7110_entropy#45: `Status`, `InterruptStatus`, their `from_bits` and `bits`, and the `Debug` text `Ready(..)`.
+- partsfoundry/jh7110_entropy#46: the module `sequence`; `RegisterAccess`, its `read` and `write`;
+  `bring_up`, `reseed` and `generate`; `sequence::Error`, variants `Busy`, `ReseedTimedOut`,
+  `GenerationTimedOut`, `Lockup`, `Unseeded` and `WrongOutputWidth`, and their six messages.
 - partsfoundry/jh7110_entropy#42: the example `polling_driver`.
 
 ## Evidence for the shared decisions
@@ -341,7 +338,7 @@ parameter of `Pool::take`, is `length_bytes`, which replaces the earlier ratific
 
 ## Follow-on
 
-- **Recorded.** The architect ruled the names on 2026-12-31 (UTC), under *Names*.
+- **Recorded.** Names ruled.
 
 ## Done when
 
