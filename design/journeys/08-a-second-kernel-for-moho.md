@@ -71,7 +71,7 @@ Three milestones look like they must come first and do not.
 
 - Milestone 1069 (a process reads its window addresses from a startup page) matters once two
   components share an address space. `helpers/window_address_literals.py` counts 59 literal window
-  addresses left in `components/src/`, outside which `redoxfs_server` compiles in its own. Step A
+  addresses left in `components/src/`, outside which `ext4_server` compiles in its own. Step A
   moves no component, and step B needs only the store server's. Step D needs them all, and also
   code that can be linked or loaded away from the one image base, which milestone 1069 does not
   cover.
@@ -110,8 +110,8 @@ P1 rows itself if they do not exist yet.
   its endpoint, serve loop unchanged. Done when the suite still passes and milestone 1070's P0 and
   P1 rows are taken on radon from both kernels, and any disagreement beyond that milestone's spread
   is explained. Two costs fall here beyond the move itself: nife's kernel has no global allocator
-  and `redoxfs_server` needs one, and `redoxfs_server` is a workspace of its own that cargo will not
-  let a nife crate join, so the step has to settle both before it links the store.
+  and `ext4_server` needs one, and `ext4_server` is a workspace of its own in `nifeos/ext4` that cargo
+  will not let a nife crate join, so the step has to settle both before it links the store.
 - **C. The `unsafe` census** (door 5). Every `unsafe` in a service, sorted by what it does, before
   any driver moves.
 - **D. Every service runs kernel-side**, by direct call where its handler stands apart from its

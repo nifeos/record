@@ -63,9 +63,8 @@ filter that matches nothing in either test image fails the leg rather than repor
 
 ## The host pass
 
-The host pass is `cargo test --workspace` less the host-excluded crates. It adds every crate kept
-in a workspace of its own: the vendored RedoxFS host tool and `no_std` engine,
-the FS server's sans-IO core, and the TLS graph's two crates. A hand-kept list of `-p` flags drifts,
+The host pass is `cargo test --workspace` less the host-excluded crates. It adds the crates kept
+in a workspace of its own: the TLS graph's two crates. A hand-kept list of `-p` flags drifts,
 and the crates it misses stay green because nothing runs them.
 
 The host-excluded set is derived by `helpers/host-excluded-crates.sh`. Every workspace member that
@@ -97,12 +96,13 @@ rather than skipping, so a leg that lost one fails loudly.
 ## The x86_64 leg
 
 The x86_64 leg runs the same suite on a 4-level map, its scheduler and ring 3, exiting through
-`isa-debug-exit`. Its archive carries every program in `user/`, the FS server and `mkfs`, but no
-`std` farm. `q35` has no virtio-mmio bus, so the runner derives five sibling images from
-`NIFE_DISK` (`-pci.img`, `-redoxfs.img`, `-redoxfs-crash.img`, `-gpt.img`, `-blank.img`) and
-attaches each as a virtio-blk-pci function. The image `NIFE_DISK` itself names is attached nowhere.
-`NIFE_X86_FIXTURES_REQUIRED` tells the system suite the runner owes all five, so a runner that lost
-a soft-attached disk fails by name instead of skipping green. The NVMe image is the x86_64 and
+`isa-debug-exit`. Its archive carries every program in `user/`, the FS server and `ext4_formatter`,
+but no `std` farm. `q35` has no virtio-mmio bus, so the runner derives four sibling images from
+`NIFE_DISK` (`-pci.img`, `-file.img`, `-gpt.img`, `-blank.img`) and attaches each as a
+virtio-blk-pci function, with the ext4 leg's `NIFE_EXT4_DISK` at ordinal 4 when a leg names one. The
+image `NIFE_DISK` itself names is attached nowhere. `NIFE_X86_FIXTURES_REQUIRED` tells the system
+suite the runner owes the four fixture disks, so a runner that lost a soft-attached disk fails by
+name instead of skipping green. The NVMe image is the x86_64 and
 VT-d data point DECISIONS §86 (whether an NVMe driver can leave the kernel) asked for.
 
 After the suite the leg boots the same kernel on three other machines:
@@ -124,9 +124,7 @@ After the suite the leg boots the same kernel on three other machines:
 
 After the legs, the host tool reopens the images the last leg wrote: x86_64 in a full run, riscv64
 when x86_64 was not asked for, aarch64 alone. It checks that the FS server's write persisted and the
-filesystem parses. It checks that the crash disk holds one payload whole (milestone 37 (prove
-RedoxFS's crash consistency)). It checks that the blank disk carries the partition table and
-filesystem the guest wrote (milestone 57 (partitioning and formatting a real drive, and extended
-attributes)). No crash test runs on x86_64, since its twins are cfg-gated to the other two ISAs.
-After an x86_64 leg the crash check is skipped, because it would open a pristine disk and pass
-without witnessing anything.
+filesystem parses (`file_disk_check_after_run`), and that the blank disk carries the partition table
+and filesystem the guest wrote (`blank_check_after_run`, milestone 57 (partitioning and formatting a
+real drive, and extended attributes)). The crash test runs in its own boot through `cargo xtask
+ext4-crash` on each architecture, and the `ext4-server-qemu` CI rows run it after the round trip.

@@ -70,9 +70,9 @@ disk, DMA-confined block server, FS server running an engine we did not write, t
 the PAL, and the stdout endpoint. One binary also keeps the initrd inside its nifefs directory limit
 (`nifefs::MAXIMUM_FILES`, 31 entries when this was written and 76 since 2026-08-01). `cargo xtask
 test` builds the demo for both targets first, so both initrds carry it; both test legs attach a
-virtio-net NIC (`NIFE_NET`) with the guestfwd echo peer and the RedoxFS image as the second disk.
+virtio-net NIC (`NIFE_NET`) with the guestfwd echo peer and the ext4 file disk as the second disk.
 
-One boot has one FS service, because the block server owns the RedoxFS device: a second wiring would
+One boot has one FS service, because the block server owns the file disk: a second wiring would
 put a second driver on the same virtio slot and re-bind its interrupt. So `fs_service` remembers
 what it wired, and the hand-written client's test and the `std::fs` test share one instance;
 whichever runs first receives the two readiness sentinels (each is sent once) and the other sees

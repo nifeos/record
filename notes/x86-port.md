@@ -81,8 +81,8 @@ There is a `script/test` leg: `--arch x86_64`, in `xtask`'s `test`, and it runs 
 alongside the other two. That sentence used to end "it builds nothing before it boots, because there
 is no userspace archive to pack and the runner attaches no disks", and every clause of it has since
 stopped being true: milestone 161 packed an archive, 164 added the FS server, 215 attached the first
-`virtio-blk-pci` disk and 303 the RedoxFS fixture. The leg now builds the FS server, the archive, and
-the nifefs, RedoxFS and NVMe images before it boots.
+`virtio-blk-pci` disk and 303 the file-disk fixture. The leg now builds the FS server, the archive,
+and the nifefs, ext4 file disk and NVMe images before it boots.
 
 ## What had to change above `arch/`
 
@@ -220,11 +220,10 @@ Every item is a device or a toolchain, and none is `user_mode_runtime` any more.
   addresses a function as `base + (bus << 20 | ...)` with an absolute bus number, and the
   subtraction that looks like the fix names a base below the window `mmu::map_everything` maps.
   Every machine seen reports 0; none has to.
-- ~~No RedoxFS image is attached~~: closed by milestone 303. The runner attaches the
-  `-redoxfs.img` fixture as a second `virtio-blk-pci` function, and `virtio::find_block_device_n`
-  spans virtio-mmio and virtio-pci so a wiring on a machine with no mmio bus can find it. What is
-  still missing is the rest of the fixture set (milestone 37's crash disk, milestone 57's GPT and
-  blank disks); see design/roadmap/0420-the-rest-of-the-x86-64-fixture-set.md.
+- ~~No file disk is attached~~: closed by milestone 303. The runner attaches the `-file.img` ext4
+  fixture as a second `virtio-blk-pci` function, and `virtio::find_block_device_n` spans virtio-mmio
+  and virtio-pci so a wiring on a machine with no mmio bus can find it. Milestone 57's GPT and blank
+  disks are attached too.
 - ~~No `std`~~: closed by milestone 184. `x86_64-unknown-nife` and its farm exist, and
   `std_exerciser` passes here. `std::fs` runs since milestone 303 gave the FS service a disk;
   `std::net` is compiled and unexercised for the NIC reason above. See notes/std.md.

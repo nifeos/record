@@ -46,8 +46,8 @@ component. Doing it here as well is not redundant, it is what turns a would-be e
   the refusal was the honest state of a system with no namespace to root a path in rather than a
   position. It grants nothing: the slash selects nothing, because a nife process holds exactly one
   directory capability and there is nothing else to select. A `C:` is not a prefix: nife uses std's
-  Unix-like path parser, which parses no prefixes, so it travels as an ordinary name. redoxfs_server
-  refuses any name holding a colon with `EINVAL`, and ext4_server accepts one.
+  Unix-like path parser, which parses no prefixes, so it travels as an ordinary name. `ext4_server`
+  accepts any name holding a colon.
 - Any `..` is refused, at every position and including `/..`. It would leave the granted
   directory, and no capability designates what is out there. This is what makes the slash safe: an
   absolute path can reach the root and never above it.
@@ -207,15 +207,14 @@ Still Unsupported, and now genuinely because no verb in the contract backs it:
 - `File::duplicate`. A handle is a token the server minted for one session; copying the number
   would forge a second owner of the same handle, including its close.
 - `fsync`/`datasync` succeed rather than refuse, and that is honest rather than a shrug. Nothing is
-  buffered on the client side, and the server commits a RedoxFS transaction per write (that is what
+  buffered on the client side, and the server commits an ext4 transaction per write (that is what
   makes a kill mid-write recoverable), so a returned write is already durable.
 
 ### Creating a file is not creating a filesystem
 
-§27 keeps *filesystem* creation host-side, because RedoxFS's std-gated core APIs are exactly
-creation, which needs a UUID and `getrandom`. Creating a *file* is a different operation.
-`Transaction::create_node` is not std-gated, so the server makes a file through `CREATE` without
-entropy ever becoming a userspace dependency.
+§27 keeps *filesystem* creation host-side, because creating a filesystem needs a UUID and
+`getrandom`. Creating a *file* is a different operation: the server makes a file through `CREATE`
+without entropy ever becoming a userspace dependency.
 
 ### A leading slash selects nothing
 

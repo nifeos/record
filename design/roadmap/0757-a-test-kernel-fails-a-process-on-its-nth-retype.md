@@ -73,10 +73,14 @@ Names are provisional: `retype_fault` and its `arm`, `disarm`, `Tally` and `fail
 |---|---|---|---|---|
 | aarch64 | 34 | 27 | 27 | green, under the 5 s reporting floor |
 | riscv64 | 35 | 28 | 28 | green, under the 5 s reporting floor |
-| x86_64 | | | | skipped, as every `login_tests` test is: no RedoxFS disk on its test boot |
+| x86_64 | | | | not measured on 2026-10-04: its test boot attached no RedoxFS disk |
 
 The mechanism test is green on all three. The first login counts more than later ones because it
 builds what they reuse (a page table for a scratch window), so the sweep runs from steady state.
+
+Since nifeos/nife#5540 (2026-12-30) x86_64 attaches the file disk at ordinal 1 and runs the sweep
+too: its PVH leg printed `login: 36 retypes in the first login, 36 in a later one; failed each of
+36 in turn and login kept nothing`.
 
 ## The bug it found, fixed
 
@@ -104,9 +108,7 @@ Each replayed on aarch64; both go red.
 
 - **Milestone 786.** Milestone 786 (sweep the other long-lived services under the retype fault). `design/roadmap/0786-sweep-the-other-long-lived-services-under-the-retype-fault.md`:
   `login`'s start-up and schedule path, `system_initializer`'s session build, `swish`.
-- **Recorded.** x86_64 does not run the `login` sweep because its test boot attaches no RedoxFS
-  disk, the gap every `login_tests` test has; the hook is portable and the mechanism test runs there.
-  In `nth_retype_tests`' header.
+- **Done.** x86_64 runs the `login` sweep: it attaches the file disk at ordinal 1 (nifeos/nife#5540).
 - **Recorded.** One thread, not a process; only the Nth fails, not every one after; one target at
   a time. In `retype_fault`'s `BUGS`.
 - **Recorded.** `MemoryRegion::RETYPE` and `RETYPE_OBJ` keep their pages when the capability

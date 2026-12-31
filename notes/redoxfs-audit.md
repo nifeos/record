@@ -1,5 +1,7 @@
 # RedoxFS std-footprint audit (milestone 32 costing)
 
+The engine audited here left the tree in milestone 1132 (nifeos/nife#5356).
+
 Audited 2026-07-27 against redoxfs 0.9.1 (gitlab.redox-os.org/redox-os/redoxfs, shallow
 clone), by building it, not by reading about it. Verdict up front: the port is cheap, and
 milestone 32's risk (1) is retired. The core compiles for both of our bare-metal targets

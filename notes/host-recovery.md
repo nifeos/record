@@ -1,5 +1,7 @@
 # Reading the backup from a MacBook or a Linux host (milestone 57)
 
+`tools/redoxfs_host` and the RedoxFS engine left the tree in milestone 1132 (nifeos/nife#5356); this note is the record of the tool and the operational rule.
+
 The question that makes a backup credible rather than merely functional: the board is dead, can I
 get my data? It concerned the RedoxFS volume the backup server writes, and the honest
 first answer was "we would have to write something". This note is what got written, what upstream

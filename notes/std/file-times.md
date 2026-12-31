@@ -69,8 +69,8 @@ BUGS:
   (notes/touch.md's `BUGS`), and the contract says Unix seconds. So `modified()` of such a file is
   `UNIX_EPOCH` plus a few seconds. The PAL cannot tell, because `SETMTIME_AT` may legitimately assert
   a small number.
-- A write only ever moves a timestamp forward. The engine (`vendor/redoxfs`'s `write_node` and
-  `truncate_node`) never moves an mtime back. A file the host tool made keeps its host time through
+- A write only ever moves a timestamp forward. The server's stamps never go backward: it gives the
+  later of the wall time and the last stamp (notes/touch.md's `BUGS`). A file the host tool made keeps its host time through
   any write with an earlier stamp, which is every write while the clock reads unknown. A file that `set_times` moved to the future
   stays there. So `std_exerciser` asserts a write moving a *made* file forward, before the
   `set_times`, which is what the stamp can promise.
@@ -84,7 +84,8 @@ BUGS:
   time). The four messages are not atomic: a name replaced between `OPEN` and `GETMTIME` reports the
   new node's time with the old node's size.
 - Not exercised through a narrowed grant from `std`. Every std test grants the mount root with every
-  right, so the `ReadOnlyFilesystem` a grant without `SET_MODIFICATION_TIME_AT` answers is proved by
-  `redoxfs_server`'s host tests (the rights table beside `settime_at`) rather than through this PAL.
+  right, so the `ReadOnlyFilesystem` a grant without `SET_MODIFICATION_TIME_AT` answers is proved
+  over the real wire by `kernel::user::shell_navigation_tests`' `TOUCH_AT_REFUSED_WITHOUT_SETTIME`
+  rather than through this PAL.
   The same gap [the descent section](fs-descent.md#what-is-proven-and-what-is-not) records for
   `OPENDIR`, and closed the same way.

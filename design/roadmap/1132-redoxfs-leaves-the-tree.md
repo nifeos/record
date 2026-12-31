@@ -1,7 +1,7 @@
 ---
 status: PARTIAL
 raised: 2026-11-26
-delivered_by: nifeos/nife#5352
+delivered_by: nifeos/nife#5352, nifeos/nife#5540, nifeos/nife#5551
 milestone_dependencies: 1131
 decision_dependencies: 34
 machine_requirements: none
@@ -43,7 +43,7 @@ long soak:
 
 - the ext4 boot is green in the merge queue and in the weekly runs on aarch64, riscv64 and x86_64.
   The merge queue boots it on all three. `ci.yml` has a weekly run on `main` that boots it on all
-  three too (nifeos/nife#5352), and the first green one shows the weekly half;
+  three too (nifeos/nife#5352), and the first green one, run 52288959686, shows the weekly half;
 - the ext4 twins of the two RedoxFS crash-check helpers in `xtask/src/disk.rs` have landed: they
   did, in nifeos/nife#4615;
 - the filesystem benchmark in `kernel/src/bench/filesystem.rs` runs through `ext4_server`: it does,
@@ -61,6 +61,10 @@ basalt's pin remains, and it needs nothing from RedoxFS.
 
 The work is nifeos/nife#5302.
 
+The conditions hold and the work has landed in four parts: nifeos/nife#5352 (the weekly run),
+nifeos/nife#5540 (the system tests and the kernel on ext4 alone), nifeos/nife#5551 (the server, host
+tool, package and fuzz target) and nifeos/nife#5563 (the vendored engine and the prose).
+
 The `.extended-attributes` layer of §34 leaves with RedoxFS. On ext4, extended attributes are
 ext4's own (ruled 2026-12-01 (UTC)), so the layer has no twin.
 
@@ -77,9 +81,10 @@ name RedoxFS as current state the present rule.
 
 - **Done.** The weekly run of `ci.yml` on `main`, which boots ext4 on all three architectures:
   nifeos/nife#5352.
-- **Outstanding.** The first green weekly run, then the system tests and the kernel on ext4 alone
-  (nifeos/nife#5354), the server, host tool, package and fuzz target (nifeos/nife#5355), and the
-  vendored engine and the prose (nifeos/nife#5356). Read from the open issues on 2026-12-25 (UTC).
+- **Done.** The system tests and the kernel on ext4 alone: nifeos/nife#5354 (nifeos/nife#5540).
+- **Done.** The server, host tool, package and fuzz target: nifeos/nife#5355 (nifeos/nife#5551).
+- **Outstanding.** The vendored engine and the prose: nifeos/nife#5356 (nifeos/nife#5563, in
+  review). The milestone turns BUILT when it merges.
 
 ## Index row
 

@@ -53,9 +53,8 @@ note: an unsafe function restricts its caller, but its body is safe by default
 
 The line landed anyway, for two reasons that survive the redundancy. A reader of the lint policy can
 see the rule, which was milestone 68's entire argument for putting policy in one place. And a
-package at an older edition cannot escape it; the tree already contains one, `vendor/redoxfs` at
-edition 2021, and any external crate pulled into the workspace arrives at whatever edition its
-author picked.
+package at an older edition cannot escape it: any external crate pulled into the workspace arrives
+at whatever edition its author picked.
 
 ## The shape of the 33
 

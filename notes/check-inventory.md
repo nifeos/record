@@ -76,9 +76,10 @@ are aggregated by `verify (Kani proofs)`, which is required. It fails unless sco
 every shard reported `success` or `skipped`. Requiring the shards as well would add names to
 keep in sync and catch nothing. `draft gate` produces an output rather than a verdict.
 
-The scheduled workflows, which nothing blocks by construction, are nine: mutation testing, the
+The scheduled workflows, which nothing blocks by construction, are ten: mutation testing, the
 undefined-behavior check, toolchain drift, audit cadence, the falsification sweep, project metrics,
-stranger cadence, vendor watch and toolchain bump. `script/cadence-check`, from milestone 238 (two
+stranger cadence, vendor watch, toolchain bump and the weekly run of `ci.yml` on `main`
+(nifeos/nife#5352), which runs the suite, ext4 boots on all three architectures included. `script/cadence-check`, from milestone 238 (two
 scheduled checks have never once succeeded), now derives their last result rather than leaving it to the Actions tab. On 2026-09-03 the first two
 had never once succeeded. The table of each one's cadence, result and purpose is in
 [`check-inventory/scheduled-workflows.md`](check-inventory/scheduled-workflows.md).

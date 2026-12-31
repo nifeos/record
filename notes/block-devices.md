@@ -29,7 +29,7 @@ Nothing is *in* the partitions. What is under test is finding them.
 
 A GPT counts in logical blocks, 512 bytes on every disk this project has met. The block service
 a program holds moves one filesystem block per request, 4096 bytes, because that is
-`redoxfs::BLOCK_SIZE` and what keeps a mount's device round trips affordable (notes/fs-server.md).
+the filesystem block size and what keeps a mount's device round trips affordable (notes/fs-server.md).
 So "read LBA 1" is "read transfer block 0, take bytes 512..1024", and the backup table's 33 logical
 blocks start partway into a transfer block at an offset that depends on the disk's size.
 
@@ -131,31 +131,30 @@ The block server is `fs_service::spawn_block_server`, unchanged and now `pub(sup
 is no longer the only thing that wants "a block device, served over IPC, by a process that owns the
 DMA and nothing else".
 
-## The test disk is the fourth one, and command-line order is reversed
+## The test disk is the third one, and command-line order is reversed
 
 QEMU's `virt` assigns virtio-mmio devices to slots in reverse command-line order, so the GPT
-image goes first on the line to land at slot 3, leaving nifefs at 0, RedoxFS at 1 and the
-crash image at 2. Both runner scripts explain this where they do it; getting it backwards silently
+image goes first on the line to land at slot 2, leaving nifefs at 0 and the ext4 file disk at 1.
+Both runner scripts explain this where they do it; getting it backwards silently
 hands a test the wrong disk. Its own image, for the same reason milestone 37's crash test has one:
 a test that shares a fixture couples its result to whether some other test ran first.
 
 ## The write half, and the disk it has to itself
 
-There is a fifth mmio disk, at slot 4, and it is blank on purpose.
+There is a fourth block device, at slot 3, and it is blank on purpose.
 
 - **`disk_partitioner`** (provisional name) writes the table `disk_surveyor` reads, drawing its
   unique GUIDs from the entropy service. notes/globally-unique-id-partition-table.md has the details, including why every write is
   a read-modify-write.
-- **`mkfs`** (provisional name) creates a RedoxFS filesystem inside the nife data
-  partition of that table. notes/fs-server.md has the details, including the vendor divergence it
-  needed and why the first attempt at that divergence did not work.
+- **`ext4_formatter`** creates an ext4 filesystem inside the nife data partition of that table.
+  notes/fs-server.md has the contract it serves.
 
 The claim both are built to make is about the pair. A disk endpoint and an entropy endpoint are
 jointly sufficient to partition and format a drive, and separately neither is. The kernel test
 withholds each in turn from the same binary, with the same budget, the same stack and the same
 shared page. Then it *reads the disk* to show that a refused run wrote nothing.
 
-`mkfs`'s wiring needed `grant_at` rather than `run`'s fill-in-order grants, and the reason
+`ext4_formatter`'s wiring needed `grant_at` rather than `run`'s fill-in-order grants, and the reason
 generalizes: when the missing capability is not the last slot, withholding it has to leave a
 hole. A shorter grant list renumbers everything above the gap, so a program that was meant to find
 slot 1 empty would instead find its report endpoint there and write a verdict into a block server.
@@ -183,30 +182,31 @@ Every role of one binary shares one slot layout, and a role that lacks a capabil
 empty. A shorter grant list would renumber the slots above the gap, and that would be a different
 program.
 
-The write half's numbers are reservations, and on a 128 MiB test boot they add up. `mkfs` gets 48
+The write half's numbers are reservations, and on a 128 MiB test boot they add up. `ext4_formatter` gets 48
 stack pages: a full file-server workload peaks at 135,824 bytes (34 pages) on the deeper ISA, and
 creating one filesystem walks less of the tree. The server's own 96 would cost 1.5 MiB more across
-the five `mkfs` runs, whose stacks are never freed. Each run's 384-page heap is four times a real
-mount's 352 KiB high-water, and `start_maker` destroys the previous run's region before taking
-another. When reservations pile up, the symptom is an unrelated test failing to get its budget
+the five `ext4_formatter` runs, whose stacks are never freed. Each run's 384-page (1.5 MiB) heap was
+sized for the maker it replaced; `ext4_formatter`'s own heap use is not measured. `start_maker`
+destroys the previous run's region before taking another. When reservations pile up, the symptom is an unrelated test failing to get its budget
 several tests later.
 
 ## The disk tests
 
 `system_tests/src/user/disk_tests.rs` states each claim. Two reasons behind them live here.
 
-The write half's entropy refusal is not a policy. A GPT partition and a RedoxFS volume each carry
+The write half's entropy refusal is not a policy. A GPT partition and an ext4 volume each carry
 an identifier that must be globally unique. `crates/globally_unique_id_partition_table`
-refuses to invent a GUID (notes/globally-unique-id-partition-table.md). The engine's
-`Header::new` is std-gated because it calls `getrandom` (vendor/README.md, divergence 4). So a
-program without the entropy rendezvous genuinely cannot make an identifier, and the test checks
-that it says so rather than making one up. A working `mkfs` proves nothing about authority, since
-every Unix has one and it reaches every disk. The test withholds each capability from the same
+refuses to invent a GUID (notes/globally-unique-id-partition-table.md). `ext4_formatter` draws the
+volume's identifier from the entropy endpoint it is granted, so a program without the entropy
+rendezvous genuinely cannot make an identifier, and the test checks that it says so rather than
+making one up. A working `ext4_formatter` proves nothing about authority, since every Unix has one
+and it reaches every disk. The test withholds each capability from the same
 binary, budget and stack, then reads the disk.
 
-On the PVH x86_64 leg the roster must name exactly five virtio disks (nifefs 0, RedoxFS 1, crash
-2, GPT 3, blank 4), plus one NVMe controller when `NIFE_NVME` is set. The runner attaches three of
-them only if their images exist, and the rest of the assertions hold for any count. Without the
+On the PVH x86_64 leg the roster must name exactly four virtio disks (nifefs 0, file 1, GPT 2,
+blank 3), plus the ext4 leg's disk at 4 when `NIFE_EXT4_DISK` names it, plus one NVMe controller
+when `NIFE_NVME` is set. The runner attaches the fixture disks only if their images exist, and the
+rest of the assertions hold for any count. Without the
 exact count, a runner that lost a fixture would read as a skip, or as a protective-MBR panic that
 names neither disk.
 
@@ -267,7 +267,7 @@ on nife and Linux). It serves a namespace of two names, a directory `nvme0` and 
 whose bytes are the disk's from block 0.
 
 It exists so that a program run at the prompt can measure the device rather than a file server's
-memory. `redoxfs_server` keeps whole small files and recently read blocks in memory. Linux answers
+memory. A file server keeps whole small files and recently read blocks in memory. Linux answers
 the same need with `/dev/nvme0n1` opened with `O_DIRECT`. Every read the disk tree answers becomes
 exactly one device read, and its tests hold that.
 
@@ -292,7 +292,7 @@ read.
 ## See also
 
 - The GUID Partition Table ([its design note](https://github.com/partsfoundry/globally_unique_id_partition_table/blob/740a77538f451e20f42a61e49ffd727d284cf8cb/docs/design.md)) for the format, the fixtures and the proofs.
-- [The RedoxFS filesystem server](fs-server.md) for the block server and the blk protocol.
+- [The filesystem service contract](fs-server.md) for the block server and the blk protocol.
 - [Reading the backup from a MacBook or a Linux host](host-recovery.md) for the other half of "the
   board is dead, can I get my data".
 - [DMA](dma.md) for what "the block server owns the transport" is actually buying.

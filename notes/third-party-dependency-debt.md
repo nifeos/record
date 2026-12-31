@@ -14,9 +14,9 @@ Measured 2026-11-14 (UTC) at the tip of the pull request that wrote this note.
 
 - Which crates ship: `notes/dependency-standards-census/tools/classify.py` replays each image build's
   cargo flags through `cargo tree -e normal`, as the census did. A crate ships when a build that
-  produces part of an image links it. The census measures the two vendored trees that ship as third-party code,
-  `vendor/redoxfs` and `vendor/talc`, with them. `vendor/relibc` is a seed nife owns
-  and is outside this list.
+  produces part of an image links it. The census measured the vendored trees that ship as third-party code,
+  `vendor/redoxfs` and `vendor/talc`, with them; `vendor/redoxfs` left the tree in milestone 1132
+  (nifeos/nife#5356). `vendor/relibc` is a seed nife owns and is outside this list.
 - Safety argument (part 1): `safety_comment_coverage` and `unsafe_fn_contracts` from the census's
   `measure.py`, plus the same test for `unsafe trait`. An entry fails when any unsafe block lacks a
   comment containing "safety", or any `unsafe fn` or `unsafe trait` lacks a `# Safety` section.
@@ -26,9 +26,9 @@ Measured 2026-11-14 (UTC) at the tip of the pull request that wrote this note.
   not compile, so it meets the part. The scan skips unsafe code that a crate's macros generate.
   `libc` declares its functions in `extern` blocks, which this scan does not read as unsafe
   functions, and fails on the others.
-- Three architectures (part 3): `cargo check --locked --offline` of the kernel, `components`,
-  `fixtures` and `redoxfs_server` for the aarch64, riscv64 and x86_64 targets finished clean, so
-  every crate those graphs link builds on all three. The `jig`, `c_library` and `uefi_loader` graphs
+- Three architectures (part 3): `cargo check --locked --offline` of the kernel, `components` and
+  `fixtures` for the aarch64, riscv64 and x86_64 targets finished clean, so every crate those graphs
+  link builds on all three. The `jig`, `c_library` and `uefi_loader` graphs
   need the std overlay or the loader's artifacts and this pass did not rebuild them, so their crates carry
   no entry for this part on that basis alone.
 - Proofs (part 2) and maintained upstream (part 4) are judgments, not scans. The census's
@@ -77,7 +77,6 @@ Sorted by crate name, then version. Each entry names the part it fails. The safe
 - polyval 0.7.3: safety argument, lacking a Safety section on every unsafe fn
 - r-efi 7.1.0: safety argument, lacking a comment on every unsafe block
 - redox_syscall 0.9.5: safety argument, lacking a comment on every unsafe block and a Safety section on every unsafe fn
-- redoxfs (vendored): safety argument, lacking a comment on every unsafe block, a Safety section on every unsafe fn and a Safety section on every unsafe trait
 - scopeguard 1.2.0: safety argument, lacking a comment on every unsafe block
 - seahash 4.1.0: safety argument, lacking a comment on every unsafe block and a Safety section on every unsafe fn
 - sha2 0.11.1: safety argument, lacking a comment on every unsafe block

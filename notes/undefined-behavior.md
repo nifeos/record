@@ -181,10 +181,10 @@ pointing Miri at it by hand will meet it. It was never deliberately covered: it 
 after milestone 79 (Miri over the host crates). The weekly job had been red on an unrelated failure the whole time it existed,
 so its cost surfaced only when milestone 238 (two scheduled checks have never once succeeded) cleared what was in front of it.
 
-Two test surfaces stay out entirely, deliberately. `tools/redoxfs_host` and `redoxfs_server` are their
-own workspaces whose runtime is spent inside the vendored RedoxFS engine, and a finding in vendored
-code lands in the vendor pin, not in a crate this tree can fix (vendor/README.md). They keep their
-native gates in `script/test`.
+The RedoxFS server and its host tool were two test surfaces that stayed out entirely, deliberately:
+their runtime was spent inside the vendored RedoxFS engine, and a finding in vendored code landed in
+the vendor pin, not in a crate this tree could fix (vendor/README.md). They left the tree with the
+engine in milestone 1132 (nifeos/nife#5356).
 
 ## Running it
 

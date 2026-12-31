@@ -1,5 +1,7 @@
 # The FS server: the appendices to notes/fs-server.md
 
+The RedoxFS server these appendices describe left the tree in milestone 1132 (nifeos/nife#5356); they are the record of it.
+
 [`notes/fs-server.md`](../fs-server.md) is the page to read: the three processes, the contract,
 the write path, and one summary per measured property. The files here hold the evidence and the
 history behind each summary.

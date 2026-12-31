@@ -77,9 +77,9 @@ Every skip prints why. Grouped by cause, largest first:
 
 The `fs_server` group is the one that is not about this machine. It is a toolchain failure and
 it is worth stating exactly, because the next person to try will otherwise spend an afternoon on it.
-`fs_server` links the vendored RedoxFS engine, which depends on the `aes` crate unconditionally
-(its encrypted-volume support is not behind a feature), and building `aes` for
-`x86_64-unknown-none` ends in
+`fs_server` linked the vendored RedoxFS engine, which depended on the `aes` crate unconditionally
+(its encrypted-volume support was not behind a feature), and building `aes` for
+`x86_64-unknown-none` ended in
 
 ```
 rustc-LLVM ERROR: Do not know how to split the result of this operator!
@@ -88,10 +88,9 @@ rustc-LLVM ERROR: Do not know how to split the result of this operator!
 at every optimization level, zero included. The cause is the target spec rather than the crate:
 `x86_64-unknown-none` is `-mmx,-sse,+soft-float`, so LLVM has no 128-bit vector register to legalize
 an AES block into and no scalar fallback for that operator. Nothing on this side fixes it. The two
-routes out are a RedoxFS built without its crypto (a patch against a vendored crate, which
-`patches/README.md` is the place for) or an x86 userspace target that keeps SSE. Both are their own
-work, and until one of them happens x86 has no filesystem, which also means there is no point
-attaching a disk to the runner.
+routes out were a RedoxFS built without its crypto (a patch against a vendored crate, which
+`patches/README.md` was the place for) or an x86 userspace target that keeps SSE. The RedoxFS server
+and engine left the tree in milestone 1132 (nifeos/nife#5356), and x86_64 serves the ext4 file disk.
 
 ### Four bugs userspace found, and every one had been latent since the day it was written
 

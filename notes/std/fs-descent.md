@@ -169,9 +169,9 @@ notes/fs-server.md and §27 recorded an open item, that an end-to-end write "loo
 allocator commit on bare metal even on a pristine image". It does not. Driven through `std::fs`, a
 write to the file the image ships completes on both ISAs and reads back through the server. The part
 a cache cannot fake is that it reads back byte for byte when the host tool reopens the image
-afterwards with the pinned engine. That check is in the gate (`redoxfs_check_after_run` compares
-`scratch` against the fixture, and `mkredoxfs` rewrites it to a placeholder before every run, so the
-check passing means this run's guest write landed).
+afterwards with `e2fsck` and `debugfs`. That check is in the gate (`file_disk_check_after_run`
+compares `scratch` against the fixture, and `make_file_disk` rebuilds the volume before every run,
+so the check passing means this run's guest write landed).
 
 The likely reason is the fix/interrupt-delivery change of 2026-07-29, which put the block server
 back on

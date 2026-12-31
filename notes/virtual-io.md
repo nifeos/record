@@ -111,11 +111,13 @@ device. A machine without the bus reports zero slots.
 Block devices share one ordering, the roster's row order: every
 virtio-mmio slot in slot order, then every modern virtio-pci function in bus:device.function order.
 `disk_service::devices` lists the roster in the same order, so a listing and a wiring cannot
-disagree about which disk is which. On aarch64 and riscv64 both boards have five mmio block
-devices, attached nifefs first and RedoxFS second, so every ordinal a wiring asks for resolves
-before the PCI half. `q35` has no virtio-mmio bus (`arch::x86_64::mmu::VIRTUAL_IO_SLOTS` is 0), so
-ordinal 0 is the first `virtio-blk-pci` function, attached in the same order. The FS server drives
-ordinal 1, the crash test ordinal 2, and the roster wirings 3 and 4.
+disagree about which disk is which. On aarch64 every disk is a `virtio-blk-pci` function behind the
+SMMU, in bus:device.function order. On riscv64 the board has four virtio-mmio block devices,
+attached nifefs first and the file disk second, with the GPT and blank disks at 2 and 3 and the
+ext4 leg's disk at 4, so every ordinal a wiring asks for resolves before the PCI half. `q35` has no
+virtio-mmio bus (`arch::x86_64::mmu::VIRTUAL_IO_SLOTS` is 0), so ordinal 0 is the first
+`virtio-blk-pci` function, attached in the same order. The file server drives ordinal 1, the GPT
+disk ordinal 2 and the blank disk ordinal 3; the ext4 leg's disk is ordinal 4.
 
 The halves are not symmetric. Resolving a PCI ordinal brings the function up: it sizes and assigns
 BARs and enables decoding and bus mastering. The mmio half reads two identity registers. So
@@ -223,7 +225,7 @@ One binary carries several roles, each called from a `_start`:
 - `run_block_server` is the long-lived block server the FS server calls.
 
 A one-shot role exits rather than spinning. A leaked spinner stays on a run queue, and enough of
-them starve a later heavy test (the RedoxFS mount) past the hang watchdog.
+them starve a later heavy test (the file server's mount) past the hang watchdog.
 
 ### Feature negotiation
 

@@ -1,5 +1,7 @@
 # What a directory walk costs on nife
 
+Measured on the RedoxFS server, which left the tree in milestone 1132 (nifeos/nife#5356); the numbers are a record of it.
+
 *(Milestone 121 (`ripgrep` on nife: enumeration as a capability, and what the walk costs). Measured
 2026-09-26 by lane `milestone/121-ripgrep`. The page's stem and the crate's name,
 `walk_pricing`, are provisional; calef names things.)*
