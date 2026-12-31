@@ -154,8 +154,8 @@ slot. Every new name here is provisional.
   phrase: an unknown version, an unknown, duplicate or missing tag, a layout break, nonzero
   reserved or padding bytes, and a CRC-32 mismatch. Two more reasons, `NoHeader` and `Truncated`,
   cover an empty partition and a short buffer. `MemberHeader::encode` writes only version 2. Host tests
-  cover the round trip, every refusal, version 1 as before, and a flip of every byte of the 188
-  and of the padding. A fuzz target is not added, because the fuzz job is at its eighteen-target
+  cover the round trip, every refusal, version 1 as before, and a flip of every byte of the
+  header and of the padding. A fuzz target is not added, because the fuzz job is at its eighteen-target
   budget; the crate's `BUGS` records that. The ruling leaves two points open, and the chooser refuses
   both strictly for now. A zero-length member is a layout break. So is a member inside the header block.
 - **Done.** Part 4b: the archive writer is `crates/initial_ramdisk_writer` (provisional name), which
@@ -165,9 +165,11 @@ slot. Every new name here is provisional.
   programs in and writes the file out. Checked: `cargo xtask base-image x86_64` wrote a
   9,391,104-byte archive with the same SHA-256 before and after the move, and a fixture archive in
   the crate's tests holds the digest the old packer gave it.
-- **Outstanding.** Part 4c makes the chooser (`uefi_loader/src/chooser.rs`) call `members::parse`,
-  load the members and print each refusal's phrase, and teaches xtask to write version 2. It also widens `boot_slot::members` from the 188 bytes part 4a
-  wrote to the 252 bytes ruled below: the two digest fields, the CRC range and the padding check.
+- **Done.** Part 4c (nifeos/nife#5556): the x86_64 chooser reads version 1 and version 2 slots.
+  For version 2 it loads the kernel and archive members itself, verifies each member's SHA-256,
+  and copies the header's two digests to the command line. It prints a refused header's phrase and
+  skips the slot for this boot. `boot_slot::members` writes the ruled 252 bytes, and `xtask` writes
+  version 2 slots from the composed image, which `cargo xtask update-boot` stages and boots.
 - **Done.** Part 6: the system manifest (ruled 2026-11-01 UTC; step 1). `crates/system_manifest`
   (provisional) is the format in code: a `version 1` line, a `progenitor <stem>` line naming the
   package that carries the progenitor, then `<stem> sha256:<hex>` per package, sorted, no blank
@@ -179,7 +181,7 @@ slot. Every new name here is provisional.
   (mismatch, missing or unlisted). `cargo xtask base-image` writes `system-manifest` (provisional
   file name) beside `initrd.img`, reads it back through the parser and refuses a composition whose
   progenitor package is not listed.
-- **Outstanding.** Part 4: the slot becomes a version 2 header naming members, the kernel, the
+- **Done.** Part 4 (parts 4a to 4c): the slot holds a version 2 header naming members, the kernel, the
   composed archive and the system manifest (ruled 2026-10-31 UTC; the version 1 header stays
   readable). The chooser loads the kernel and archive itself. Milestone 1338 (basalt publishes an
   installable system) publishes the kernel package, which is interim. Milestones 695 (the kernel takes two digests
@@ -201,7 +203,7 @@ slot. Every new name here is provisional.
   provisional (restrictive first). Step 3, the loader's two digests, is milestone
   607's item 6 and not this block's.
 
-- **Outstanding.** Ruled 2026-11-01 (UTC), part 4's header. Version 2 is 252 bytes in a 4096-byte block, the rest
+- **Recorded.** Ruled 2026-11-01 (UTC), part 4's header. Version 2 is 252 bytes in a 4096-byte block, the rest
   zero. The fields are magic 8, version 4, reserved zero 4 and three 56-byte entries (tag 8, offset 8,
   length 8, SHA-256 digest 32). Then come the progenitor's SHA-256 digest 32 and the base digest 32
   (the digest of the archive's `program_measurements` table). A CRC-32 of bytes 0 to 248 sits at bytes 248 to 252. The

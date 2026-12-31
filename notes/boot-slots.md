@@ -128,8 +128,8 @@ trust this needs:
 
 | failure | caught | by what |
 |---|---|---|
-| the slot was never written, or its header is corrupt | yes, same boot | the header's own CRC |
-| the copy into the slot died partway | yes, same boot | the image CRC in the header |
+| the slot was never written, or its header is corrupt | yes, same boot | the header's own CRC; skipped for this boot, nothing written |
+| the copy into the slot died partway | yes, same boot | the image CRC (version 1) or a member's SHA-256 (version 2); the slot is given up |
 | the image is not a PE the firmware will start | yes, same boot | `LoadImage` refuses, next slot |
 | the image starts and returns an error | yes, same boot | `StartImage` returns, next slot |
 | **the image starts and hangs** | yes, **next** boot | the try spent before the handoff |
