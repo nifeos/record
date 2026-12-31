@@ -85,7 +85,7 @@ maintainer, not by a ruling.
 | 6 | 815 | | `e1000e_ethernet`: [its first publish](../roadmap/1057-e1000e-outside-review/first-publish.md). The name decision 0333 gives `e1000e` |
 | 7 | 816 | | `designware_ethernet_quality_of_service`: [its first publish](../roadmap/1074-designware-ethernet-outside-review/first-publish.md). The name decision 0333 gives `designware_ethernet` |
 | 8 | 817 | | `designware_mobile_storage`: [its first publish](../roadmap/1050-designware-mobile-storage-outside-review/first-publish.md) |
-| 9 | 818 | | `jh7110_entropy`: [its first publish](../roadmap/1049-jh7110-entropy-release-review/first-publish.md). The soak pilot |
+| 9 | 818 | | `jh7110_entropy`: [its first publish](../roadmap/1049-jh7110-entropy-release-review/first-publish.md). The soak pilot. The names are ruled; the soak needs a new judgment on a later tag that carries the ruled names (partsfoundry/jh7110_entropy#71) |
 | 10 | 819 | | `jh7110_clock_and_reset`: [its first publish](../roadmap/1072-jh7110-clock-and-reset-outside-review/first-publish.md). Published |
 | 11 | 1158 | | Contract: `block_roster_contract`, folded into `moho_abi`: [its milestone](../roadmap/1158-block-roster-contract-release-review.md) |
 | 12 | 1162 | | Contract: `entropy_contract`, folded into `moho_abi`: [its milestone](../roadmap/1162-entropy-contract-release-review.md) |
@@ -142,7 +142,7 @@ owns the work. A blocked issue names its blockers in `Blocked-by:` lines. An iss
 | 6 | the receive tail on the I219 (bench), the combine findings, the releases of `memory_address_kinds`, `ethernet_link_state` and `ethernet_physical_layer_device`, the publish, nife by version | partsfoundry/e1000e_ethernet#87, partsfoundry/e1000e_ethernet#88, partsfoundry/memory_address_kinds#19, partsfoundry/e1000e_ethernet#90, nifeos/nife#5119 |
 | 7 | item 16 of 1074 (bench), the dependency pins by release tag and a later tag, the releases of `memory_address_kinds`, `ethernet_link_state` and `ethernet_physical_layer_device`, the publish, nife by version | partsfoundry/designware_ethernet_quality_of_service#60, partsfoundry/designware_ethernet_quality_of_service#94, nifeos/nife#5402, partsfoundry/memory_address_kinds#19, partsfoundry/designware_ethernet_quality_of_service#59, nifeos/nife#5120 |
 | 8 | the eMMC run (bench), the `memory_address_kinds` release, the names round and a later tag, the publish, nife by version | partsfoundry/designware_mobile_storage#80, partsfoundry/memory_address_kinds#19, partsfoundry/designware_mobile_storage#105, nifeos/nife#5112 |
-| 9 | the names round and a later tag, the publish, nife by version | partsfoundry/jh7110_entropy#70, partsfoundry/jh7110_entropy#71, nifeos/nife#5115 |
+| 9 | a later tag that carries the ruled names and the soak judged at it, the publish, nife by version | partsfoundry/jh7110_entropy#71, nifeos/nife#5115 |
 | 11 to 13 and 25 to 32 | nothing; each contract has folded into `moho_abi` |  |
 | 17, 20 and 21 | nothing; not published, as ruled |  |
 | 18 | the four steps of [the publish decision](../roadmap/1087-domain-name-system-outside-review/first-publish.md#the-publish-decision), the publish, nife by version | partsfoundry/domain_name_stub_resolver#49 |
