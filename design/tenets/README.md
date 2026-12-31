@@ -32,3 +32,4 @@ rows would crowd the glossary index. `script/lint` reads `notes/*.md` without re
 | [codebase-rules.md](codebase-rules.md) | what each of the seven codebase rules buys, with its examples |
 | [git-in-a-worktree.md](git-in-a-worktree.md) | why commit-early and curate-later are not opposites, and the worktree hazards behind each rule |
 | [project-history.md](project-history.md) | the two renames, the symlink, and the pivot from learning project to demonstrator |
+| [work-in-the-open.md](work-in-the-open.md) | why work is public by default, and the two reasons that keep something private |
