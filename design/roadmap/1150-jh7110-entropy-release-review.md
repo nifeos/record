@@ -18,8 +18,8 @@ sets its form. Two blocks carry "release review" in their names. The baseline is
 (`jh7110_entropy` is ready to publish), [its block](1049-jh7110-entropy-release-review.md), which
 did for this crate what the outside reviews did for the others. `notes/crate-reviews/` holds no
 package for this crate.
-1049's open items stay its own. The names it ratified stand, and no later naming rule reopens
-one. Three of its rulings meet comparator evidence and stand below as doors D5, D7 and D9.
+1049's open items stay its own. The names it ratified stand, except `byte_count` (*Names*). Three
+of its rulings meet comparator evidence and stand below as doors D5, D7 and D9.
 
 Reuse: the prior-art table weighs each hardware random number generator crate a caller could take.
 
@@ -43,8 +43,8 @@ Reuse: the prior-art table weighs each hardware random number generator crate a 
 
 ## Open decisions
 
-None. The architect ruled the doors on 2026-12-01 (UTC), under *One-way doors*. The names wait on
-the architect's round, under *Names*.
+None. The doors were ruled on 2026-12-01 (UTC), under *One-way doors*, and the names under
+*Names*.
 
 ## Goal
 
@@ -292,17 +292,18 @@ The architect ruled each door on 2026-12-01 (UTC), option A.
 
 ## Names
 
-Ratified provisionally by the maintainer on 2026-12-02 (UTC); the architect's round waits until the
-crate asks for the publish go.
+Ruling of 2026-12-31 (UTC) on
+[partsfoundry/jh7110_entropy#83](https://github.com/partsfoundry/jh7110_entropy/pull/83#issuecomment-8238756318):
+the four groups stand, two renamed: `sequence::SequenceError` is `sequence::Error` and
+`Error::bytes_served` is `served_length_bytes`. Outside them, `TakenBytes::byte_count` and
+`Pool::take`'s parameter are `length_bytes`, replacing the earlier ratification of `byte_count`.
 
-- partsfoundry/jh7110_entropy#43: `Error`, its fields `bytes_served` and `source`, and the message text
+- partsfoundry/jh7110_entropy#43: `Error`, its fields `served_length_bytes` and `source`, and the message text
   `the generator refused after N bytes were served`.
-- partsfoundry/jh7110_entropy#45: `Status`, `InterruptStatus`, `Status::from_bits`, `Status::bits`,
-  `InterruptStatus::from_bits`, `InterruptStatus::bits`, and the `Debug` text `Ready(..)`.
-- partsfoundry/jh7110_entropy#46: the module `sequence`; `RegisterAccess`, `RegisterAccess::read` and
-  `RegisterAccess::write`; `bring_up`, `reseed` and `generate`; `SequenceError` and its variants
-  `Busy`, `ReseedTimedOut`, `GenerationTimedOut`, `Lockup`, `Unseeded` and `WrongOutputWidth`,
-  with their six messages.
+- partsfoundry/jh7110_entropy#45: `Status`, `InterruptStatus`, their `from_bits` and `bits`, and `Debug` text `Ready(..)`.
+- partsfoundry/jh7110_entropy#46: the module `sequence`; `RegisterAccess`, its `read` and `write`;
+  `bring_up`, `reseed` and `generate`; `sequence::Error`, variants `Busy`, `ReseedTimedOut`,
+  `GenerationTimedOut`, `Lockup`, `Unseeded` and `WrongOutputWidth`, with six messages.
 - partsfoundry/jh7110_entropy#42: the example `polling_driver`.
 
 ## Evidence for the shared decisions
@@ -337,7 +338,7 @@ crate asks for the publish go.
 
 ## Follow-on
 
-- **Recorded.** The names stay provisional until the architect's round.
+- **Recorded.** The names are ruled; *Names* records them.
 
 ## Done when
 
