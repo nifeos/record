@@ -132,7 +132,7 @@ while true; do head -c 104857600 /dev/zero | nc -l 9494; done
 In a third, the TFTP server, left running: `script/board-netboot`.
 
 Then build, and capture while you power-cycle radon (its own outlet, or its USB-C lead; never another
-outlet, and never a USB hub; which outlet is which is kept off-tree by the maintainers):
+outlet, and never a USB hub):
 
 ```sh
 git log -1 --format=%h

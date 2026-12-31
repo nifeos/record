@@ -4,7 +4,7 @@ raised: 2026-12-01
 milestone_dependencies: 242, 1035, 1111
 decision_dependencies: none
 machine_requirements: an x86_64 PC with an xHCI controller behind an IOMMU, a monitor, its serial console, and the USB devices listed under "What the architect brings"
-specific_machine: xenon (the one machine where nife's xHCI driver has run; the maintainers keep unit-specific details off-tree)
+specific_machine: xenon (the one machine where nife's xHCI driver has run)
 needs_person: yes
 ---
 # 1209. The USB host crate runs on silicon
@@ -82,8 +82,7 @@ What the probe never does, each enforced in its code and checked by a unit test 
   Leonardo and the Pico SDK's USB serial both treat 1200 baud (on the Leonardo, with the data
   terminal ready line dropped) as the signal to reset into their boot loaders.
 - It never prints a serial-number string. It reads `iSerialNumber` because the plan does, and
-  logs only the string's index and its length. The string is unit-specific and stays off every
-  tree.
+  logs only the string's index and its length.
 
 Two driver pieces the probe needs:
 
@@ -146,11 +145,10 @@ and the same port, from a Linux live image booted on xenon:
 - INQUIRY against the vendor, model and revision files of the SCSI device in sysfs.
 - Line coding against what `stty` sets and reads on `/dev/ttyACM<n>`.
 
-The fixture keeps the Linux bytes when they are the same, so CI repeats the comparison. The
-session strips serial-number strings from every Linux capture before anyone commits it (`lsusb -v`
-prints `iSerial` with the string), and the probe never prints them.
+The fixture keeps the Linux bytes when they are the same, so CI repeats the comparison. The session
+commits each Linux capture as read. The probe prints no serial-number string.
 
-The cleaned transcripts land in nife's `bench/xenon-<date>/`, as the other bench sessions' do.
+The transcripts land in nife's `bench/xenon-<date>/`, as the other bench sessions' do.
 
 ## The bench session
 
@@ -283,7 +281,7 @@ first, and the session confirms them on silicon afterwards.
 
 - nife has merged the probe behind its feature, with the unit tests that hold its three
   never-rules.
-- The session ran on xenon, its cleaned transcripts are in nife's `bench/`, and the checklist item
+- The session ran on xenon, its transcripts are in nife's `bench/`, and the checklist item
   links them.
 - The crate has merged the fixtures, their Linux comparisons and their test.
 - Each count condition of the publish gate holds, and the first-publish appendix of 1111 says so.
@@ -293,5 +291,4 @@ first, and the session confirms them on silicon afterwards.
 The USB host crate has met one real device, a boot keyboard on xenon. A probe build of nife
 enumerates every device on every port through hubs with the crate's plan, runs each class
 module's find function and one read-only exchange per class, and logs every byte. The captures
-become crate fixtures checked against Linux's reading of the same devices, with serial numbers
-withheld. The first publish waits on this run; the tag does not.
+become crate fixtures checked against Linux's reading of the same devices. The first publish waits on this run; the tag does not.

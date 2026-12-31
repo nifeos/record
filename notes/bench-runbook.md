@@ -12,11 +12,10 @@ reference columns, which operating systems an evening installs and which rows it
 
 ## Before touching any machine
 
-The maintainers keep each machine's unit-specific details in a private checkout, not in this
-repository: which serial device is a board's, which outlet powers it, and which outlets and hubs
-must never lose power. Ask the person where that checkout is, and read its `README.md` before
-touching any hardware. Follow its warnings over any runbook here. Never quote it or name anything
-from it in public text: a commit, a pull request, an issue or a note.
+Read the notes for the machine before touching any hardware, and follow their warnings over any
+runbook here. Never switch any outlet except the board's own, and never unplug or power-cycle a USB
+hub: other machines and drives hang off them. Ask the person at the bench before anything else that
+is physical.
 
 ## The three machines, honestly
 

@@ -10,9 +10,7 @@ questions here. Checks 7 and 8 take a second boot, step 3.
 
 ## Before anything else
 
-- Read the off-tree bench instructions first, as
-  [the bench runbook](bench-runbook.md#before-touching-any-machine) says, and follow their warnings
-  over anything here.
+- Read [the bench runbook](bench-runbook.md#before-touching-any-machine) first, and follow its warnings over anything here.
 - Power off before you touch the M.2 slot. Seat the drive and fit its screw with the board
   unpowered. The slot takes an M-key 2230, 2242, 2260 or 2280 drive.
 - Nothing on this page writes the drive. The first boot reads the drive's configuration space and

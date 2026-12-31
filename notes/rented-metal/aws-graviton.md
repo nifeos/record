@@ -17,8 +17,7 @@ What is already known, and from where, is in
 [the survey's AWS appendix](../aarch64-modern-board-survey/aws-graviton-metal.md). It answers all
 four only by inference or from third parties.
 
-Everything here is generic. Account-specific facts (the account number, keys, the region chosen,
-the budget's address) are kept off-tree by the maintainers.
+Everything here is generic.
 
 **Not yet run.** Every AWS step is a reading of AWS's documentation on 2026-10-21 (UTC), listed
 under Sources. The scripts were exercised against a stub `aws` that answers every call, so their

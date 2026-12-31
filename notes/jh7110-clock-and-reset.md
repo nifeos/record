@@ -172,7 +172,7 @@ written.
 
 Everything `notes/visionfive2.md`'s bench runbook already lists: the card, the DIP switches on
 QSPI, the serial chain, and USB-C power. Nothing new. Power-cycle only radon's own outlet (milestone
-224); **never switch any other outlet.** Which is which is kept off-tree by the maintainers.
+224); **never switch any other outlet.**
 
 ### Build and copy
 

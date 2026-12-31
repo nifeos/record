@@ -68,8 +68,7 @@ ruled, green, independent pull requests arms this one.
 
 The job needs `gh` credentials and a Python with `tomllib` on its `PATH`, as the snapshot job
 already has. Installing it is a change to the host, so an architect approves it. Its shape and the
-reasoning live in `notes/project-metrics.md` beside the snapshot job's; unit-specific details are
-kept off-tree by the maintainers.
+reasoning live in `notes/project-metrics.md` beside the snapshot job's.
 
 ## What this does not fix
 

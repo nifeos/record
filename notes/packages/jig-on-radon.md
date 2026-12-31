@@ -38,8 +38,7 @@ script/board-console --board radon --port /dev/cu.usbmodem<id> --for 5m --until 
     --log bench/radon-$(date -u +%F)/801-jig-today.log
 ```
 
-Power-cycle radon at its own outlet (never another outlet, and never a USB hub; which is which is
-kept off-tree by the maintainers). At `$`, type `jig update`, then `jig install ioping`. Each line
+Power-cycle radon at its own outlet (never another outlet, and never a USB hub). At `$`, type `jig update`, then `jig install ioping`. Each line
 it prints is the record; the proposal predicts a refusal at the resolver, the TLS client or the
 index store, and the log says which. `reboot` puts the board back for the next step.
 

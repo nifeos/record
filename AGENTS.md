@@ -76,5 +76,4 @@ The baselines the ratchets hold the record to are the record's rows of nife's:
 
 A change to the record lands here, through this repository's pull requests. A change to code lands
 in nife. When a record change waits for a nife change, the record's pull request names the nife
-one, and not the other way round. The maintainers keep unit-specific details of their machines
-off this tree.
+one, and not the other way round.
