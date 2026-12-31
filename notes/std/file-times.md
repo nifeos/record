@@ -64,11 +64,10 @@ assert_eq!(f.metadata()?.modified().unwrap_err().kind(), ErrorKind::Unsupported)
 
 BUGS:
 
-- A file nife writes while the clock reads unknown shows early 1970. Once the clock page knows the
-  time, the FS server stamps from the wall clock. Before that every mutation stamps a counter
-  (notes/touch.md's `BUGS`), and the contract says Unix seconds. So `modified()` of such a file is
-  `UNIX_EPOCH` plus a few seconds. The PAL cannot tell, because `SETMTIME_AT` may legitimately assert
-  a small number.
+- A file nife writes while the clock reads unknown shows September 2020. Once the clock page knows the
+  time, the FS server stamps from the wall clock. Before that the first change is stamped 1,600,000,000
+  and each later one a second more (notes/touch.md's `BUGS`), and the contract says Unix seconds. The
+  PAL cannot tell, because `SETMTIME_AT` may legitimately assert a small number.
 - A write only ever moves a timestamp forward. The server's stamps never go backward: it gives the
   later of the wall time and the last stamp (notes/touch.md's `BUGS`). A file the host tool made keeps its host time through
   any write with an earlier stamp, which is every write while the clock reads unknown. A file that `set_times` moved to the future

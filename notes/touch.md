@@ -184,12 +184,12 @@ mtime probes are not (yet) independently witnessed from the host. See `BUGS`.
 
 ## BUGS
 
-- **While the clock is not set, stamps are a counter.** Until the clock page reports a set clock, and
-  for a server with no clock page (the crash tests' servers), every stamp is a counter that starts at
-  2 and adds one per stamp. The server reads it as Unix seconds, so a file stamped then shows a time
-  in January 1970 (notes/std/file-times.md has what `std` makes of it). Once the clock is set, stamps
-  continue from the later of the wall time and the last stamp. They never go backward, and a file
-  stamped before that keeps its 1970 time until something changes it.
+- **While the clock is not set, stamps are a stand-in time.** Until the clock page reports a set clock,
+  and for a server with no clock page (the crash tests' servers), the first stamp is 1,600,000,000
+  (September 2020) and each later one a second more. The server reads it as Unix seconds, so a file
+  stamped then shows a time in September 2020 (notes/std/file-times.md has what `std` makes of it).
+  Once the clock is set, stamps continue from the later of the wall time and the last stamp. They
+  never go backward, and a file stamped before that keeps its 1970 time until something changes it.
 - **`-t` accepts RFC 3339, not Unix's compact `[[CC]YY]MMDDhhmm[.ss]]`.** See "`-t`'s syntax" above
   for why. A script written against Unix's `touch -t` syntax will not work unmodified here.
 - **No `-c` (don't create)**, because Unix's `-c` exists to suppress the create half, and there is
