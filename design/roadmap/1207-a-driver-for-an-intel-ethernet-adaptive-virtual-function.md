@@ -185,7 +185,8 @@ other device's.
 
 ## The bench
 
-The bench is a virtual function passed by VFIO into a virtual machine that boots nife. The run needs:
+The bench is a virtual function passed by VFIO into a virtual machine that boots nife.
+The run needs:
 
 - The host's IOMMU on, with interrupt remapping, and the function in an IOMMU group of its own.
 - A physical function that offers SR-IOV and function-level reset, so the host can create a virtual

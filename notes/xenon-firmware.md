@@ -7,7 +7,8 @@ Dell OptiPlex 7050 Micro, BIOS revision 1.27.0. Every setting below was read off
 calef on 2026-09-04 during the first light of milestone 87 (the x86_64 bare-metal machine) (`notes/x86-uefi-boot.md`).
 
 The originals are 70 `.HEIC` files, named `..._o_IMG_40NN.HEIC`. They are **not in this
-repository**: 120 MB of a format no browser renders. This note is the record and the photographs are the negatives, so each entry carries its `IMG_` number.
+repository**: 120 MB of a format no browser renders. This note is the record and the photographs are
+the negatives, so each entry carries its `IMG_` number.
 
 Anybody who changes a setting at the bench owes this file an edit; the next lane reads it instead of
 walking to the machine.

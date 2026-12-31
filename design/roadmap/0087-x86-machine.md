@@ -86,8 +86,8 @@ never covered on this machine.
 ## What the screen showed, and a finding that was nearly invented
 
 The framebuffer console worked: the tour was legible on the panel during boot (calef, at the bench).
-A photograph taken after the halt (`IMG_4143`, filed with the originals) shows a sparse dotted grid, which is the panel after the
-machine stopped rather than anything nife drew.
+A photograph taken after the halt (`IMG_4143`, filed with the originals) shows a sparse dotted grid,
+which is the panel after the machine stopped rather than anything nife drew.
 
 Recorded because a maintainer, reading that photograph alone, had begun drafting a finding that
 the framebuffer console was broken on xenon, citing `uefi_loader`'s own stride warning. calef's

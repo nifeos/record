@@ -82,4 +82,7 @@ Read [the bench runbook](../../../notes/bench-runbook.md) before touching anythi
 
 ## What the log holds
 
-A board log carries the board's serial number, its MAC addresses and private local addresses. Commit the logs as the board printed them, as the runs of milestone 1049 (`jh7110_entropy` is ready to publish: the release review's findings) did. The judge reads only the banner and the `true_random_number_generator` lines.
+A board log carries the board's serial number, its MAC addresses and private local addresses. Commit
+the logs as the board printed them, as the runs of milestone 1049 (`jh7110_entropy` is ready to
+publish: the release review's findings) did. The judge reads only the banner and the
+`true_random_number_generator` lines.

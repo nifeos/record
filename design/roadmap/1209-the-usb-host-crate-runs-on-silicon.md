@@ -289,6 +289,7 @@ first, and the session confirms them on silicon afterwards.
 ## Index row
 
 The USB host crate has met one real device, a boot keyboard on xenon. A probe build of nife
-enumerates every device on every port through hubs with the crate's plan, runs each class
-module's find function and one read-only exchange per class, and logs every byte. The captures
-become crate fixtures checked against Linux's reading of the same devices. The first publish waits on this run; the tag does not.
+enumerates every device on every port through hubs with the crate's plan, runs each class module's
+find function and one read-only exchange per class, and logs every byte. The captures become crate
+fixtures checked against Linux's reading of the same devices. The first publish waits on this run;
+the tag does not.

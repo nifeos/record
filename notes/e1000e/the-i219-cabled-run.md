@@ -16,10 +16,12 @@ the prompt into a Claude session started in a checkout of nife on `main`, on the
 xenon's serial adapter and shares a local network with xenon:
 
 > You are running the I219 cabled run on xenon. Read `notes/e1000e/the-i219-cabled-run.md` in
-> nifeos/record, and run every command it gives in this nife checkout. Follow it step by step, from "Before anything else" to "Record the result". Read [the bench runbook](../bench-runbook.md) before you touch anything, and never switch an outlet or unplug a
-> USB hub: ask me for every power cycle and for anything physical. Ask before you open the serial
-> port or write the stick. Do not claim a pass that did not run. Stop and tell me at every stop
-> condition the page lists, and finish by showing me the filled results table.
+> nifeos/record, and run every command it gives in this nife checkout. Follow it step by step, from
+> "Before anything else" to "Record the result". Read [the bench runbook](../bench-runbook.md)
+> before you touch anything, and never switch an outlet or unplug a USB hub: ask me for every power
+> cycle and for anything physical. Ask before you open the serial port or write the stick. Do not
+> claim a pass that did not run. Stop and tell me at every stop condition the page lists, and finish
+> by showing me the filled results table.
 
 ## What this decides, and what it does not
 
@@ -63,7 +65,8 @@ other than zero, stop and report it before building anything.
 
 ## Before anything else
 
-1. **Read [the bench runbook](../bench-runbook.md#before-touching-any-machine)** and follow its warnings over anything here.
+1. **Read [the bench runbook](../bench-runbook.md#before-touching-any-machine)** and follow its
+   warnings and the ones here, the stricter where they differ.
 2. **The rules for the whole session.**
    - Never switch any outlet, and never unplug or power-cycle a USB hub. Every power cycle and
      every key at xenon's firmware is the person's: ask in one sentence and wait.

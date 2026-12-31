@@ -12,10 +12,11 @@ reference columns, which operating systems an evening installs and which rows it
 
 ## Before touching any machine
 
-Read the notes for the machine before touching any hardware, and follow their warnings over any
-runbook here. Never switch any outlet except the board's own, and never unplug or power-cycle a USB
-hub: other machines and drives hang off them. Ask the person at the bench before anything else that
-is physical.
+Read the notes for the machine before touching any hardware. Where they and this page differ, follow
+the stricter warning. Ask the person at the bench which outlet and which serial device are the
+board's. Never switch any other outlet, and switch the board's own only where the procedure says
+that you may. Never unplug or power-cycle a USB hub: other machines and drives hang off them. Ask
+the person before anything else that is physical.
 
 ## The three machines, honestly
 

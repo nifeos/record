@@ -119,5 +119,6 @@ hub port digits after the first.
 The firmware names its boot entries with the sticks' serial numbers, so a serial capture begun at
 power-on holds them although the probe prints none. `lsusb -v` and `dmesg` hold them too. A device
 may also repeat its serial number in its product string or INQUIRY data. File the transcripts in
-nife's `bench/xenon-<date>/`, the probe's and Linux's side by side. A dump line names its device, kind, offset and length, so a script can cut fixtures
-from the log by name; that and the publish gate are the milestone's, after the session.
+nife's `bench/xenon-<date>/`, the probe's and Linux's side by side. A dump line names its device,
+kind, offset and length, so a script can cut fixtures from the log by name; that and the publish
+gate are the milestone's, after the session.

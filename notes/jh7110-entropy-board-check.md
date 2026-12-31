@@ -35,7 +35,8 @@ uses the kernel, which pins an older commit of the crate than the one the releas
 
 ## Before anything else
 
-1. **Read [the bench runbook](bench-runbook.md#before-touching-any-machine)** and follow its warnings over anything here.
+1. **Read [the bench runbook](bench-runbook.md#before-touching-any-machine)** and follow its
+   warnings and the ones here, the stricter where they differ.
 2. **The rules for the whole session.**
    - Never switch any outlet, the board's included, and never unplug or power-cycle a USB hub.
      Every power cycle is the person's: ask in one sentence and wait.

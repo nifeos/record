@@ -11,10 +11,10 @@ needs_person: yes
 # 192. A keyboard on real silicon: the input half of every graphical story, which nothing owns
 
 Journey 3 (login to `kilo` on real silicon) needs a keyboard on real hardware. Built on xenon
-2026-12-04 (UTC) by option B, milestone 242: `echo hello` typed on a USB keyboard plugged into
-xenon printed `hello` on the monitor plugged into xenon. nife's `bench/xenon-2026-12-04/README.md`
-(nifeos/nife@94fb8c082e) records the boot, and a photograph of the monitor shows the output. Option A's wiring is built and has not run on a board; "What
-option A built" below says what it is.
+2026-12-04 (UTC) by option B, milestone 242: `echo hello` typed on a USB keyboard plugged into xenon
+printed `hello` on the monitor plugged into xenon. nife's `bench/xenon-2026-12-04/README.md`
+(nifeos/nife@94fb8c082e) records the boot, and a photograph of the monitor shows the output. Option
+A's wiring is built and has not run on a board; "What option A built" below says what it is.
 
 **Decided 2026-08-30 by calef:** *"we will do Option A first and follow with Option B
 later."* Both options are in scope; the decision is their order, not a choice between them.
