@@ -1,7 +1,8 @@
 ---
-status: PARTIAL
+status: BUILT
 raised: 2026-08-31
-delivered_by: partsfoundry/designware_ethernet_quality_of_service#23, partsfoundry/e1000e_ethernet#61, partsfoundry/extensible_host_controller_interface#79, partsfoundry/non_volatile_memory_express#101, nifeos/moho_abi#50, nifeos/moho_abi#100, nifeos/memory_region_heap#10, partsfoundry/page_frames#11, partsfoundry/page_tables#29
+built: 2026-12-31
+delivered_by: partsfoundry/designware_ethernet_quality_of_service#23, partsfoundry/designware_mobile_storage#104, partsfoundry/e1000e_ethernet#61, partsfoundry/extensible_host_controller_interface#79, partsfoundry/extensible_host_controller_interface#81, partsfoundry/non_volatile_memory_express#101, partsfoundry/page_frames#11, partsfoundry/page_tables#29, partsfoundry/page_tables#30, nifeos/basalt#409, nifeos/caretaker_start_conventions#8, nifeos/caretaker_start_conventions#20, nifeos/ext4#26, nifeos/file_system_fixture#9, nifeos/memory_region_heap#10, nifeos/memory_region_heap#11, nifeos/moho_abi#50, nifeos/moho_abi#100, nifeos/nife#4268, nifeos/nife#4712, nifeos/nife#5226, nifeos/nife#5227, nifeos/nife#5229, nifeos/nife#5235, nifeos/nife#5245, nifeos/nife#5249, nifeos/nife#5253, nifeos/nife#5276, nifeos/nife#5280, nifeos/nife#5299, nifeos/nife#5329, nifeos/nife#5337, nifeos/nife#5351, nifeos/nife#5408, nifeos/nife#5425, nifeos/nife#5427, nifeos/nife#5472, nifeos/nife#5498, nifeos/nife#5537, nifeos/nife#5538, nifeos/record#927, nifeos/subtree_scope#40, nifeos/user_mode_runtime#31
 milestone_dependencies: none
 decision_dependencies: none
 machine_requirements: none
@@ -113,11 +114,13 @@ grant_contract and grant_plan pin program_argument_contract, and subtree_scope p
 file_system_contract. Each consumer moves when its pin moves.
 
 `VirtualDeviceAddress` has consumers now. Three driver crates expose the address they hand a device
-as a trait method (`bus_address`, `direct_memory_access_bus_address`), and
-non_volatile_memory_express and extensible_host_controller_interface take the same address under a
-`physical_address` name. Under `kernel/src/iommu.rs`'s identity domain the two are equal, which is
-the assumption the type makes visible; under milestone 143 (silicon IOMMU) they differ, and the
-`physical_address` spelling becomes wrong.
+as a trait method, `direct_memory_access_bus_address`, and extensible_host_controller_interface
+names its device addresses the same way. non_volatile_memory_express still calls them
+`physical_address`; its names round is
+[partsfoundry/non_volatile_memory_express#78](https://github.com/partsfoundry/non_volatile_memory_express/issues/78).
+Under `kernel/src/iommu.rs`'s identity domain the two are equal, which is the assumption the type
+makes visible; under milestone 143 (silicon IOMMU) they differ, and the `physical_address` spelling
+becomes wrong.
 
 ## Where the types stop
 
@@ -166,10 +169,21 @@ there to land first.
 
 ## Follow-on
 
-- **Outstanding.** The rest of steps 2 and 3, and steps 4 to 6, read on 2026-12-24 (UTC).
-  [The parts table on nifeos/nife#5110](https://github.com/nifeos/nife/issues/5110#issuecomment-8016783270)
-  lists each part and its state. Step 3 covers the interface breaks of `page_tables`, `page_frames`
-  and `memory_region_heap` (ruled 2026-12-24 UTC, nifeos/memory_region_heap#10).
+- **Done.** The pull requests in `delivered_by` typed the mapping calls, the physical addresses the
+  kernel hands out, moho_abi's wrappers and the driver crates' device addresses. basalt's nife pin
+  moved in [nifeos/basalt#409](https://github.com/nifeos/basalt/pull/409).
+- **Proposed.** The signatures that steps 3 and 4 name and that still take a `u64`:
+  `design/roadmap/proposals/the-address-signatures-milestone-200-left-take-the-types.md`.
+  [nifeos/nife#5565](https://github.com/nifeos/nife/issues/5565) carries every one.
+- **Milestone 1058.** The decision-5 names that call a device's address a physical one stay open for
+  partsfoundry/non_volatile_memory_express: milestone 1058 (the outside review's findings land before
+  its first release) waits on the names round,
+  [partsfoundry/non_volatile_memory_express#78](https://github.com/partsfoundry/non_volatile_memory_express/issues/78).
+  extensible_host_controller_interface's names landed in
+  [partsfoundry/extensible_host_controller_interface#81](https://github.com/partsfoundry/extensible_host_controller_interface/pull/81)
+  and nife's pin to it in [nifeos/nife#5276](https://github.com/nifeos/nife/pull/5276).
+- **Milestone 1194.** MMIO register addresses stop being bare `u64`; the block is
+  `design/roadmap/1194-typing-mmio-register-addresses.md`.
 
 ## Kani
 
@@ -259,9 +273,11 @@ Ruled by calef on 2026-11-30, in this order, since each later one assumes the ea
 - Nothing here types MMIO addresses, which `notes/unsafe-obligations.md` records
   `gic.rs::initialize` taking on trust, and which are physical addresses being used as virtual ones
   through a mapping. That is the next instance of the same problem and is not in scope; milestone
-  1194 takes it up. The MMIO bases in jh7110_clock_and_reset, jh7110_entropy and
-  pci_configuration_space stay `u64` for the same reason. The device tree's `Region::start`, a
-  parent-bus address, stays `u64` (1194).
+  1194 (MMIO register addresses stop being bare `u64`) takes it up, and its issue is
+  [nifeos/nife#5564](https://github.com/nifeos/nife/issues/5564). The MMIO bases in
+  jh7110_clock_and_reset, jh7110_entropy and pci_configuration_space stay `u64` for the same
+  reason. `device_tree_blob` is out of scope for milestone 1194 and types its own addresses; its
+  `Region::start` stays `u64` as the root address space's start.
 - The refactor touches the most delicate code in the project for a benefit that is invisible when
   it works. That is the honest cost, and it is why the sequencing constraint above is not optional.
 
