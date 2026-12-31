@@ -185,8 +185,8 @@ program.
 The write half's numbers are reservations, and on a 128 MiB test boot they add up. `ext4_formatter` gets 48
 stack pages: a full file-server workload peaks at 135,824 bytes (34 pages) on the deeper ISA, and
 creating one filesystem walks less of the tree. The server's own 96 would cost 1.5 MiB more across
-the five `ext4_formatter` runs, whose stacks are never freed. Each run's 384-page (1.5 MiB) heap was
-sized for the maker it replaced; `ext4_formatter`'s own heap use is not measured. `start_maker`
+the five `ext4_formatter` runs, whose stacks are never freed. The maker it replaced sized each run's
+384-page (1.5 MiB) heap; nobody has measured `ext4_formatter`'s own heap use. `start_maker`
 destroys the previous run's region before taking another. When reservations pile up, the symptom is an unrelated test failing to get its budget
 several tests later.
 
@@ -197,7 +197,7 @@ several tests later.
 The write half's entropy refusal is not a policy. A GPT partition and an ext4 volume each carry
 an identifier that must be globally unique. `crates/globally_unique_id_partition_table`
 refuses to invent a GUID (notes/globally-unique-id-partition-table.md). `ext4_formatter` draws the
-volume's identifier from the entropy endpoint it is granted, so a program without the entropy
+volume's identifier from the entropy endpoint in its grant, so a program without the entropy
 rendezvous genuinely cannot make an identifier, and the test checks that it says so rather than
 making one up. A working `ext4_formatter` proves nothing about authority, since every Unix has one
 and it reaches every disk. The test withholds each capability from the same

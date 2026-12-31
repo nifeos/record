@@ -1,6 +1,6 @@
 # A directory walk against Linux on the same machine
 
-Measured on the RedoxFS server, which left the tree in milestone 1132 (nifeos/nife#5356); the numbers are a record of it.
+Superseded.
 
 *(Milestone 606 (a directory walk costs what it does on Linux). Measured 2026-09-26 by lane
 `milestone/606-walk-cost`. The number, the page's stem and every new name here are provisional;

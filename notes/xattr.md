@@ -1,6 +1,6 @@
 # Extended attributes (milestone 57)
 
-The layer described here lived in `redoxfs_server` and left the tree with RedoxFS in milestone 1132 (nifeos/nife#5356). On ext4, extended attributes are ext4's own (ruled 2026-12-01 UTC; §34).
+This layer lived in `redoxfs_server`, which left the tree in milestone 1132 (nifeos/nife#5356). On ext4, extended attributes are ext4's own (§34).
 
 A named byte string attached to a file or a directory. Four verbs, a store the FS server keeps
 above RedoxFS rather than inside it, and one property that is only available where we built it.

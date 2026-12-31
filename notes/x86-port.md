@@ -220,10 +220,11 @@ Every item is a device or a toolchain, and none is `user_mode_runtime` any more.
   addresses a function as `base + (bus << 20 | ...)` with an absolute bus number, and the
   subtraction that looks like the fix names a base below the window `mmu::map_everything` maps.
   Every machine seen reports 0; none has to.
-- ~~No file disk is attached~~: closed by milestone 303. The runner attaches the `-file.img` ext4
-  fixture as a second `virtio-blk-pci` function, and `virtio::find_block_device_n` spans virtio-mmio
-  and virtio-pci so a wiring on a machine with no mmio bus can find it. Milestone 57's GPT and blank
-  disks are attached too.
+- ~~No file disk is attached~~: closed by milestone 303 (x86_64's FS service has a server and no
+  disk it can find). The runner attaches the `-file.img` ext4 fixture as a second `virtio-blk-pci`
+  function, and `virtio::find_block_device_n` spans virtio-mmio and virtio-pci so a wiring on a
+  machine with no mmio bus can find it. The runner also attaches the GPT and blank disks of
+  milestone 57 (Partitioning and formatting a real drive, and extended attributes).
 - ~~No `std`~~: closed by milestone 184. `x86_64-unknown-nife` and its farm exist, and
   `std_exerciser` passes here. `std::fs` runs since milestone 303 gave the FS service a disk;
   `std::net` is compiled and unexercised for the NIC reason above. See notes/std.md.

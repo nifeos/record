@@ -1,6 +1,6 @@
 # The RedoxFS filesystem server (milestone 32 phase 2)
 
-The RedoxFS filesystem server this note describes left the tree in milestone 1132 (nifeos/nife#5356). The file service contract it serves, and the block server and wiring described here, are served by `ext4_server` today (nifeos/record:design/decisions/0034-redoxfs-primary.md).
+The RedoxFS filesystem server this note describes left the tree in milestone 1132 (nifeos/nife#5356). Today `ext4_server` serves the file service contract through the block server and wiring described here (nifeos/record:design/decisions/0034-redoxfs-primary.md).
 
 A real copy-on-write filesystem we did not write, RedoxFS, running confined as a userspace
 component and served over a capability-shaped contract. This is the flagship userspace-reuse

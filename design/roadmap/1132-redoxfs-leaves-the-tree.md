@@ -62,8 +62,9 @@ basalt's pin remains, and it needs nothing from RedoxFS.
 The work is nifeos/nife#5302.
 
 The conditions hold and the work has landed in four parts: nifeos/nife#5352 (the weekly run),
-nifeos/nife#5540 (the system tests and the kernel on ext4 alone), nifeos/nife#5551 (the server, host
-tool, package and fuzz target) and nifeos/nife#5563 (the vendored engine and the prose).
+nifeos/nife#5540 (the system tests and the kernel on ext4 alone) and nifeos/nife#5551 (the server,
+host tool, package and fuzz target). The fourth is nifeos/nife#5563 (the vendored engine and the
+prose).
 
 The `.extended-attributes` layer of §34 leaves with RedoxFS. On ext4, extended attributes are
 ext4's own (ruled 2026-12-01 (UTC)), so the layer has no twin.
