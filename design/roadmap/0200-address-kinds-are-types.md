@@ -2,7 +2,7 @@
 status: BUILT
 raised: 2026-08-31
 built: 2026-12-31
-delivered_by: partsfoundry/designware_ethernet_quality_of_service#23, partsfoundry/designware_mobile_storage#104, partsfoundry/e1000e_ethernet#61, partsfoundry/extensible_host_controller_interface#79, partsfoundry/extensible_host_controller_interface#81, partsfoundry/non_volatile_memory_express#101, partsfoundry/page_frames#11, partsfoundry/page_tables#29, partsfoundry/page_tables#30, nifeos/basalt#409, nifeos/caretaker_start_conventions#8, nifeos/caretaker_start_conventions#20, nifeos/ext4#26, nifeos/file_system_fixture#9, nifeos/memory_region_heap#10, nifeos/memory_region_heap#11, nifeos/moho_abi#50, nifeos/moho_abi#100, nifeos/nife#5226, nifeos/nife#5227, nifeos/nife#5229, nifeos/nife#5235, nifeos/nife#5245, nifeos/nife#5249, nifeos/nife#5253, nifeos/nife#5276, nifeos/nife#5280, nifeos/nife#5299, nifeos/nife#5329, nifeos/nife#5337, nifeos/nife#5351, nifeos/nife#5408, nifeos/nife#5425, nifeos/nife#5427, nifeos/nife#5472, nifeos/nife#5498, nifeos/nife#5537, nifeos/nife#5538, nifeos/record#927, nifeos/subtree_scope#40, nifeos/user_mode_runtime#31
+delivered_by: partsfoundry/designware_ethernet_quality_of_service#23, partsfoundry/designware_mobile_storage#104, partsfoundry/e1000e_ethernet#61, partsfoundry/extensible_host_controller_interface#79, partsfoundry/extensible_host_controller_interface#81, partsfoundry/non_volatile_memory_express#101, partsfoundry/page_frames#11, partsfoundry/page_tables#29, partsfoundry/page_tables#30, nifeos/basalt#409, nifeos/caretaker_start_conventions#8, nifeos/caretaker_start_conventions#20, nifeos/ext4#26, nifeos/file_system_fixture#9, nifeos/memory_region_heap#10, nifeos/memory_region_heap#11, nifeos/moho_abi#50, nifeos/moho_abi#100, nifeos/nife#4268, nifeos/nife#4712, nifeos/nife#5226, nifeos/nife#5227, nifeos/nife#5229, nifeos/nife#5235, nifeos/nife#5245, nifeos/nife#5249, nifeos/nife#5253, nifeos/nife#5276, nifeos/nife#5280, nifeos/nife#5299, nifeos/nife#5329, nifeos/nife#5337, nifeos/nife#5351, nifeos/nife#5408, nifeos/nife#5425, nifeos/nife#5427, nifeos/nife#5472, nifeos/nife#5498, nifeos/nife#5537, nifeos/nife#5538, nifeos/record#927, nifeos/subtree_scope#40, nifeos/user_mode_runtime#31
 milestone_dependencies: none
 decision_dependencies: none
 machine_requirements: none
@@ -172,12 +172,13 @@ there to land first.
 - **Done.** The pull requests in `delivered_by` typed the mapping calls, the physical addresses the
   kernel hands out, moho_abi's wrappers and the driver crates' device addresses. basalt's nife pin
   moved in [nifeos/basalt#409](https://github.com/nifeos/basalt/pull/409).
-- **Recorded.** Some signatures that steps 3 and 4 name still take a `u64`, among them IOMMU
-  `attach`, mapping queries, `revoke` functions and user_mode_runtime's address wrappers.
+- **Proposed.** The signatures that steps 3 and 4 name and that still take a `u64`:
+  `design/roadmap/proposals/the-address-signatures-milestone-200-left-take-the-types.md`.
   [nifeos/nife#5565](https://github.com/nifeos/nife/issues/5565) carries every one.
-- **Recorded.** The decision-5 names that call a device's address a physical one stay open for
-  partsfoundry/non_volatile_memory_express at
-  [partsfoundry/non_volatile_memory_express#78](https://github.com/partsfoundry/non_volatile_memory_express/issues/78);
+- **Milestone 1058.** The decision-5 names that call a device's address a physical one stay open for
+  partsfoundry/non_volatile_memory_express: milestone 1058 (the outside review's findings land before
+  its first release) waits on the names round,
+  [partsfoundry/non_volatile_memory_express#78](https://github.com/partsfoundry/non_volatile_memory_express/issues/78).
   extensible_host_controller_interface's names landed in
   [partsfoundry/extensible_host_controller_interface#81](https://github.com/partsfoundry/extensible_host_controller_interface/pull/81)
   and nife's pin to it in [nifeos/nife#5276](https://github.com/nifeos/nife/pull/5276).
