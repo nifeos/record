@@ -1,6 +1,6 @@
 # A directory walk against Linux on the same machine
 
-Superseded.
+Retired.
 
 *(Milestone 606 (a directory walk costs what it does on Linux). Measured 2026-09-26 by lane
 `milestone/606-walk-cost`. The number, the page's stem and every new name here are provisional;
