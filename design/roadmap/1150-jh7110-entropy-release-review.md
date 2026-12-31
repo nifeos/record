@@ -18,8 +18,8 @@ sets its form. Two blocks carry "release review" in their names. The baseline is
 (`jh7110_entropy` is ready to publish), [its block](1049-jh7110-entropy-release-review.md), which
 did for this crate what the outside reviews did for the others. `notes/crate-reviews/` holds no
 package for this crate.
-1049's open items stay its own. The names it ratified stand, and no later naming rule reopens
-one. Three of its rulings meet comparator evidence and stand below as doors D5, D7 and D9.
+1049's open items stay its own. The names it ratified stand, except `byte_count` (*Names*). Three
+of its rulings meet comparator evidence and stand below as doors D5, D7 and D9.
 
 Reuse: the prior-art table weighs each hardware random number generator crate a caller could take.
 
@@ -294,9 +294,9 @@ The architect ruled each door on 2026-12-01 (UTC), option A.
 
 Ruling of 2026-12-31 (UTC) on
 [partsfoundry/jh7110_entropy#83](https://github.com/partsfoundry/jh7110_entropy/pull/83#issuecomment-8238756318):
-the four groups stand, three renamed: `sequence::SequenceError` is `sequence::Error`,
-`Error::bytes_served` is `served_length_bytes`, and `TakenBytes::byte_count` and `Pool::take`'s
-parameter are `length_bytes`, replacing the earlier ratification of `byte_count`.
+the four groups stand, two renamed: `sequence::SequenceError` is `sequence::Error` and
+`Error::bytes_served` is `served_length_bytes`. Outside them, `TakenBytes::byte_count` and
+`Pool::take`'s parameter are `length_bytes`, replacing the earlier ratification of `byte_count`.
 
 - partsfoundry/jh7110_entropy#43: `Error`, its fields `served_length_bytes` and `source`, and the message text
   `the generator refused after N bytes were served`.
