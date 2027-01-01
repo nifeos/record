@@ -221,6 +221,7 @@ than replaced.
   manifests in notes, the progenitor endows archive programs from the note, and the compiled table
   retires a few programs at a time. Home: milestone 992 (the base programs carry their manifests in
   notes), which follows milestone 697 (the trust root leaves the kernel binary).
+- **`design/decisions/0297-software-reaches-nife-as-a-package-jig-installs-from-basalt.md`'s BUGS line is now false.** It reads "Until milestone 909 lands, every image is still built in this tree from binaries it compiled." A lane may not edit a decision; the architect may update it.
 
 ## Index row
 
