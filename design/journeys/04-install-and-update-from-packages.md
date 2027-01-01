@@ -17,7 +17,7 @@ path.
 |---|---|---|---|
 | 1 | 911 | | item 5's standing delegation form, which waits on milestone 910 (a package declares a service) |
 | 2 | 909 | | the kernel package, with the UEFI loader in it on x86_64; milestone 990 (the base image's first installed-programs table) item 3; milestone 992 (the base programs carry their manifests in notes) |
-| 3 | 976 | | part 4c, the chooser and the version 2 header; part 5, the device updater, after milestones 1006 (what an OS update writes into a boot slot) and 1032 (the system manifest check refuses a stem held twice) |
+| 3 | 976 | | part 5, the device updater, after milestones 1006 (what an OS update writes into a boot slot) and 1032 (the system manifest check refuses a stem held twice) |
 | 4 | 756 | | `ledger_page_contract` leaving, and a home outside `program_table` for the ledger page's slot, the split of `components` (milestone 691 (packages move out of this repository, one per pull request)), the S2 archive (milestone 1306 (a third party builds a program from the SDK archive, with no clone of nife)), and the three repositories |
 | 5 | 1338 | | the base packages, the kernel and loader packages, the system manifest and an install stick from the composed image; x86_64 first |
 
@@ -49,11 +49,8 @@ reader as the approval check, and under §339 (a vouched manifest is granted wit
 holdings) the installed-programs table carries no `grant` lines.
 
 **Step 3, milestone 976 (an OS update is a set of packages that lands through a slot).**
-Built: parts 1, 2, 3, 4a, 4b and 6, and part 7's host-callable check, which nothing calls yet. Left:
-part 4c, where the x86_64 chooser still reads the version 1 slot header
-(`uefi_loader/src/chooser.rs` calls `SlotHeader::decode`), the version 2 header in
-`crates/boot_slot/src/lib.rs` is 188 bytes rather than the ruled 252, and `xtask` writes version 1;
-and part 5, the device updater, where no updater program exists and `base_update` in
+Built: parts 1, 2, 3, 4a, 4b, 4c and 6, and part 7's host-callable check, which nothing calls
+yet. Left: part 5, the device updater, where no updater program exists and `base_update` in
 `crates/approval_file` has no caller. It needs milestone 1006 (what an OS update writes into a boot
 slot), NOT-STARTED, for replacing the chooser on an installed disk before the first version 2 slot,
 and milestone 1032 (the system manifest check refuses a stem held twice), NOT-STARTED, before the

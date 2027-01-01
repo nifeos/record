@@ -126,23 +126,27 @@ slot. Every new name here is provisional.
   FAILED for the missing fixture programs; the boot continued to the progenitor and the shell.
 - **Done.** Part 3: a gate that updates through a slot, `cargo xtask update-boot` (provisional name).
   It builds and installs the tree's image, composes the x86_64 release image
-  (`cargo xtask base-image x86_64 --release`), stages part 2's `BOOTX64.EFI` into slot 1 with
-  `rollback::stage_an_upgrade`, and boots three times. It runs `confirm-boot`'s three boots through
-  one function the two gates share (`confirm::confirm_an_upgrade`), which now takes the file to
-  stage and what boot 2 must show of the catalog. Boot 2 must choose slot 1, confirm it and read
-  the file `mkfs` wrote; boot 3 must choose slot 1 with no tries left and write nothing. Boot 2
-  also types `jig list`, and the transcript must show every package of the composed archive's own
-  catalog (15 lines) and none of the 13 packages that only the installing image's catalog has. A
-  slot that held the install image again passes `confirm-boot` and fails here. This is version 1
-  slot staging by the host, so it proves the slot path takes a composed image and a boot confirms
-  it; it does not prove a device updater, which part 5 builds. It adds no format and no
-  dependency. Checked: one run under OVMF on x86_64 ended `update-boot: PASS`. Boot 2 printed
-  `slot 1 confirmed. This upgrade will not roll back.` Boot 3 printed `slot 1 was already
-  confirmed; nothing written.` The disk ended at slot 1 priority 3, 0 tries, successful. The gate
-  is not wired into `script/test` or a workflow. Like `confirm-boot` it takes several minutes under
-  TCG, and it builds the install image and the composed image one after the other. A CI leg would
-  roughly double `confirm-boot`'s cost for a path that parts 4 and 5 replace. It stays a manual
-  gate until part 5's updater supplies the real staging.
+  (`cargo xtask base-image x86_64 --release`), stages the composed kernel, archive and system
+  manifest as a version 2 slot into slot 1 with `rollback::stage_an_upgrade`, and boots five
+  times. It runs `confirm-boot`'s three boots through one function the two gates share
+  (`confirm::confirm_an_upgrade`), which takes the image to stage and what boot 2 must show of the
+  catalog. Boot 2 must choose slot 1, confirm it and read the file `mkfs` wrote; boot 3 must
+  choose slot 1 with no tries left and write nothing. Boot 2 also types `jig list`, and the
+  transcript must show every package of the composed archive's own catalog (15 lines) and none of
+  the 13 packages that only the installing image's catalog has. A slot that held the install image
+  again passes `confirm-boot` and fails here. Boot 4 stages the upgrade again, flips one byte of
+  slot 1's kernel member, and asserts `member digest mismatch`, slot 1 at priority 0, and slot 0
+  reaching a shell. Boot 5 stages the upgrade again, damages both slot headers, and asserts both
+  slots refused with their phrases, the image in this file booting, and both attribute words
+  unchanged. This is version 2 slot staging by the host, so it proves the slot path takes a
+  composed image and a boot confirms it; it does not prove a device updater, which part 5 builds.
+  It adds no format and no dependency. Checked: one run under OVMF on x86_64 ended
+  `update-boot: PASS`. Boot 2 printed `slot 1 confirmed. This upgrade will not roll back.` Boot 3
+  printed `slot 1 was already confirmed; nothing written.` The disk ended at slot 1 priority 3, 0
+  tries, successful. The gate is not wired into `script/test` or a workflow. Like `confirm-boot`
+  it takes several minutes under TCG, and it builds the install image and the composed image one
+  after the other. A CI leg would roughly double `confirm-boot`'s cost for a path that part 5's
+  updater replaces. It stays a manual gate until part 5's updater supplies the real staging.
 - **Recorded.** Ruled 2026-11-01 (UTC): `update-boot` is interim. When milestones 695 (the kernel takes two
   digests from the loader) and 697 (the trust root leaves the kernel binary) land, it folds into
   `confirm-boot`. Staging the slot first becomes a scenario of that gate, and the separate gate goes
