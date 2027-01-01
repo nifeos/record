@@ -1,6 +1,8 @@
 ---
-status: PARTIAL
+status: BUILT
 raised: 2026-12-27
+built: 2026-12-31
+delivered_by: partsfoundry/master_boot_record#33, partsfoundry/master_boot_record#37
 milestone_dependencies: 1129, 1326
 decision_dependencies: 329
 machine_requirements: none
@@ -41,19 +43,21 @@ with an allocator, `mbr-nostd` depends on `byteorder`, and the forensic parsers 
 
 ## Finding status
 
-- P0-1, `MasterBootRecord` and `PartitionEntry` expose public fields: Open.
-- P0-2, `MasterBootRecord::parse` answers `Option` for a refusal: Open.
-- P0-3, `scratch_logical_block_range` folds distinct refusals into `None`: Open.
-- P0-4, `scratch_logical_block_range` returns an unnamed pair: Open.
-- P0-5, `ValidateError` variants break the error convention: Open.
-- P1-1, the value types lack `Hash`: Open.
-- P1-2, the crate page and public items lack examples: Open.
-- P1-3, the fallible entry points lack complete `# Errors` sections: Open.
-- P1-4, the `want` parameter names no quantity: Open.
-- P1-5, the manifest lacks its documentation link and omits `CHANGELOG.md`: Open.
-- P2-1, no public constructor builds an entry or a record: Open.
-- P2-2, no iterator over used partitions: Open.
-- P2-3, no writer for a partition entry or a record: Open.
+Merge commits `eca9543e722a15bae2ccf3a85e6e47d622fa20f6` ([partsfoundry/master_boot_record#33](https://github.com/partsfoundry/master_boot_record/pull/33)) and `27474d1fcc7d51a71a8f649374711c8b910c6a8c` ([partsfoundry/master_boot_record#37](https://github.com/partsfoundry/master_boot_record/pull/37)) hold the fixes.
+
+- P0-1, `MasterBootRecord` and `PartitionEntry` expose public fields: Done, [partsfoundry/master_boot_record#33](https://github.com/partsfoundry/master_boot_record/pull/33).
+- P0-2, `MasterBootRecord::parse` answers `Option` for a refusal: Done, [partsfoundry/master_boot_record#33](https://github.com/partsfoundry/master_boot_record/pull/33).
+- P0-3, `scratch_logical_block_range` folds distinct refusals into `None`: Done, [partsfoundry/master_boot_record#33](https://github.com/partsfoundry/master_boot_record/pull/33).
+- P0-4, `scratch_logical_block_range` returns an unnamed pair: Done, [partsfoundry/master_boot_record#33](https://github.com/partsfoundry/master_boot_record/pull/33).
+- P0-5, `ValidateError` variants break the error convention: Done, [partsfoundry/master_boot_record#33](https://github.com/partsfoundry/master_boot_record/pull/33).
+- P1-1, the value types lack `Hash`: Done, [partsfoundry/master_boot_record#33](https://github.com/partsfoundry/master_boot_record/pull/33).
+- P1-2, the crate page and public items lack examples: Done, [partsfoundry/master_boot_record#37](https://github.com/partsfoundry/master_boot_record/pull/37).
+- P1-3, the fallible entry points lack complete `# Errors` sections: Done, [partsfoundry/master_boot_record#33](https://github.com/partsfoundry/master_boot_record/pull/33).
+- P1-4, the `want` parameter names no quantity: Done, [partsfoundry/master_boot_record#33](https://github.com/partsfoundry/master_boot_record/pull/33).
+- P1-5, the manifest lacks its documentation link and omits `CHANGELOG.md`: Done, [partsfoundry/master_boot_record#37](https://github.com/partsfoundry/master_boot_record/pull/37).
+- P2-1, no public constructor builds an entry or a record: Will not fix for 0.1.0, ruled 2026-12-31 at [nifeos/record#1104](https://github.com/nifeos/record/issues/1104); a later two-way addition.
+- P2-2, no iterator over used partitions: Will not fix for 0.1.0, ruled 2026-12-31 at [nifeos/record#1104](https://github.com/nifeos/record/issues/1104); a later two-way addition.
+- P2-3, no writer for a partition entry or a record: Will not fix for 0.1.0, ruled 2026-12-31 at [nifeos/record#1104](https://github.com/nifeos/record/issues/1104); a later two-way addition.
 
 ## Decisions
 
@@ -326,20 +330,15 @@ evidence for each shared decision.
 
 ## Follow-on
 
-- **Outstanding.** The open P0 and P1 findings, the P2 items and the names of the P2 items.
-- **Recorded.** The P0 changes break the interface of a crate that `nifeos/nife` and
-  `partsfoundry/globally_unique_id_partition_table` pin, so the pull request that makes them in
-  `partsfoundry/master_boot_record` carries the `needs-architect` label, under [the documentation
-  standard](../tenets/documentation-standard.md#a-break-needs-an-architect).
-- **Recorded.** P2-1 to P2-3 may follow 0.1.0 as two-way additions.
-- **Recorded.** The first-publish appendix
-  [1326](1326-master-boot-record-outside-review/first-publish.md) records condition 3 open with
-  this block as its source and condition 4's item 5c open on the proposed breaks.
+- **Done.** P0-1 to P0-5, P1-1, P1-3 and P1-4 in [partsfoundry/master_boot_record#33](https://github.com/partsfoundry/master_boot_record/pull/33); P1-2 and P1-5 in [partsfoundry/master_boot_record#37](https://github.com/partsfoundry/master_boot_record/pull/37); D4, D6 and the P0 and P1 names ruled.
+- **Recorded.** The P0 changes broke an interface that `nifeos/nife` and `partsfoundry/globally_unique_id_partition_table` pin, so the pull request carried the `needs-architect` label, under [the documentation standard](../tenets/documentation-standard.md#a-break-needs-an-architect).
+- **Recorded.** P2-1 to P2-3 are Will not fix for 0.1.0, may follow as two-way additions with provisional names.
+- **Recorded.** The first-publish appendix [1326](1326-master-boot-record-outside-review/first-publish.md) records condition 3 met, condition 4 open on a later pre-release tag and soak, and item 5c met.
 
 ## Done when
 
-The review closes once its P0 to P2 items read Done or Will not fix, the names of each P2 item it
-builds are ratified, and `script/review-status` lists BUILT.
+The review closes once every finding reads Done or Will not fix, D4 and D6 have rulings, and
+`script/review-status` lists BUILT.
 
 ## BUGS
 
@@ -355,5 +354,5 @@ The release review of `master_boot_record` against `mbrman` 0.7.0, `mbr-nostd` 0
 `hadris-part` 3.0.0-rc.5, `mbrs` 0.3.1, `mbr-partition-core` 0.6.3, `mbr` 0.2.2 and the `gptman`
 3.1.1 and `gpt` 4.1.0 neighbors. It finds that the crate stays standalone: it is `no_std`, allocates
 nothing, has no dependency or `unsafe`, writes and validates the protective MBR, names the scratch
-range, and proves its invariants with three Kani harnesses. Five P0 items and five P1 items come
+range, and proves its invariants with three Kani harnesses. Five P0 items and five P1 items came
 before 0.1.0, and three P2 items may follow; D1 to D6 have rulings.

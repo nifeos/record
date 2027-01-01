@@ -129,8 +129,9 @@ sits in a `static`, so it stays off the heap exactly as a real disk does. At the
 cap it completes 30 mount-and-write cycles, every one fine. Heap high-water is flat at 352 KiB, and
 the cap never once refuses a growth. That is four percent of the budget, and thirty generations of
 accumulation move it nowhere. So raising the budget would have fixed nothing. Any number picked to
-make a test pass would have been a coincidence rather than an argument. The dials are deliberate
-(`NIFE_HEAP_MIB`, `NIFE_MOUNTS`), so this is re-runnable.
+make a test pass would have been a coincidence rather than an argument. The dials were two
+environment variables of nife's redoxfs server, which left that tree with them
+(nifeos/nife@e47665494b).
 
 A device-only cause: dead too. Once the heap was ruled out, the remaining reading was that something
 existing only on device was at fault. `NIFE_KEEP_FILE_DISK=1` makes the second-boot case deliberate:

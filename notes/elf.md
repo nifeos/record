@@ -271,10 +271,10 @@ error, and the loader placing images physically owns that judgment.
 ### BUGS
 
 - The field is a plain `u64`, so nothing stops a consumer using it as a virtual address, and the
-  only guard is its doc comment. That is rung three of AGENTS.md's ladder, chosen deliberately:
-  milestone 200 gives virtual and physical addresses different types across the whole tree, and
-  typing these two fields alone would claim a distinction the rest of the tree does not make.
-  Until 200 lands, this note and that comment are the whole mechanism.
+  only guard is its doc comment. That is rung three of AGENTS.md's ladder, chosen deliberately.
+  Milestone 200 (a virtual address and a physical address stop being the same type) gives the two
+  kinds different types in the kernel and changes no interface of this crate. So these two fields
+  stay a `u64`, and this note and that comment are the whole mechanism.
 - Every test but one has them equal, which is the hazard restated. `crates/static_elf`'s
   `a_physical_address_may_differ_from_the_virtual_one` is the single case that would catch a
   consumer conflating them, and it only covers the parse, not any consumer.

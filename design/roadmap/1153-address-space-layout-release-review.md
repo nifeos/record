@@ -44,7 +44,7 @@ Reuse: the crate's own tests, and a scratch program that prints what five calls 
 - P2-4, no function answers which band holds an address: Will not fix for now: deferred, not built by nifeos/moho_abi#18, a two-way door; ruled provisionally by the maintainer 2026-11-30.
 - P2-5, the manifest has no `documentation` key and the package ships the repository's CI files: Will not fix for now: deferred, not built by nifeos/moho_abi#18, a two-way door; ruled provisionally by the maintainer 2026-11-30.
 - P2-6, a linker script cannot read the table: Will not fix for now: deferred, not built by nifeos/moho_abi#18, a two-way door; ruled provisionally by the maintainer 2026-11-30.
-- P2-7, a checked address is a bare `u64`: Will not fix, ruled 2026-11-30 (D10): addresses stay `u64`, though D2 partly overtakes this; [milestone 200 (a virtual and a physical address stop being the same type)](0200-address-kinds-are-types.md) types them later.
+- P2-7, a checked address is a bare `u64`: Will not fix, ruled 2026-11-30 (D10): addresses stay `u64`, though D2 partly overtakes this; [milestone 200 (a virtual and a physical address stop being the same type)](0200-address-kinds-are-types.md) typed them.
 
 ## Open decisions
 
@@ -281,7 +281,7 @@ Built, D1 to D10, in nifeos/moho_abi@9bbaeace5ac6fdf3f7e3de86808573629f417acb (n
   `VERSION_ADDITIONS`. The `VERSION` documentation names the layout. Layout interface id 2 is
   retired and never reused.
 - D10, a newtype for a checked address (P2-7): ruled A on 2026-11-30. Addresses stay `u64`.
-  Milestone 200 types the whole crate later with `VERSION` unchanged.
+  Milestone 200 typed the whole crate with `VERSION` unchanged.
 
 The callers move in nifeos/nife#4239 (open).
 
