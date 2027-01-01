@@ -271,9 +271,11 @@ landed on 2026-12-18.
 
 - [The first-publish appendix](1326-master-boot-record-outside-review/first-publish.md) records the crate's four conditions and next step; the soak judgment reads the pre-release tag `v0.1.0-pre.1`, at `e7dbc30`.
 - [Its release review](1342-master-boot-record-release-review.md) under milestone 1129 (the
-  combine review: each crate's interface against the best in its space) reads PARTIAL. Its P0 and
-  P1 findings stay open, its one-way doors are ruled, and condition 3 of the appendix stays open
-  with it as its source.
+  combine review: each crate's interface against the best in its space) reads BUILT.
+  [partsfoundry/master_boot_record#33](https://github.com/partsfoundry/master_boot_record/pull/33)
+  and [partsfoundry/master_boot_record#37](https://github.com/partsfoundry/master_boot_record/pull/37)
+  built its P0 and P1 findings, its P2 findings are Will not fix for 0.1.0, D4 and D6 have
+  rulings, and condition 3 of the appendix reads met with it as its source.
 
 ## Index row
 

@@ -15,12 +15,13 @@
 | `compositor` | 32 | 1 | 53 | 102 | 66 | 57 (86%) |
 | `graphics_contract` | 30 | 0 | 49 | 33 | 46 | 45 (98%) |
 | `current_cpu_contract` | 21 | 0 | 35 | 26 | 73 | 53 (73%) |
-| `installed_programs` | 14 | 7 | 92 | 182 | 71 | 58 (82%) |
-| `grant_plan` | 9 | 5 | 1098 | 2111 | 358 | 284 (79%) |
-| `supervision_contract` | 6 | 4 | 32 | 21 | 64 | 61 (95%) |
-| `hot_swap_contract` | 1 | 0 | 40 | 126 | 120 | 113 (94%) |
+| `installed_programs` | 14 | 7 | 92 | 182 | 72 | 59 (82%) |
+| `grant_plan` | 9 | 5 | 1098 | 2111 | 359 | 285 (79%) |
+| `supervision_contract` | 6 | 4 | 32 | 21 | 65 | 62 (95%) |
+| `boot_slot` | 2 | 2 | 5 | 57 | 35 | 28 (80%) |
+| `hot_swap_contract` | 1 | 0 | 40 | 126 | 121 | 114 (94%) |
 | `package_archive` | 1 | 1 | 21 | 131 | 45 | 36 (80%) |
-| `capability_witness_contract` | 1 | 0 | 3 | 15 | 66 | 62 (94%) |
+| `capability_witness_contract` | 1 | 0 | 3 | 15 | 67 | 63 (94%) |
 | `file_system_contract` | 0 | 0 | 674 | 639 | 189 | 154 (81%) |
 | `moho_abi` | 0 | 0 | 158 | 0 | 0 | 0 |
 | `calendar` | 0 | 0 | 118 | 6 | 11 | 11 (100%) |
@@ -32,15 +33,14 @@
 | `block_roster_contract` | 0 | 0 | 48 | 11 | 18 | 12 (67%) |
 | `entropy_contract` | 0 | 0 | 42 | 38 | 59 | 41 (69%) |
 | `credential_contract` | 0 | 0 | 39 | 73 | 56 | 48 (86%) |
-| `login_contract` | 0 | 0 | 34 | 93 | 75 | 73 (97%) |
+| `login_contract` | 0 | 0 | 34 | 93 | 77 | 75 (97%) |
 | `counter_frequency_contract` | 0 | 0 | 26 | 23 | 40 | 31 (78%) |
 | `supervision_protocol` | 0 | 0 | 22 | 70 | 65 | 56 (86%) |
-| `capability_plan` | 0 | 0 | 18 | 15 | 60 | 58 (97%) |
+| `capability_plan` | 0 | 0 | 18 | 15 | 61 | 59 (97%) |
 | `static_elf` | 0 | 0 | 18 | 28 | 26 | 10 (38%) |
 | `byte_glob` | 0 | 0 | 16 | 0 | 6 | 3 (50%) |
 | `component_plan` | 0 | 0 | 16 | 138 | 36 | 30 (83%) |
-| `std_runtime_contract` | 0 | 0 | 4 | 29 | 82 | 79 (96%) |
-| `boot_slot` | 0 | 0 | 3 | 55 | 33 | 27 (82%) |
+| `std_runtime_contract` | 0 | 0 | 4 | 29 | 83 | 80 (96%) |
 | `elf` | 0 | 0 | 3 | 82 | 53 | 42 (79%) |
 | `address_space_layout` | 0 | 0 | 1 | 45 | 0 | 0 |
 | `program_argument_contract` | 0 | 0 | 1 | 30 | 0 | 0 |
@@ -52,9 +52,10 @@ Sorted by breaking changes in the last four weeks (2026W50 to 2026W53), then by 
 
 ## What broke in 2026W53
 
-Read at `2911d7b984fc` against the week before. Each line is one removed or changed public item, quoted as it stood that week; a crate rename is one line for the whole crate.
+Read at `ddaeeb2488a5` against the week before. Each line is one removed or changed public item, quoted as it stood that week; a crate rename is one line for the whole crate.
 
-Nothing.
+> - `boot_slot`: changed `members::MEMBERS_HEADER_BYTES`
+> - `boot_slot`: changed `members::MemberHeader`
 
 ## Co-change per package
 
@@ -62,36 +63,35 @@ Every package in `packages/`, 2026W29 to 2026W53, by the method of the contracts
 
 | package | commits | crossing | touching another | crossing, mass excluded | most often with |
 |---|---:|---:|---:|---:|---|
-| `kernel` | 3218 | 1950 (61%) | 1493 (46%) | 55% | `contracts` (363) |
-| `host-tools` | 1595 | 1056 (66%) | 875 (55%) | 59% | `kernel` (343) |
-| `contracts` | 1587 | 1165 (73%) | 1039 (65%) | 66% | `kernel` (363) |
-| `init` | 1267 | 1041 (82%) | 990 (78%) | 76% | `contracts` (299) |
-| `system-tests` | 1258 | 853 (68%) | 817 (65%) | 59% | `kernel` (352) |
-| `fixtures` | 873 | 754 (86%) | 710 (81%) | 78% | `kernel` (140) |
-| `boot` | 390 | 292 (75%) | 263 (67%) | 62% | `host-tools` (84) |
-| `runtime` | 342 | 289 (85%) | 260 (76%) | 72% | `fixtures` (36) |
-| `redoxfs` | 331 | 280 (85%) | 255 (77%) | 65% | `fixtures` (42) |
-| `swish` | 301 | 275 (91%) | 266 (88%) | 85% | `contracts` (89) |
-| `display` | 284 | 240 (85%) | 226 (80%) | 71% | `kernel` (48) |
-| `drivers` | 242 | 221 (91%) | 208 (86%) | 87% | `kernel` (72) |
-| `process-tools` | 216 | 192 (89%) | 185 (86%) | 69% | `init` (16) |
-| `jig` | 195 | 190 (97%) | 188 (96%) | 90% | `fixtures` (29) |
-| `timetable` | 195 | 164 (84%) | 160 (82%) | 59% | `init` (20) |
+| `kernel` | 3227 | 1958 (61%) | 1496 (46%) | 55% | `contracts` (364) |
+| `host-tools` | 1609 | 1063 (66%) | 879 (55%) | 59% | `kernel` (346) |
+| `contracts` | 1601 | 1171 (73%) | 1043 (65%) | 65% | `kernel` (364) |
+| `init` | 1277 | 1047 (82%) | 995 (78%) | 75% | `contracts` (301) |
+| `system-tests` | 1272 | 861 (68%) | 822 (65%) | 59% | `kernel` (354) |
+| `fixtures` | 875 | 756 (86%) | 681 (78%) | 78% | `kernel` (140) |
+| `boot` | 395 | 295 (75%) | 265 (67%) | 61% | `host-tools` (85) |
+| `runtime` | 343 | 290 (85%) | 259 (76%) | 72% | `fixtures` (36) |
+| `swish` | 302 | 276 (91%) | 267 (88%) | 85% | `contracts` (89) |
+| `display` | 285 | 241 (85%) | 227 (80%) | 71% | `kernel` (48) |
+| `drivers` | 244 | 222 (91%) | 209 (86%) | 87% | `kernel` (72) |
+| `process-tools` | 217 | 193 (89%) | 186 (86%) | 69% | `init` (16) |
+| `timetable` | 198 | 167 (84%) | 163 (82%) | 60% | `init` (20) |
+| `jig` | 196 | 191 (97%) | 189 (96%) | 90% | `fixtures` (29) |
 | `network` | 172 | 153 (89%) | 149 (87%) | 82% | `init` (47) |
-| `login` | 166 | 145 (87%) | 140 (84%) | 71% | `init` (24) |
-| `nife-libc` | 131 | 110 (84%) | 106 (81%) | 56% | `fixtures` (9) |
-| `terminal` | 131 | 123 (94%) | 121 (92%) | 88% | `init` (39) |
+| `login` | 168 | 147 (88%) | 142 (85%) | 72% | `init` (25) |
+| `nife-libc` | 132 | 111 (84%) | 104 (79%) | 56% | `fixtures` (9) |
+| `terminal` | 132 | 124 (94%) | 122 (92%) | 88% | `init` (40) |
 | `core-tools` | 124 | 118 (95%) | 117 (94%) | 85% | `init` (14) |
-| `filesystem` | 100 | 98 (98%) | 96 (96%) | 93% | `init` (13) |
-| `mdr` | 81 | 81 (100%) | 80 (99%) | 100% | `fixtures` (4) |
+| `filesystem` | 101 | 99 (98%) | 97 (96%) | 93% | `init` (13) |
+| `mdr` | 82 | 82 (100%) | 81 (99%) | 100% | `fixtures` (4) |
 | `time` | 80 | 79 (99%) | 78 (98%) | 97% | `init` (14) |
-| `disk-tools` | 73 | 73 (100%) | 73 (100%) | 100% | `core-tools` (9) |
+| `disk-tools` | 73 | 73 (100%) | 72 (99%) | 100% | `core-tools` (9) |
 | `entropy` | 67 | 64 (96%) | 64 (96%) | 90% | `init` (15) |
 | `cryptography` | 61 | 55 (90%) | 52 (85%) | 82% | `fixtures` (21) |
-| `system_installer` | 51 | 51 (100%) | 50 (98%) | 100% | `init` (7) |
+| `system_installer` | 52 | 52 (100%) | 51 (98%) | 100% | `init` (7) |
 | `demos` | 34 | 33 (97%) | 33 (97%) | 75% | `fixtures` (3) |
 | `ext4-oracle` | 16 | 14 (88%) | 6 (38%) | 91% | `ext4` (2) |
-| `ext4` | 10 | 9 (90%) | 9 (90%) | 83% | `ext4-oracle` (2) |
+| `ext4` | 11 | 10 (91%) | 10 (91%) | 83% | `ext4-oracle` (2) |
 
 ## Co-change per release-track crate
 

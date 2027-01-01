@@ -34,7 +34,7 @@ agent workflow, put in exactly one class:
 3. Running a fleet of agent lanes: the claim, the merge drain, the architect label, hold and ruled
    bots, `record-ruling`, `needs-maintainer`, the smelter identity, effort, session hooks, the
    briefs and the lane skills. Needed by calef, or by anyone who works his way.
-4. One machine: facts true only of calef's desk, which belong in the private lab repository.
+4. One machine: facts true only of calef's desk, which belong in the lab repository.
 
 An item that honestly sits between two is recorded as straddling both (`1/3`, `2/3`), not forced.
 The per-file tables, with what calls each file, what it calls, its length and whether it names

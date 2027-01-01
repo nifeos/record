@@ -118,8 +118,7 @@ serve until the card is rewritten. In a second terminal, leave the TFTP server r
 script/board-netboot
 ```
 
-Power is radon's own outlet. **Never switch any other outlet, and never unplug a USB hub.** Which
-outlet is which is kept off-tree by the maintainers.
+Power is radon's own outlet. **Never switch any other outlet, and never unplug a USB hub.**
 
 ### Step 1: read-only
 

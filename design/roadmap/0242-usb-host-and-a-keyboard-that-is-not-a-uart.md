@@ -21,7 +21,7 @@ one boot of `baec58d6db`, a commit in `main`'s history. Its serial log shows the
 keyboard (`c0f4:08f5`) on root port 5 with the line `its keys reach the shell`, and the screen handed
 to a 137x40 userspace terminal at 3840x2116 pixels. At the prompt the operator typed `echo hello` on
 the USB keyboard, and the monitor plugged into xenon showed `hello`. A photograph of the monitor
-shows `$ echo hello`, `hello` and `$`, and the maintainers keep it off-tree. Serial does not carry
+shows `$ echo hello`, `hello` and `$`. Serial does not carry
 the shell's output once the kernel hands the screen over. The photograph, with the keyboard line
 from the same boot's serial log, meets step 3 below, as decided 2026-12-04 (UTC), and so meets
 calef's bar for 192, which is literal. `bench/xenon-2026-12-03/` holds two earlier boots, one at
@@ -148,7 +148,7 @@ Needs xenon, its monitor on the display port, a USB keyboard plugged into a rear
    OS on a monitor plugged into it). It shows `hello` printed under the typed `echo hello`. The
    step 2 line `a keyboard on port N (<speed>, vvvv:pppp); its keys reach the shell` may come from
    the same boot's serial log instead of the photograph (decided 2026-12-04 UTC). Keep the
-   photograph off-tree and the log with the bench record, then flip this milestone and 192 to
+   photograph and the log with the bench record, then flip this milestone and 192 to
    BUILT.
 4. Unplug the keyboard, plug it into another port, and type again: it should be found again with no
    line printed (hot-plug is silent by design; see the driver's BUGS).
@@ -183,7 +183,7 @@ Needs xenon, its monitor on the display port, a USB keyboard plugged into a rear
 
 - **Done.** The bench step's steps 1 to 3 on xenon, with the monitor attached:
   `bench/xenon-2026-12-04/README.md` at nifeos/nife@94fb8c082e. The step 2 line is in the serial
-  log, and an off-tree photograph shows `hello` on the monitor, which together meet step 3 (decided
+  log, and a photograph shows `hello` on the monitor, which together meet step 3 (decided
   2026-12-04 UTC).
 - **Recorded.** No xenon boot shows step 4, the keyboard found again in another port. In this
   block's BUGS.
