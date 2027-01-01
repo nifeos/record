@@ -37,18 +37,17 @@ takes under OVMF.
 
 ## What is missing
 
-1. A kernel package. basalt builds one per architecture (milestone 909 (basalt composes the
-   bootable image from its packages)).
-2. Installing it writes the inactive slot. `jig install` of a kernel package hands the bytes to the
-   progenitor, which writes the slot and marks it a trial with tries, as 525's chooser reads them.
-3. The loader finds the active kernel. On x86_64 that is 525's chooser. On aarch64 and riscv64 there
+1. Installing the kernel package writes the inactive slot. `jig install` of a kernel package hands
+   the bytes to the progenitor, which writes the slot and marks it a trial with tries, as 525's
+   chooser reads them.
+2. The loader finds the active kernel. On x86_64 that is 525's chooser. On aarch64 and riscv64 there
    is no chooser, and milestone 568 (the boot file has nowhere to go on a device-tree machine)
    blocks one.
-4. Each architecture's boot path. x86_64 boots `uefi_loader` from OVMF. aarch64 under QEMU boots
+3. Each architecture's boot path. x86_64 boots `uefi_loader` from OVMF. aarch64 under QEMU boots
    it from edk2, the same UEFI path, so 525's slot chooser is reused rather than written twice.
    riscv64 boots OpenSBI, then U-Boot, which runs `uefi_loader` with `bootefi`, as 858's fork 7
    ruled for radon and argon.
-5. Rollback. A new kernel that never confirms (554) spends its tries, and the chooser starts the
+4. Rollback. A new kernel that never confirms (554) spends its tries, and the chooser starts the
    previous slot.
 
 ## Done when
