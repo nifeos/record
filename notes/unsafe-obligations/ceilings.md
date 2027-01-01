@@ -200,7 +200,7 @@ rest (`GlobalAlloc`, `intrusive_queue::Node`, `ns16550::RegisterSpace`, and `Dir
 
 ## Mutable statics
 
-At most 30 `static mut` declarations <!--count-at-most:static-mut-declarations--> in the Rust that
+At most 32 `static mut` declarations <!--count-at-most:static-mut-declarations--> in the Rust that
 runs on nife, outside the system tests and the fixtures. The marker's name is provisional, and it
 is a ratchet ceiling (`RATCHET_CEILINGS` in `helpers/counted_claims_check.py`): a rise or fall
 fails, so lower it when basalt's nife pin takes a conversion. Milestone 891 (a mutable static
@@ -215,7 +215,14 @@ be immutable, and no Rust writes it. The three additions are `ZONES` and `ZONE_L
 `components/src/swish/vouch_confirmation.rs`, and `TABLE` in
 `components/src/non_volatile_memory_express_data_plane.rs`, a partition table buffer. Its one-thread
 program shows a `DATA_PARTITION_BADGE` client the Moho data partition as the whole device, or
-answers `BadState`; nifeos/nife#5501 converts it. A `static mut` is not unsafe code, but every
+answers `BadState`; nifeos/nife#5501 converts it. Raised from 30 to 32 by two additions: `TABLE`
+in `components/src/designware_mobile_storage.rs` and `TABLE` in
+`components/src/block_server_table.rs`, the virtio and SD card block servers' 24 KiB partition
+table buffers, added by nifeos/nife#5557 on 2026-12-31 (UTC), the second moved there from
+`components/src/block_driver_roles.rs` in nifeos/nife 69094e8c3d. They are worth the ceiling
+because each reads the table privately rather than through the shared transfer window, which is
+what lets those servers limit a file server to the Moho data partition and refuse a marked request
+when the disk has no unique data partition. A `static mut` is not unsafe code, but every
 access to one is; the argument that one writer exists lives in a comment. The test harnesses are
 out: the milestone's census omits them; their single-threaded shape is each test's own premise.
 
