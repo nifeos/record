@@ -132,8 +132,8 @@ pull request, and a major bump carries `needs-architect`.
 Since 2026-12-13 (UTC), a Dependabot bump also waits for a dependency review, in every class, and
 one that the review flags goes to the architect (part 3 of
 [partsfoundry/crate-workflows#205](https://github.com/partsfoundry/crate-workflows/issues/205)).
-nife does not call the arm workflow that lets our own code skip it, so this covers our own bumps
-too.
+An update of our own code skips that review, through the arm workflow. In class K it takes no delta
+review either. [The practice](../../notes/dependency-updates.md#who-merges-a-bump) states the rule.
 
 One registry crate runs in the kernel with full privilege. Since 2026-07-22 the kernel's
 registry crates have moved four times. `spin` moved twice through Dependabot (one of them a 0.x
