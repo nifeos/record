@@ -140,13 +140,13 @@ slot. Every new name here is provisional.
   slots refused with their phrases, the image in this file booting, and both attribute words
   unchanged. This is version 2 slot staging by the host, so it proves the slot path takes a
   composed image and a boot confirms it; it does not prove a device updater, which part 5 builds.
-  It adds no format and no dependency. Checked: one run under OVMF on x86_64 ended
-  `update-boot: PASS`. Boot 2 printed `slot 1 confirmed. This upgrade will not roll back.` Boot 3
-  printed `slot 1 was already confirmed; nothing written.` The disk ended at slot 1 priority 3, 0
-  tries, successful. The gate is not wired into `script/test` or a workflow. Like `confirm-boot`
-  it takes several minutes under TCG, and it builds the install image and the composed image one
-  after the other. A CI leg would roughly double `confirm-boot`'s cost for a path that part 5's
-  updater replaces. It stays a manual gate until part 5's updater supplies the real staging.
+  It adds no format or dependency. Checked: one OVMF run on x86_64 ended `update-boot: PASS`.
+  Boot 2 printed `slot 1 confirmed. This upgrade will not roll back.` Boot 3 printed `slot 1 was
+  already confirmed; nothing written.` After boot 3 slot 1 was priority 3, 0 tries, successful.
+  The gate is not wired into `script/test` or a workflow. Like `confirm-boot` it takes several
+  minutes under TCG, and it builds the install image and the composed image one after the other. A
+  CI leg would roughly double `confirm-boot`'s cost for a path that part 5's updater replaces. It
+  stays a manual gate until part 5's updater supplies the real staging.
 - **Recorded.** Ruled 2026-11-01 (UTC): `update-boot` is interim. When milestones 695 (the kernel takes two
   digests from the loader) and 697 (the trust root leaves the kernel binary) land, it folds into
   `confirm-boot`. Staging the slot first becomes a scenario of that gate, and the separate gate goes
