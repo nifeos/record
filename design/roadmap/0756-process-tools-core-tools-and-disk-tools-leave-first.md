@@ -180,7 +180,7 @@ Not started. Against the conditions as amended on 2026-11-01:
   `[[bin]]` targets of the one `components` crate (`components/Cargo.toml`).
 - The linked interfaces carry checkable versions: milestone 956, BUILT.
 - basalt takes a component's output as a package by digest: milestone 909 (basalt composes the
-  bootable image from its packages), PARTIAL.
+  bootable image from its packages), BUILT.
 - The moving repository builds without a clone of this one: the 2026-11-01 ruling refuses the
   git-dependency exception. Milestone 607's item 4, the S2 archive, is milestone 1306 (a third
   party builds a program from the SDK archive, with no clone of nife), NOT-STARTED.
