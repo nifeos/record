@@ -75,11 +75,7 @@ the choice, even where an older `CONTRIBUTING` file or pull request template sti
 
 ### Machine names
 
-Public text, instructions and scripts address any reader ("a macOS host", "your machine") and never
-assume a particular maintainer's machines. [nife's working-with-the-architect skill, "Machine names
-in public text"](https://github.com/nifeos/nife/blob/main/notes/skills/working-with-the-architect/SKILL.md#machine-names-in-public-text), says which bench machine names may appear.
-The maintainers keep unit-specific details (addresses, serial numbers, outlets, local paths)
-off-tree.
+Instructions address any reader ("a macOS host", "your machine") and assume no particular machine.
 
 ### A crate stands alone
 

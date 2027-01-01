@@ -3,8 +3,7 @@
 *Name: provisional.*
 
 An appendix to [`notes/fuzzing.md`](../fuzzing.md). A dedicated x86_64 machine with KVM runs the two
-in-guest drivers all the time. The maintainers keep its specification off-tree. This page covers what
-the repository supplies to it.
+in-guest drivers all the time. This page covers what the repository supplies to it.
 
 ## What runs
 

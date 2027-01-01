@@ -73,8 +73,7 @@ other board, or any version but V.
 
 A person, so `needs_person: yes`. The board needs its serial console attached and its power switched
 by hand, and a hung board needs a person because the maintainers refused remote power. Network boot
-spares the card. The maintainers keep the bench rules for the board itself (wiring, outlets)
-off-tree; the public procedure is `bench-procedure.md`. An agent prepares the build at the pin, and
+spares the card. The procedure is `bench-procedure.md`. An agent prepares the build at the pin, and
 `helpers/crate_hardware_run.py judge` reads the transcripts against the six conditions above.
 Neither the run nor the reading runs in CI, since no runner reaches the board. The steps a person
 follows are in [`bench-steps.md`](1035-a-crate-names-the-version-that-ran-on-hardware/bench-steps.md).
