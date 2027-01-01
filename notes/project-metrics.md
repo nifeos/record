@@ -230,7 +230,7 @@ accounts for, read at each week's last merge. Above 5% is a lane (ruled 2026-10-
 save and reason: the drift report ([notes/project-metrics/baseline-drift.md](project-metrics/baseline-drift.md)).
 
 <!-- baseline-drift: script/metrics writes this -->
-2026W53, `main` at `2911d7b98`: unexplained past 5%: aarch64 `yield_switch` +7.98%, aarch64 `ipc_rtt` +6.21%, aarch64 `relay_rtt` +5.06%, riscv64 `ipc_rtt` +6.53%, x86_64 `ipc_rtt` +5.31%, x86_64 `relay_rtt` +5.23%.
+2026W53, `main` at `8be85da90`: unexplained past 5%: aarch64 `yield_switch` +12.03%, aarch64 `ctx_switch` +6.89%, aarch64 `ipc_rtt` +6.21%, aarch64 `relay_rtt` +5.06%, riscv64 `ipc_rtt` +6.53%, x86_64 `ipc_rtt` +5.31%, x86_64 `relay_rtt` +5.23%.
 <!-- /baseline-drift -->
 
 ## Interface stability
@@ -242,7 +242,7 @@ and wire-format value changes. [definitions](interface-stability.md),
 per crate and package ([notes/project-metrics/interface-stability.md](project-metrics/interface-stability.md)).
 
 <!-- interface-stability: script/metrics writes this -->
-interface, 2026W50 to 2026W53: 1 breaking changes (0 additions); 0 system call numbers changed, 1 format bumps; 86% co-change, 47% across packages.
+interface, 2026W50 to 2026W53: 1 breaking changes (0 additions); 0 system call numbers changed, 1 format bumps; 85% co-change, 46% across packages.
 <!-- /interface-stability -->
 
 ## The crates 857 releases

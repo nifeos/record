@@ -8,9 +8,7 @@ JH7110's TRNG)](../0159-jh7110-trng-driver/bench-procedure.md). The network boot
 experiment)](../0257-network-boot-radon.md) replaces its card. A person runs
 them at the board; an agent can drive the host side and read the result.
 
-The maintainers keep the bench's unit-specific details off-tree: which serial device is the
-board's, which outlet powers it, and which outlets and hubs must never lose power. Read those
-before touching anything.
+Read [the bench runbook](../../../notes/bench-runbook.md) before touching anything.
 
 ## What it needs
 
@@ -84,7 +82,7 @@ before touching anything.
 
 ## What the log holds
 
-A board log carries the board's serial number, its MAC addresses and private local addresses. The
-runs of milestone 1049 (`jh7110_entropy` is ready to publish: the release review's findings)
-committed theirs as the board printed them. The person may instead trim those lines first, and the
-bench README then says so. The judge reads only the banner and the `true_random_number_generator` lines.
+A board log carries the board's serial number, its MAC addresses and private local addresses. Commit
+the logs as the board printed them, as the runs of milestone 1049 (`jh7110_entropy` is ready to
+publish: the release review's findings) did. The judge reads only the banner and the
+`true_random_number_generator` lines.

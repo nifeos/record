@@ -2255,7 +2255,6 @@ design/roadmap/0691-packages-move-out-one-per-pull-request.md #1389
 
 design/roadmap/0691-packages-move-out-one-per-pull-request.md #3026
 
-design/roadmap/0695-the-kernel-trusts-two-digests-from-the-loader.md #3032
 
 design/roadmap/0703-a-claim-with-work-on-another-branch-is-reported.md #1460
 

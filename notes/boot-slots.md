@@ -128,8 +128,8 @@ trust this needs:
 
 | failure | caught | by what |
 |---|---|---|
-| the slot was never written, or its header is corrupt | yes, same boot | the header's own CRC |
-| the copy into the slot died partway | yes, same boot | the image CRC in the header |
+| the slot was never written, or its header is corrupt | yes, same boot | the header's own checks (`members::parse`); skipped for this boot, nothing written |
+| the copy into the slot died partway | yes, same boot | the image CRC (version 1) or a member's SHA-256 (version 2), which gives the slot up; a header block cut short is the row above |
 | the image is not a PE the firmware will start | yes, same boot | `LoadImage` refuses, next slot |
 | the image starts and returns an error | yes, same boot | `StartImage` returns, next slot |
 | **the image starts and hangs** | yes, **next** boot | the try spent before the handoff |
@@ -145,7 +145,7 @@ cannot see is what tries are for.
 
 | claim | checked by | strength |
 |---|---|---|
-| the bits encode and decode as the format says | `cargo test -p boot_slot`, 15 tests | weakest: a writer against its own reader |
+| the bits encode and decode as the format says | `cargo test -p boot_slot`, 20 tests | weakest: a writer against its own reader |
 | the bit positions are the ones `cgpt` prints | the ChromiumOS disk-format reference, read 2026-09-21 | somebody else's document, not memory |
 | an install writes four partitions with slot 0 confirmed | `cargo xtask install-boot`, plus the image read back by hand | strong: the bytes on a disk |
 | an installed machine boots **through** the chooser | `cargo xtask install-boot`'s two new assertions | strong |

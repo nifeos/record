@@ -81,10 +81,10 @@ The items, in the recommended order. §235 has the reasoning.
    NOT-STARTED, carries it.
 5. An OS update is a set of packages that lands through a slot (U4 ruled): milestone 976 (an OS
    update is a set of packages that lands through a slot), PARTIAL. Parts 1, 2, 3 and 6 have
-   landed (nifeos/nife #2947, #3011, #3012 and #3020). Part 4 (4a and 4b landed in #3013 and
-   #3014; 4c remains): the version 2 member header in `crates/boot_slot` is 188 bytes,
-   `uefi_loader/src/chooser.rs` still calls `SlotHeader::decode` for version 1, and `xtask` writes
-   version 1. Part 7: its
+   landed (nifeos/nife #2947, #3011, #3012 and #3020). Part 4 landed: 4a in #3013, 4b in #3014,
+   and 4c in nifeos/nife#5556. The version 2 member header in `crates/boot_slot` is the ruled 252
+   bytes with the progenitor and base digests; `uefi_loader/src/chooser.rs` reads versions 1 and
+   2, and `xtask` writes version 2 slots from the composed image. Part 7: its
    host-callable check in `crates/approval_file` landed in #3021, and nothing calls it yet. Part 5
    remains: the device updater, which calls part 7's check and, for disks already installed, waits
    on milestone 1006 (what an OS update writes into a slot), NOT-STARTED. Item 1, the composition
