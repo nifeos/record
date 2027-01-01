@@ -13,7 +13,7 @@ needs_person: no
 Raised 2026-10-28 (UTC) by the lane `proposal/607-item-5-an-os-update-through-a-slot`. This is
 item 5 of milestone 607 (its source divides by purpose): "An OS update is a set of
 packages that lands through a slot (U4 ruled; waits on item 1)." Item 1 is milestone 909 (basalt
-composes the bootable image from its packages), which landed 2026-10-28 (UTC). This proposal names
+composes the bootable image from its packages), which is BUILT (2026-12-30 UTC). This proposal names
 what the update writes, what it leaves alone, and the order the pieces land.
 
 Reuse: the build side is milestone 909's own composer and `helpers/packages.py`, which already

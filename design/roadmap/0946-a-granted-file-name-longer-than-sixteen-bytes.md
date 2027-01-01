@@ -12,7 +12,9 @@ needs_person: no
 
 **PARTIAL, 2026-10-24 (UTC).** A file named over 16 bytes is granted at the prompt and read,
 gated by `script/swish-check` on aarch64 and x86_64 and by CI on all three. Left: an installed
-`least_authority_demo` run by its package path, which waits on milestone 909 ("BUGS").
+`least_authority_demo` run by its package path; milestone 909 (basalt composes the bootable image
+from its packages), BUILT, leaves the program out of a release image, and the composed test image
+still carries it ("BUGS").
 
 *(Title and slug provisional.)*
 
@@ -98,10 +100,12 @@ by the program it was granted to, and an installed `least_authority_demo` runs b
 
 - The riscv64 leg has not run here (no `qemu-system-riscv64` on the machine that built this). It
   carries the same code and script lines, and CI runs it.
-- An installed `least_authority_demo` cannot yet be installed to be run: `jig install demos` is
-  refused while every image packs the program, until milestone 909 (basalt composes the bootable
-  image from its packages). The shell's half of the exit is the `installed/least_authority_demo`
-  line above; the run that squares an integer is milestone 922's exit.
+- An installed `least_authority_demo` has not been run by its package path. A release image
+  composed from the base packages leaves the program out (milestone 909 (basalt composes the
+  bootable image from its packages), BUILT), while the composed test image still carries it and
+  refuses `jig install demos`. The shell's half of the exit is the
+  `installed/least_authority_demo` line above; the run that squares an integer is milestone 922's
+  exit.
 - A directory's name is at most 16 bytes, so `cd` refuses a longer one and `mkdir` can make a
   directory the shell cannot then stand in.
 - A package or vouched name is at most 16 bytes, because the activation messages carry it in two
@@ -115,12 +119,13 @@ by the program it was granted to, and an installed `least_authority_demo` runs b
 ## Follow-on
 
 - **Outstanding.** The exit's second half, an installed `least_authority_demo` run by its package
-  path, checked 2026-10-24 (UTC): `jig install demos` is still refused, because every image packs
-  the program. It waits on milestone 909.
+  path, checked 2026-10-24 (UTC): `jig install demos` is still refused in the composed test image,
+  which carries the program. Milestone 909 (basalt composes the bootable image from its packages),
+  BUILT, leaves it out of a release image, so that run is left.
 - **Milestone 963.** `jig install` takes a package name longer than sixteen bytes, and `jig remove`
   takes it off again, promoted to milestone 963 (a package name longer than sixteen bytes installs
   and is removed): `design/roadmap/0963-a-package-name-longer-than-sixteen-bytes-installs-and-is-removed.md`.
-- **Milestone 909.** Taking the demos out of the shipped image is what lets an installed
+- **Milestone 909.** BUILT: taking the demos out of the shipped image is what lets an installed
   `least_authority_demo` run by its package path.
 - **Recorded.** A directory name over 16 bytes, in BUGS above.
 
