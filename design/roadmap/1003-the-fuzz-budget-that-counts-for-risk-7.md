@@ -52,8 +52,7 @@ syzkaller's service standards, not its code.
 - A dedicated x86_64 virtual machine, which the architect creates, runs the fuzzer continuously
   (both drivers). A lane operates it through the repository's scripts, and a daily job publishes
   counter totals, the corpus and findings where others can read them. Decided 2026-10-31 (UTC).
-  Not chosen: scheduled hosted jobs, and the shared build host at night. The maintainers keep the
-  machine's specification off-tree.
+  Not chosen: scheduled hosted jobs, and the shared build host at night.
 - The triage clock (condition 3). A new finding gets triage within 3 days of the report. An
   escape, or a crash or hang reached from user mode, gets its fix within 7 days of triage. Any
   other finding gets its fix within 90 days of triage. A finding past its limit fails condition 3,

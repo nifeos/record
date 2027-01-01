@@ -23,7 +23,6 @@ each needs the one before:
 Steps 1 to 5 are the evening; 6 and 7 run if it goes on. Each step's own section ends with what to
 record.
 
-Unit details (serial device names, addresses, serial numbers) are kept off-tree by the maintainers.
 Where this card and a procedure page disagree, the machine decides and the page gets corrected.
 
 ## Status
@@ -42,8 +41,7 @@ evening's date is not set. Step 3's image is the ordinary release image, which C
 The I219 image's peer address is compiled in, so there is one image per network arrangement. Under
 OVMF the staged images lease and then end `verdict FAILED: the transfer did not complete`, because
 no peer listens there; the gate's own peer gives `LEASED-AND-MEASURED`. The installer that goes to
-xenon is built at the bench in step 2, with step 3's, so their hashes are recorded then. Copies are kept off-tree by
-the maintainers.
+xenon is built at the bench in step 2, with step 3's, so their hashes are recorded then.
 
 ## What the rehearsal shows
 

@@ -41,20 +41,31 @@ A Dependabot bump waits for a dependency review, and one that the review flags g
 (part 3 of
 [partsfoundry/crate-workflows#205](https://github.com/partsfoundry/crate-workflows/issues/205),
 ruled 2026-12-13 UTC). One with nothing flagged merges on green, armed by whoever readies the pull
-request. A bump of our own code skips the review only where the repository's arm workflow has judged
-every change in it ours, by where it comes from and never by its name (part 2). nife does not call
-that workflow, so every Dependabot bump there is reviewed. A crate the kernel links, ours included,
-needs more. List those crates per target with
+request.
 
-    cargo tree -p kernel --target x86_64-unknown-none -e normal,build --prefix none
+A bump of our own code skips that review, and nife's arm workflow arms it (part 2). The workflow
+judges where each change comes from, never its name. A git or workflow reference is ours at a commit
+on the default branch of a `nifeos` or `partsfoundry` repository. A crates.io release is ours when
+our release workflow published it and its owners are ours. A repository of calef's personal account
+does not count.
 
-and the same for `aarch64-unknown-none-softfloat` and `riscv64imac-unknown-none-elf`, keeping the
-lines without a path. On 2026-10-25 (UTC) they were `aarch64-cpu`, `tock-registers` and `uuid`.
+A new or changed third-party package in the same pull request keeps the review. An update that needs
+nife's code to change goes to a lane, with a normal pull request and its review. So does a `/fuzz`
+update that changes a manifest without the root `Cargo.lock`, and it keeps the dependency review.
 
-- A minor or patch bump of such a crate merges once the pull request carries the kernel-class
-  evidence. That means a delta review of the crate's own diff between the two versions, and the
-  icount table and boot file size against `main`. It also means §46's kernel bar, rechecked for the
-  new version.
+A crate the kernel links, ours included, needs more.
+nife generates the list of those crates, and its `script/lint` keeps it current.
+
+- The arm workflow withholds an update of such a crate until two checks pass on its head. They are
+  `bench (icount regression tripwire)` and
+  `boot file size (the release BOOTX64.EFI against its slot budget)`.
+  A lane gets those results, and arms the pull request, because the workflow does not run again when
+  a check finishes.
+- A minor or patch bump merges once the pull request carries the kernel-class evidence. That means
+  the icount table and boot file size against `main`, and §46's kernel bar rechecked for the new
+  version.
+- A third-party crate also gets a delta review of its own diff between the two versions. Our own
+  crate does not.
 - A major bump of such a crate carries `needs-architect`.
 - A package new to the kernel's graph is a take, not a bump, and carries `needs-architect` under
   §46.
@@ -80,6 +91,8 @@ Closing a pull request that a hand commit has made moot is fine. Say so in the c
   without merge, has a `BUGS` entry citing it. The proposal names that scheduled check; until it
   exists, the rule above rests on whoever readies the pull request.
 - Nothing yet labels a kernel-crate major for an architect. A person or agent reading the bump
-  applies `needs-architect` by hand, from the `cargo tree` list above.
+  applies `needs-architect` by hand, from the list of kernel-linked crates.
+- The arm workflow reads that list from the base branch. A package of our own that is new to the
+  kernel's graph is not on it, so the workflow can arm it with no evidence and no `needs-architect`.
 - The evidence for the other classes (the dependency's own diff summary, a full-corpus fuzz replay,
   mutation testing over the affected crates) waits on the proposal's scripts.
