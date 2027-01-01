@@ -52,7 +52,7 @@ Sorted by breaking changes in the last four weeks (2026W50 to 2026W53), then by 
 
 ## What broke in 2026W53
 
-Read at `ddaeeb2488a5` against the week before. Each line is one removed or changed public item, quoted as it stood that week; a crate rename is one line for the whole crate.
+Read at `8be85da90a08` against the week before. Each line is one removed or changed public item, quoted as it stood that week; a crate rename is one line for the whole crate.
 
 > - `boot_slot`: changed `members::MEMBERS_HEADER_BYTES`
 > - `boot_slot`: changed `members::MemberHeader`
@@ -64,7 +64,7 @@ Every package in `packages/`, 2026W29 to 2026W53, by the method of the contracts
 | package | commits | crossing | touching another | crossing, mass excluded | most often with |
 |---|---:|---:|---:|---:|---|
 | `kernel` | 3227 | 1958 (61%) | 1496 (46%) | 55% | `contracts` (364) |
-| `host-tools` | 1609 | 1063 (66%) | 879 (55%) | 59% | `kernel` (346) |
+| `host-tools` | 1610 | 1063 (66%) | 879 (55%) | 59% | `kernel` (346) |
 | `contracts` | 1601 | 1171 (73%) | 1043 (65%) | 65% | `kernel` (364) |
 | `init` | 1277 | 1047 (82%) | 995 (78%) | 75% | `contracts` (301) |
 | `system-tests` | 1272 | 861 (68%) | 822 (65%) | 59% | `kernel` (354) |
