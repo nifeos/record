@@ -107,8 +107,8 @@ written next to the test:
 | `byte_glob` `greedy_agrees_with_exhaustive_search_over_every_short_pattern` | all 2,657,200 pattern/name pairs | every 61st pattern, 43,720 pairs, the completeness pin adjusted to the exact sample |
 | `byte_glob` `the_worst_case_over_the_proof_domain_is_what_the_unwind_bounds_are_set_from` | ~1.8M runs, pins the exact argmax | skipped: a sample that misses the argmax fails against correct code |
 | `byte_glob` pathological/quadratic bound tests | 100,000- and 2,000-byte names | 2,000 and 200; both assertions still run |
-| `boot_slot` `flipping_any_padding_byte_is_refused` | all 3,908 padding bytes of the 4 KiB block | every 61st byte plus the last, 66 flips; 2,289 s under Miri before the stride |
-| `boot_slot` `flipping_any_byte_of_the_188_is_refused_or_changes_the_content_legally` | all 255 masks at each of the 188 header bytes | each byte's eight single-bit masks and `0xff`; sixteen minutes under Miri before |
+| `boot_slot` `flipping_any_padding_byte_is_refused` | all 3,844 padding bytes of the 4 KiB block | every 61st byte plus the last, 65 flips; 2,289 s under Miri before the stride |
+| `boot_slot` `flipping_any_byte_of_the_252_is_refused_or_changes_the_content_legally` | all 255 masks at each of the 252 header bytes | each byte's eight single-bit masks and `0xff`; sixteen minutes under Miri before |
 | `cred` store tests via `cheap()` | Argon2id at m=256 KiB, t=2 | Argon2's floor (m=8 KiB, t=1); same paths, fewer blocks. The known-answer vector tests keep their published costs |
 | `cred` `an_unknown_identity_costs_what_a_known_one_costs` | 50 timed KDF runs | skipped: a wall-clock ratio under an interpreter measures Miri, not the KDF |
 | `compositor` `a_damaged_composite_leaves_the_rest_of_the_screen_alone` | all 698,880 screen pixels, 20 ms | every 37th row plus every row the damage rectangle touches, 26,880 pixels, pinned exactly |
