@@ -195,9 +195,8 @@ real silicon)'s network half, which leases; aarch64's machine is a rented A1 ins
 ## BUGS
 
 - An image names the test peer (`basalt.test`, at 10.0.2.9 by the sources' address) and the test
-  root unless it is built with `NIFE_INDEX_SOURCES=basalt`. Nothing builds it that way until
-  milestone 909, and no boot here proves the production text, since a check may not depend on a
-  host outside the runner.
+  root unless it is built with `NIFE_INDEX_SOURCES=basalt`. Nothing builds it that way yet, and no
+  boot here proves the production text, since a check may not depend on a host outside the runner.
 - Under slirp no public address can be reached, so the boot test's redirect probes judge addresses
   with a stand-in that admits the peer at 10.0.2.9 (`package_fetch_exerciser`'s
   `stand_in_public`). `jig` always uses `public_address`, and at the prompt it reaches no listed
