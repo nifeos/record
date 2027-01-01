@@ -13,8 +13,7 @@ footprint from layout.
 Everything `notes/visionfive2.md`'s bench runbook and `notes/board-console.md` already list, and
 nothing more:
 
-- radon, DIP switches on QSPI, powered from its own Kasa outlet (never switch another; the outlet map
-  is kept off-tree).
+- radon, DIP switches on QSPI, powered from its own Kasa outlet (never switch another).
 - The USB TTL adapter on the 40-pin header, TX/RX crossed, 3.3 V, `/dev/cu.usbmodem*` (`cu.`, never
   `tty.`).
 - A microSD card already formatted and mounted, and its mount path.

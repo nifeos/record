@@ -4,7 +4,7 @@ raised: 2026-12-01
 milestone_dependencies: 1062, 1129, 1201
 decision_dependencies: 329, 333
 machine_requirements: an IOMMU host with an Intel 700-series or 800-series controller that offers SR-IOV, a hypervisor that passes a virtual function to a guest by VFIO behind a virtual IOMMU, and the physical function's port cabled to a local area network for the traffic steps
-specific_machine: none (unit-specific details are kept off-tree by the maintainers)
+specific_machine: none
 needs_person: yes
 ---
 # 1207. A driver for an Intel Ethernet adaptive virtual function
@@ -186,7 +186,7 @@ other device's.
 ## The bench
 
 The bench is a virtual function passed by VFIO into a virtual machine that boots nife.
-Unit-specific details are kept off-tree by the maintainers. The run needs:
+The run needs:
 
 - The host's IOMMU on, with interrupt remapping, and the function in an IOMMU group of its own.
 - A physical function that offers SR-IOV and function-level reset, so the host can create a virtual

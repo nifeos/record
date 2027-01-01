@@ -16,11 +16,12 @@ the prompt into a Claude session started in a checkout of nife on `main`, on the
 xenon's serial adapter and shares a local network with xenon:
 
 > You are running the I219 cabled run on xenon. Read `notes/e1000e/the-i219-cabled-run.md` in
-> nifeos/record, and run every command it gives in this nife checkout. Follow it step by step, from "Before anything else" to "Record the result". Read the
-> off-tree bench README it names before you touch anything, and never switch an outlet or unplug a
-> USB hub: ask me for every power cycle and for anything physical. Ask before you open the serial
-> port or write the stick. Do not claim a pass that did not run. Stop and tell me at every stop
-> condition the page lists, and finish by showing me the filled results table.
+> nifeos/record, and run every command it gives in this nife checkout. Follow it step by step, from
+> "Before anything else" to "Record the result". Read [the bench runbook](../bench-runbook.md)
+> before you touch anything, and never switch an outlet or unplug a USB hub: ask me for every power
+> cycle and for anything physical. Ask before you open the serial port or write the stick. Do not
+> claim a pass that did not run. Stop and tell me at every stop condition the page lists, and finish
+> by showing me the filled results table.
 
 ## What this decides, and what it does not
 
@@ -64,9 +65,8 @@ other than zero, stop and report it before building anything.
 
 ## Before anything else
 
-1. **Read the off-tree bench instructions** for xenon, as
-   [the bench runbook](../bench-runbook.md#before-touching-any-machine) says, and follow their
-   warnings over anything here.
+1. **Read [the bench runbook](../bench-runbook.md#before-touching-any-machine)** and follow its
+   warnings and the ones here, the stricter where they differ.
 2. **The rules for the whole session.**
    - Never switch any outlet, and never unplug or power-cycle a USB hub. Every power cycle and
      every key at xenon's firmware is the person's: ask in one sentence and wait.
@@ -83,7 +83,7 @@ other than zero, stop and report it before building anything.
 |---|---|---|
 | An Ethernet cable from xenon's port to a switch whose network has a DHCP server, and this machine on the same network | the person confirms; the switch port's link light comes on once xenon is powered | stop and ask |
 | A monitor and a USB keyboard on xenon: it halts at POST without a keyboard | the person confirms | stop and ask |
-| xenon's serial console reaches this machine (the off-tree README names the adapter) | the adapter's device is listed (`ls /dev/cu.usb*` on macOS, `/dev/ttyUSB*` on Linux) | the screen is the record; photograph it |
+| xenon's serial console reaches this machine | the adapter's device is listed (`ls /dev/cu.usb*` on macOS, `/dev/ttyUSB*` on Linux) | the screen is the record; photograph it |
 | No other process holds that port | `lsof <device>` prints nothing | ask the person which session holds it; do not kill it unasked |
 | A FAT32 stick xenon boots from ([notes/x86-uefi-boot.md](../x86-uefi-boot.md), "What you need" and "Firmware settings") | it mounts on this machine | ask the person; formatting a stick is a media write and needs their go |
 | TCP port 9494 free here, and inbound connections to it allowed | `lsof -i TCP:9494` prints nothing | pick another port and use it in steps 3 and 4 |

@@ -11,7 +11,7 @@ the VisionFive 2's serial adapter and shares its local network:
 
 > You are running the `jh7110_entropy` board check on a VisionFive 2. Read
 > `notes/jh7110-entropy-board-check.md` in this checkout and follow it step by step, from "Before
-> anything else" to "Record the result". Read the off-tree bench README it names before you touch
+> anything else" to "Record the result". Read [the bench runbook](bench-runbook.md) before you touch
 > anything, and never switch an outlet or unplug a USB hub: ask me for every power cycle and for
 > anything physical. Ask before you open the serial port, start the network boot server or write
 > any card. Do not claim a check that did not run. Stop and tell me at every stop condition the
@@ -35,9 +35,8 @@ uses the kernel, which pins an older commit of the crate than the one the releas
 
 ## Before anything else
 
-1. **Read the off-tree bench instructions** for the board, as
-   [the bench runbook](bench-runbook.md#before-touching-any-machine) says, and follow their
-   warnings over anything here.
+1. **Read [the bench runbook](bench-runbook.md#before-touching-any-machine)** and follow its
+   warnings and the ones here, the stricter where they differ.
 2. **The rules for the whole session.**
    - Never switch any outlet, the board's included, and never unplug or power-cycle a USB hub.
      Every power cycle is the person's: ask in one sentence and wait.
