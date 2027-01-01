@@ -60,7 +60,7 @@ Ruled on every fork on 2026-09-27 (UTC), relayed by the maintainer on pull reque
 ## What is built
 
 Items 1, 2, 3 and 7 below. Item 1 is milestone 909 (basalt composes the bootable image from its
-packages), item 2 is milestone 609 (the system tests leave the kernel crate), item 3
+packages), and item 2 is milestone 609 (the system tests leave the kernel crate). Item 3
 is `supervision_contract` and `hot_swap_contract`, and item 7 is milestone 611 (every program and
 crate belongs to a package, and every package has a home). Items 4, 5 and 6 are open.
 
@@ -70,8 +70,8 @@ The items, in the recommended order. §235 has the reasoning.
 
 1. The image is assembled from base packages by digest (host side; waits on nothing).
    Since 2026-10-12 (UTC) this is milestone 909 (basalt composes the bootable image from its
-   packages), BUILT: the ruling set that basalt composes it, under §297 (software reaches a nife
-   system as a package `jig` installs from basalt's index, the kernel included).
+   packages), BUILT. It is the ruling set that basalt composes it, under §297 (software reaches a
+   nife system as a package `jig` installs from basalt's index, the kernel included).
 2. The kernel crate stops carrying the userspace bring-up and the system tests: milestone 609
    (the system tests leave the kernel crate), BUILT.
 3. A contract never links the runtime: `supervision_contract` and `hot_swap_contract` (landed

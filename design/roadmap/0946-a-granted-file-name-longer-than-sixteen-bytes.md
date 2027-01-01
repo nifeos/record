@@ -100,7 +100,7 @@ by the program it was granted to, and an installed `least_authority_demo` runs b
 
 - The riscv64 leg has not run here (no `qemu-system-riscv64` on the machine that built this). It
   carries the same code and script lines, and CI runs it.
-- An installed `least_authority_demo` has not been run by its package path: a release image
+- An installed `least_authority_demo` has not been run by its package path. A release image
   composed from the base packages leaves the program out (milestone 909 (basalt composes the
   bootable image from its packages), BUILT), while the composed test image still carries it and
   refuses `jig install demos`. The shell's half of the exit is the

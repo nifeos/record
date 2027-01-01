@@ -1,5 +1,5 @@
 ---
-status: PROPOSED
+status: PARTIAL
 raised: 2026-10-29
 ---
 # 4. Install a system composed from packages, and update it from packages
