@@ -242,8 +242,8 @@ Ruled by calef on 2026-11-30, in this order, since each later one assumes the ea
    removal is not. Each type is `repr(transparent)` over `u64`. It has `const fn new(u64)`,
    unchecked, and `const fn get(self) -> u64`, std's `NonZeroU64` spelling. It has `checked_add`
    and `checked_sub` by a byte count, and for alignment `is_multiple_of` and
-   `checked_next_multiple_of`, std's spellings, plus an aligning-down method whose name is
-   provisional. It derives `Copy`, `Eq`, `Ord` and `Hash`, prints `Debug` in hexadecimal, and
+   `checked_next_multiple_of`, std's spellings, plus an aligning-down method,
+   `checked_previous_multiple_of` (name ratified 2027-01-02 UTC). It derives `Copy`, `Eq`, `Ord` and `Hash`, prints `Debug` in hexadecimal, and
    implements `kani::Arbitrary` under `cfg(kani)`. It has no `From` or `Into` in either direction,
    because `.into()` is the silent conversion this milestone removes. It has no operators, since
    `+` wraps in a release build; no conversion between kinds; no pointer conversion; no `Default`.
