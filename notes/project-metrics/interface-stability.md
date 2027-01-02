@@ -18,8 +18,8 @@
 | `installed_programs` | 14 | 7 | 92 | 182 | 72 | 59 (82%) |
 | `grant_plan` | 9 | 5 | 1098 | 2111 | 359 | 285 (79%) |
 | `supervision_contract` | 6 | 4 | 32 | 21 | 65 | 62 (95%) |
-| `boot_slot` | 2 | 2 | 5 | 57 | 35 | 28 (80%) |
-| `hot_swap_contract` | 1 | 0 | 40 | 126 | 121 | 114 (94%) |
+| `boot_slot` | 2 | 3 | 5 | 58 | 36 | 29 (81%) |
+| `hot_swap_contract` | 1 | 0 | 40 | 126 | 122 | 115 (94%) |
 | `package_archive` | 1 | 1 | 21 | 131 | 45 | 36 (80%) |
 | `capability_witness_contract` | 1 | 0 | 3 | 15 | 67 | 63 (94%) |
 | `file_system_contract` | 0 | 0 | 674 | 639 | 189 | 154 (81%) |
@@ -52,7 +52,7 @@ Sorted by breaking changes in the last four weeks (2026W50 to 2026W53), then by 
 
 ## What broke in 2026W53
 
-Read at `8be85da90a08` against the week before. Each line is one removed or changed public item, quoted as it stood that week; a crate rename is one line for the whole crate.
+Read at `bdd74b353182` against the week before. Each line is one removed or changed public item, quoted as it stood that week; a crate rename is one line for the whole crate.
 
 > - `boot_slot`: changed `members::MEMBERS_HEADER_BYTES`
 > - `boot_slot`: changed `members::MemberHeader`
@@ -63,14 +63,14 @@ Every package in `packages/`, 2026W29 to 2026W53, by the method of the contracts
 
 | package | commits | crossing | touching another | crossing, mass excluded | most often with |
 |---|---:|---:|---:|---:|---|
-| `kernel` | 3227 | 1958 (61%) | 1496 (46%) | 55% | `contracts` (364) |
-| `host-tools` | 1610 | 1063 (66%) | 879 (55%) | 59% | `kernel` (346) |
-| `contracts` | 1601 | 1171 (73%) | 1043 (65%) | 65% | `kernel` (364) |
-| `init` | 1277 | 1047 (82%) | 995 (78%) | 75% | `contracts` (301) |
-| `system-tests` | 1272 | 861 (68%) | 822 (65%) | 59% | `kernel` (354) |
-| `fixtures` | 875 | 756 (86%) | 681 (78%) | 78% | `kernel` (140) |
-| `boot` | 395 | 295 (75%) | 265 (67%) | 61% | `host-tools` (85) |
-| `runtime` | 343 | 290 (85%) | 259 (76%) | 72% | `fixtures` (36) |
+| `kernel` | 3248 | 1969 (61%) | 1506 (46%) | 55% | `contracts` (366) |
+| `host-tools` | 1625 | 1073 (66%) | 888 (55%) | 59% | `kernel` (351) |
+| `contracts` | 1620 | 1179 (73%) | 1051 (65%) | 65% | `kernel` (366) |
+| `system-tests` | 1281 | 864 (67%) | 825 (64%) | 58% | `kernel` (356) |
+| `init` | 1280 | 1048 (82%) | 996 (78%) | 75% | `contracts` (302) |
+| `fixtures` | 877 | 757 (86%) | 682 (78%) | 78% | `kernel` (141) |
+| `boot` | 397 | 296 (75%) | 266 (67%) | 61% | `host-tools` (85) |
+| `runtime` | 347 | 294 (85%) | 263 (76%) | 73% | `kernel` (37) |
 | `swish` | 302 | 276 (91%) | 267 (88%) | 85% | `contracts` (89) |
 | `display` | 285 | 241 (85%) | 227 (80%) | 71% | `kernel` (48) |
 | `drivers` | 244 | 222 (91%) | 209 (86%) | 87% | `kernel` (72) |
