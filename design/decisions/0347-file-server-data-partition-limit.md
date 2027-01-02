@@ -13,8 +13,10 @@ Ruled 2026-12-27 (UTC) in
 [nifeos/nife#5452 comment 8114108763](https://github.com/nifeos/nife/pull/5452#issuecomment-8114108763).
 The ruling chose option E: one shared crate, linked by the disk drivers, limits the file server to
 the Moho data partition for every kind of disk, with no extra program between them. The NVMe driver
-enforces the limit since [nifeos/nife#5452](https://github.com/nifeos/nife/pull/5452) merged. Virtio
-and the SD card follow in [nifeos/nife#5453](https://github.com/nifeos/nife/issues/5453).
+enforces the limit since [nifeos/nife#5452](https://github.com/nifeos/nife/pull/5452) merged. The
+virtio and SD card drivers enforce it since
+[nifeos/nife#5557](https://github.com/nifeos/nife/pull/5557) merged and closed
+[nifeos/nife#5453](https://github.com/nifeos/nife/issues/5453).
 
 ## The shape
 
