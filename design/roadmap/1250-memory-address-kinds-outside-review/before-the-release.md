@@ -103,7 +103,7 @@ effort scale and doors this follows.
    another. Every prior art source offers one: `x86_64`'s `Sub<VirtAddr> for VirtAddr -> u64`,
    `memory_addresses`'s `Sub<T> for T -> RAW`, `memory_addr`'s `checked_sub_addr`,
    `aarch64-paging`'s `Sub -> usize`, and Hafnium's `pa_difference`. In this project,
-   `moho_abi::layout` calls `.get()` 30 times in `src/layout.rs` and 9 in `src/layout/verification.rs`,
+   `moho_abi::layout` calls `.get()` 46 times in `src/layout.rs` and 14 in `src/layout/verification.rs`,
    many for comparisons and arithmetic between two addresses, and the nife mapping core and system
    call handlers unwrap at page arithmetic (item 6). Fix: add a checked address-difference method on
    each type that takes another address of the same kind and answers `Option<u64>`, `None` when the
@@ -119,8 +119,8 @@ effort scale and doors this follows.
    calls `.get()` at its first line and passes `u64` on, so inside it a virtual address and a
    physical one are again the same type. The counts are in [The consumers](../1250-memory-address-kinds-outside-review.md#the-consumers):
    `e1000e_ethernet` 3, `designware_ethernet_quality_of_service` 9, `designware_mobile_storage` 3,
-   `non_volatile_memory_express` 11, `extensible_host_controller_interface` 14, `moho_abi` 30 in
-   `src/layout.rs` and 9 in `src/layout/verification.rs`, and nife's system call handlers and mapping
+   `non_volatile_memory_express` 11, `extensible_host_controller_interface` 14, `moho_abi` 46 in
+   `src/layout.rs` and 14 in `src/layout/verification.rs`, and nife's system call handlers and mapping
    core across the three architectures. Fix: in each consumer, keep the type through the arithmetic
    and comparisons, using `Ord`, `checked_add`, `checked_sub` and `is_multiple_of`, and call
    `.get()` only where a hardware register, a pointer or a device word needs a bare integer. In a

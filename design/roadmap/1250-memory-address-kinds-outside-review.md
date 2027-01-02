@@ -113,8 +113,8 @@ boundary, and each consumer unwraps at once and works in bare `u64` inside, exce
 - `extensible_host_controller_interface` at `4fb6aa4`: 14 `.get()` calls in shipped code, 7 in
   `src/ring.rs` and 7 in `src/transfer_request_block.rs`, at ring pointer arithmetic and TRB pointer
   fields.
-- `moho_abi` at `aba5652`: `src/layout.rs` holds 30 `.get()` calls and
-  `src/layout/verification.rs` 9. `Band` and `Window` keep their bounds typed and unwrap them to
+- `moho_abi` at `aba5652`: `src/layout.rs` holds 46 `.get()` calls and
+  `src/layout/verification.rs` 14. `Band` and `Window` keep their bounds typed and unwrap them to
   compare inside `const fn`, for example `Band::contains`, `Band::contains_range` and
   `Window::overlaps`, where the derived `Ord` cannot be used. Its system-call wrappers in
   `src/system_call.rs` unwrap once into the call words, because a call word is a `u64`.
@@ -132,7 +132,7 @@ The verdict: the types protect every seam, since a caller cannot pass a `Virtual
 `VirtualDeviceAddress` is wanted, and the driver crates' public traits and constructors take the
 types. Inside those consumers the addresses become `u64` again at the first line, so arithmetic can
 still mix kinds silently. The exceptions are `moho_abi::layout`, which keeps its bounds typed and
-unwraps only in `const fn` comparisons, and the system-call wrappers at the wire. That is item
+unwraps in `const fn` comparisons and arithmetic, and to print, and the system-call wrappers at the wire. That is item
 6.
 
 ## Prior art
@@ -144,12 +144,13 @@ unwraps only in `const fn` comparisons, and the system-call wrappers at the wire
 | FreeBSD `sys/sys/types.h`, `sys/sys/bus_dma.h` | `vm_paddr_t` and `vm_offset_t` are integer typedefs, and `bus_addr_t ds_addr` is the device's view | the same silent conversion, with the device view separated only by name |
 | Linux `include/linux/types.h`, `include/linux/compiler_types.h` | `phys_addr_t` and `dma_addr_t` are integer typedefs, and `__iomem` and `__user` are sparse annotations on pointers | the `sparse` checker separates address spaces at build time, and nothing stops a plain `dma_addr_t` passed as `phys_addr_t` |
 | `x86_64` 0.16.0-rc.0, 6,761,189 downloads and 1,323,963 in 90 days, updated 2026-09-24 | `VirtAddr(u64)` and `PhysAddr(u64)` with a private field, `new` panics on non-canonical values and `try_new` refuses one, `Add<u64>` and `Sub<u64>` that panic on overflow, `Sub<VirtAddr>` as a distance, `align_up` and `align_down` for powers of two, pointer conversions and `kani::Arbitrary` | no device-view type; `new` panics on non-canonical values where this crate accepts every `u64`; `align_down` panics on a non-power-of-two, where this crate answers for any alignment; no `Default` |
-| `memory_addresses` 0.4.0, 200,813 downloads and 30,660 in 90 days, updated 2026-05-08 | `VirtAddr` and `PhysAddr` over `u64` on three 64-bit targets and `usize` elsewhere, each architecture's canonical `new`, `From<usize>`, `Add` and `Sub` that unwrap on overflow, `Sub<T>` as a distance, bit operators, `checked_add` and `checked_sub` through `MemoryAddress`, no `Default` | no device-view type; `usize` on 32-bit targets; no alignment methods with an `Option` answer |
+| `memory_addresses` 0.4.0, 200,813 downloads and 30,660 in 90 days, updated 2026-05-08 | `VirtAddr` and `PhysAddr` over `u64` on three 64-bit targets and `usize` elsewhere, each architecture's canonical `new`, `From<usize>`, `Add` and `Sub` that unwrap on overflow, `Sub<T>` as a distance, bit operators, `checked_add` and `checked_sub` through `MemoryAddress`, no `Default` | no device-view type; `usize` on 32-bit targets; `checked_align_up` answers `Option` but panics on an alignment that is not a power of two, and aligning down has no `Option` form |
 | `memory_addr` 0.5.0-alpha.const-addr-and-ranges.0, 191,155 downloads and 12,941 in 90 days, updated 2026-10-19 | `PhysAddr(usize)` and `VirtAddr(usize)` from one macro, `From<usize>`, `Into<usize>`, `Default`, `Add` and `Sub` that panic in debug, `checked_`, `wrapping_` and `overflowing_` methods, `checked_sub_addr` as a distance, alignment for powers of two, address ranges, nightly `const` | no device-view type; `Default` hands out address zero; `align_down` masks for a power of two; the alignment methods do not answer `Option` for an alignment of zero |
-| `aarch64-paging` 0.12.3, 254,504 downloads and 18,014 in 90 days, updated 2026-10-22 | `VirtualAddress(pub usize)` and `PhysicalAddress(pub usize)` with a public field, `Default`, hexadecimal `Display`, `Add<usize>` and `Sub` | the field is public, so a caller builds one from any integer without a call; `Sub` panics on underflow; `usize`; a page-table crate, so a physical address may be an intermediate physical address under a hypervisor |
+| `aarch64-paging` 0.12.3, 254,504 downloads and 18,014 in 90 days, updated 2026-10-22 | `VirtualAddress(pub usize)` and `PhysicalAddress(pub usize)` with a public field, `Default`, hexadecimal `Display`, `Add<usize>` and `Sub` | the field is public, so a caller builds one from any integer without a call; `Sub` panics on underflow in a debug build and wraps in release; `usize`; a page-table crate, so a physical address may be an intermediate physical address under a hypervisor |
 | Hafnium 2.16.0 at `dd855159` (`inc/hf/addr.h`) | opaque struct wrappers `paddr_t`, `ipaddr_t` and `vaddr_t`, with `pa_init`, `pa_addr`, `pa_add`, `pa_subtract`, `pa_difference` and the `va_` forms, and no operators | no operators, so every change of kind and every arithmetic step is a named call; it adds a fourth kind, the intermediate physical address `ipaddr_t`, which this crate leaves out |
 
-Read from source at the files above. The strongest BSD model is NetBSD's `bus_dma(9)`, where the
+Read from source at the files above. Redox's `rmm`, Theseus and Hubris were not read again;
+[milestone 200's prior art](0200-address-kinds-are-types/prior-art.md) describes them. The strongest BSD model is NetBSD's `bus_dma(9)`, where the
 machine-independent DMA interface began: `paddr_t` names the physical address and `bus_addr_t` the
 address a device sees, and `bus_dmamap_load(9)` fills `ds_addr` from the mapping. OpenBSD and
 FreeBSD carry descendants with the same split. All three are C typedefs, so the split is a naming
@@ -242,6 +243,9 @@ None.
 
 ## BUGS
 
+- The review ran on DeepSeek V4.1 Flash 1214, its lane's model. Step 11a asks for the most capable
+  model available. [The final review](https://github.com/nifeos/record/pull/1128#pullrequestreview-6589140745)
+  checked the findings and the prior art again; the interface judgments have no second reading.
 - The review compared the types, the proofs and the consumers' seams, not a device.
 - The consumer counts and the crates.io figures are a point reading of 2027-01-01 (UTC) and will
   drift.
@@ -279,14 +283,7 @@ Each condition of [the publishing rule](../../notes/first-publish.md), met or op
 
 ## Index row
 
-An outside review of `memory_address_kinds` before its first release, with no P0 item. Six P1
-items. The README names Kani 0.68.0, the caller workflows lag the v41 scaffold, and six
-falsification patches carry no `Region:` line. The documentation puts MMIO register addresses out
-of scope and calls `VirtualDeviceAddress` a bus address, the crate still calls the aligning-down
-method's name provisional, and four additions of `partsfoundry/memory_address_kinds#32` are
-unbuilt. Three P2 items follow: the manifest lacks `no-std::no-alloc` and `unsafe_code = "forbid"`,
-the crate has no checked address-difference method, and the consumers unwrap at entry; the release
-commit carries its own changes. Decision 1 was ruled option A on
-[nifeos/record#1129](https://github.com/nifeos/record/issues/1129) on 2027-01-02 (UTC). The prior art is NetBSD's `bus_dma(9)`, with Linux and four
-Rust crates as cross-checks; `u64`, the omissions and `VirtualDeviceAddress` stand. Condition 1 reads open, with items 1 to 6, 8, 9 and 10 Open, item 7
-at the release and Decision 1 Done.
+An outside review of `memory_address_kinds` before its first release: no P0 item, six P1 and three
+P2 items, and the release commit's own. Decision 1 was ruled option A on
+[nifeos/record#1129](https://github.com/nifeos/record/issues/1129) on 2027-01-02 (UTC). `u64`, the
+omissions and `VirtualDeviceAddress` stand. Condition 1 reads open.
