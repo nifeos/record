@@ -1,6 +1,8 @@
 ---
-status: PARTIAL
+status: BUILT
 raised: 2026-12-27
+built: 2027-01-02
+delivered_by: partsfoundry/ethernet_link_state#41
 milestone_dependencies: 1129, 1337
 decision_dependencies: none
 machine_requirements: none
@@ -44,12 +46,12 @@ non-exhaustive in `eth-mdio-phy`. `smoltcp` has no link state type. None replace
 
 ## Finding status
 
-- P1-1, the package ships repository files: Open.
-- P1-2, the public items lack examples: Open.
-- P2-1, `MegabitsPerSecond` has no conversion to or from `u32`: Open.
-- P2-2, `MegabitsPerSecond` has no `Display`: Open.
-- P2-3, the README comparison omits two comparators: Open.
-- P2-4, the crate has no optional `defmt` formatting: Open.
+- P1-1, the package ships repository files: Done, [partsfoundry/ethernet_link_state#41](https://github.com/partsfoundry/ethernet_link_state/pull/41), merged at `partsfoundry/ethernet_link_state@474933c97c12efde1e8e87c6fe37567a4e77ca52`.
+- P1-2, the public items lack examples: Done, [partsfoundry/ethernet_link_state#41](https://github.com/partsfoundry/ethernet_link_state/pull/41), merged at `partsfoundry/ethernet_link_state@474933c97c12efde1e8e87c6fe37567a4e77ca52`.
+- P2-1, `MegabitsPerSecond` has no conversion to or from `u32`: Will not fix: ruled 2027-01-01 ([provisional](https://github.com/nifeos/record/pull/1115#issuecomment-8282345776)); it may follow 0.1.0 as a two-way addition.
+- P2-2, `MegabitsPerSecond` has no `Display`: Will not fix: ruled 2027-01-01 ([provisional](https://github.com/nifeos/record/pull/1115#issuecomment-8282345776)); it may follow 0.1.0 as a two-way addition.
+- P2-3, the README comparison omits two comparators: Will not fix: ruled 2027-01-01 ([provisional](https://github.com/nifeos/record/pull/1115#issuecomment-8282345776)); it may follow 0.1.0 as a two-way documentation change.
+- P2-4, the crate has no optional `defmt` formatting: Will not fix: ruled 2027-01-01 ([provisional](https://github.com/nifeos/record/pull/1115#issuecomment-8282345776)); it may follow 0.1.0 as a two-way addition. Its `defmt` feature name waits for the shared ruling of 2026-11-29 (UTC).
 
 ## Open decisions
 
@@ -187,12 +189,12 @@ evidence for each shared decision.
 
 ## Follow-on
 
-- **Outstanding.** The P1 findings, which land before the first release, and the four P2 items that
-  may follow 0.1.0.
+- **Done.** P1-1 and P1-2 in [partsfoundry/ethernet_link_state#41](https://github.com/partsfoundry/ethernet_link_state/pull/41), merged at `partsfoundry/ethernet_link_state@474933c97c12efde1e8e87c6fe37567a4e77ca52`.
+- **Recorded.** P2-1 to P2-4 read Will not fix for 0.1.0 provisionally and may follow 0.1.0 as two-way additions and documentation changes.
 - **Recorded.** P1-1, P1-2 and P2-1 to P2-4 are two-way; no break needs an architect under
   [the documentation standard](../tenets/documentation-standard.md#a-break-needs-an-architect).
 - **Recorded.** [The first-publish appendix](1201-shared-network-driver-pieces/ethernet-link-state-first-publish.md)
-  records condition 3 open with this block as its source, and condition 4 met.
+  records condition 3 met with this block as its source, and condition 4 met.
 
 ## Done when
 
