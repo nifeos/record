@@ -59,9 +59,10 @@ Ruled on every fork on 2026-09-27 (UTC), relayed by the maintainer on pull reque
 
 ## What is built
 
-Items 2, 3 and 7 below. Item 2 is milestone 609 (the system tests leave the kernel crate), item 3
+Items 1, 2, 3 and 7 below. Item 1 is milestone 909 (basalt composes the bootable image from its
+packages), and item 2 is milestone 609 (the system tests leave the kernel crate). Item 3
 is `supervision_contract` and `hot_swap_contract`, and item 7 is milestone 611 (every program and
-crate belongs to a package, and every package has a home). Items 1, 4, 5 and 6 are open.
+crate belongs to a package, and every package has a home). Items 4, 5 and 6 are open.
 
 ## What is left
 
@@ -69,8 +70,8 @@ The items, in the recommended order. §235 has the reasoning.
 
 1. The image is assembled from base packages by digest (host side; waits on nothing).
    Since 2026-10-12 (UTC) this is milestone 909 (basalt composes the bootable image from its
-   packages): the ruling set that basalt composes it, under §297 (software reaches a nife system as
-   a package `jig` installs from basalt's index, the kernel included).
+   packages), BUILT. It is the ruling set that basalt composes it, under §297 (software reaches a
+   nife system as a package `jig` installs from basalt's index, the kernel included).
 2. The kernel crate stops carrying the userspace bring-up and the system tests: milestone 609
    (the system tests leave the kernel crate), BUILT.
 3. A contract never links the runtime: `supervision_contract` and `hot_swap_contract` (landed
@@ -80,14 +81,14 @@ The items, in the recommended order. §235 has the reasoning.
    NOT-STARTED, carries it.
 5. An OS update is a set of packages that lands through a slot (U4 ruled): milestone 976 (an OS
    update is a set of packages that lands through a slot), PARTIAL. Parts 1, 2, 3 and 6 have
-   landed (nifeos/nife #2947, #3011, #3012 and #3020). Part 4 (4a and 4b landed in #3013 and
-   #3014; 4c remains): the version 2 member header in `crates/boot_slot` is 188 bytes,
-   `uefi_loader/src/chooser.rs` still calls `SlotHeader::decode` for version 1, and `xtask` writes
-   version 1. Part 7: its
+   landed (nifeos/nife #2947, #3011, #3012 and #3020). Part 4 landed: 4a in #3013, 4b in #3014,
+   and 4c in nifeos/nife#5556. The version 2 member header in `crates/boot_slot` is the ruled 252
+   bytes with the progenitor and base digests; `uefi_loader/src/chooser.rs` reads versions 1 and
+   2, and `xtask` writes version 2 slots from the composed image. Part 7: its
    host-callable check in `crates/approval_file` landed in #3021, and nothing calls it yet. Part 5
    remains: the device updater, which calls part 7's check and, for disks already installed, waits
    on milestone 1006 (what an OS update writes into a slot), NOT-STARTED. Item 1, the composition
-   the update draws from, is milestone 909, PARTIAL.
+   the update draws from, is milestone 909, BUILT.
 6. The loader hands over two digests and the progenitor checks the base set (ruled): milestones
    695 (the kernel trusts two digests handed to it by the loader) and 697 (the trust root leaves
    the kernel binary), both PARTIAL. Its first consumer is item 5's updater, milestone 976 part 4.
@@ -118,8 +119,8 @@ The items, in the recommended order. §235 has the reasoning.
 - **Outstanding.** Item 4, a third party builds `greeting` with no clone of this repository:
   milestone 1306 (a third party builds a program from the SDK archive, with no clone of nife),
   NOT-STARTED, carries it. Item 6, the loader's two digests and the progenitor's check of the base
-  set, stays in milestones 695 and 697, both PARTIAL. Items 1 and 5 stay in milestones 909 and 976,
-  both PARTIAL. Checked by reading those blocks' statuses and milestone 1306's.
+  set, stays in milestones 695 and 697, both PARTIAL. Item 5 stays in milestone 976, PARTIAL; item 1
+  is milestone 909, BUILT. Checked by reading those blocks' statuses and milestone 1306's.
 - **Recorded.** Division names, package names and the grouping of base services with no Linux
   counterpart stay open, as the BUGS section states.
 

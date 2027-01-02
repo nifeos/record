@@ -13,7 +13,7 @@ needs_person: no
 Raised 2026-10-28 (UTC) by the lane `proposal/607-item-5-an-os-update-through-a-slot`. This is
 item 5 of milestone 607 (its source divides by purpose): "An OS update is a set of
 packages that lands through a slot (U4 ruled; waits on item 1)." Item 1 is milestone 909 (basalt
-composes the bootable image from its packages), which landed 2026-10-28 (UTC). This proposal names
+composes the bootable image from its packages), which is BUILT (2026-12-30 UTC). This proposal names
 what the update writes, what it leaves alone, and the order the pieces land.
 
 Reuse: the build side is milestone 909's own composer and `helpers/packages.py`, which already
@@ -126,23 +126,27 @@ slot. Every new name here is provisional.
   FAILED for the missing fixture programs; the boot continued to the progenitor and the shell.
 - **Done.** Part 3: a gate that updates through a slot, `cargo xtask update-boot` (provisional name).
   It builds and installs the tree's image, composes the x86_64 release image
-  (`cargo xtask base-image x86_64 --release`), stages part 2's `BOOTX64.EFI` into slot 1 with
-  `rollback::stage_an_upgrade`, and boots three times. It runs `confirm-boot`'s three boots through
-  one function the two gates share (`confirm::confirm_an_upgrade`), which now takes the file to
-  stage and what boot 2 must show of the catalog. Boot 2 must choose slot 1, confirm it and read
-  the file `mkfs` wrote; boot 3 must choose slot 1 with no tries left and write nothing. Boot 2
-  also types `jig list`, and the transcript must show every package of the composed archive's own
-  catalog (15 lines) and none of the 13 packages that only the installing image's catalog has. A
-  slot that held the install image again passes `confirm-boot` and fails here. This is version 1
-  slot staging by the host, so it proves the slot path takes a composed image and a boot confirms
-  it; it does not prove a device updater, which part 5 builds. It adds no format and no
-  dependency. Checked: one run under OVMF on x86_64 ended `update-boot: PASS`. Boot 2 printed
-  `slot 1 confirmed. This upgrade will not roll back.` Boot 3 printed `slot 1 was already
-  confirmed; nothing written.` The disk ended at slot 1 priority 3, 0 tries, successful. The gate
-  is not wired into `script/test` or a workflow. Like `confirm-boot` it takes several minutes under
-  TCG, and it builds the install image and the composed image one after the other. A CI leg would
-  roughly double `confirm-boot`'s cost for a path that parts 4 and 5 replace. It stays a manual
-  gate until part 5's updater supplies the real staging.
+  (`cargo xtask base-image x86_64 --release`), stages the composed kernel, archive and system
+  manifest as a version 2 slot into slot 1 with `rollback::stage_an_upgrade`, and boots five
+  times. It runs `confirm-boot`'s three boots through one function the two gates share
+  (`confirm::confirm_an_upgrade`), which takes the image to stage and what boot 2 must show of the
+  catalog. Boot 2 must choose slot 1, confirm it and read the file `mkfs` wrote; boot 3 must
+  choose slot 1 with no tries left and write nothing. Boot 2 also types `jig list`, and the
+  transcript must show every package of the composed archive's own catalog (15 lines) and none of
+  the 13 packages that only the installing image's catalog has. A slot that held the install image
+  again passes `confirm-boot` and fails here. Boot 4 stages the upgrade again, flips one byte of
+  slot 1's kernel member, and asserts `member digest mismatch`, slot 1 at priority 0, and slot 0
+  reaching a shell. Boot 5 stages the upgrade again, damages both slot headers, and asserts both
+  slots refused with their phrases, the image in this file booting, and both attribute words
+  unchanged. This is version 2 slot staging by the host, so it proves the slot path takes a
+  composed image and a boot confirms it; it does not prove a device updater, which part 5 builds.
+  It adds no format or dependency. Checked: one OVMF run on x86_64 ended `update-boot: PASS`.
+  Boot 2 printed `slot 1 confirmed. This upgrade will not roll back.` Boot 3 printed `slot 1 was
+  already confirmed; nothing written.` After boot 3 slot 1 was priority 3, 0 tries, successful.
+  The gate is not wired into `script/test` or a workflow. Like `confirm-boot` it takes several
+  minutes under TCG, and it builds the install image and the composed image one after the other. A
+  CI leg would roughly double `confirm-boot`'s cost for a path that part 5's updater replaces. It
+  stays a manual gate until part 5's updater supplies the real staging.
 - **Recorded.** Ruled 2026-11-01 (UTC): `update-boot` is interim. When milestones 695 (the kernel takes two
   digests from the loader) and 697 (the trust root leaves the kernel binary) land, it folds into
   `confirm-boot`. Staging the slot first becomes a scenario of that gate, and the separate gate goes
@@ -154,8 +158,8 @@ slot. Every new name here is provisional.
   phrase: an unknown version, an unknown, duplicate or missing tag, a layout break, nonzero
   reserved or padding bytes, and a CRC-32 mismatch. Two more reasons, `NoHeader` and `Truncated`,
   cover an empty partition and a short buffer. `MemberHeader::encode` writes only version 2. Host tests
-  cover the round trip, every refusal, version 1 as before, and a flip of every byte of the 188
-  and of the padding. A fuzz target is not added, because the fuzz job is at its eighteen-target
+  cover the round trip, every refusal, version 1 as before, and a flip of every byte of the
+  header and of the padding. A fuzz target is not added, because the fuzz job is at its eighteen-target
   budget; the crate's `BUGS` records that. The ruling leaves two points open, and the chooser refuses
   both strictly for now. A zero-length member is a layout break. So is a member inside the header block.
 - **Done.** Part 4b: the archive writer is `crates/initial_ramdisk_writer` (provisional name), which
@@ -165,9 +169,11 @@ slot. Every new name here is provisional.
   programs in and writes the file out. Checked: `cargo xtask base-image x86_64` wrote a
   9,391,104-byte archive with the same SHA-256 before and after the move, and a fixture archive in
   the crate's tests holds the digest the old packer gave it.
-- **Outstanding.** Part 4c makes the chooser (`uefi_loader/src/chooser.rs`) call `members::parse`,
-  load the members and print each refusal's phrase, and teaches xtask to write version 2. It also widens `boot_slot::members` from the 188 bytes part 4a
-  wrote to the 252 bytes ruled below: the two digest fields, the CRC range and the padding check.
+- **Done.** Part 4c (nifeos/nife#5556): the x86_64 chooser reads version 1 and version 2 slots.
+  For version 2 it loads the kernel and archive members itself, verifies each member's SHA-256,
+  and copies the header's two digests to the command line. It prints a refused header's phrase and
+  skips the slot for this boot. `boot_slot::members` writes the ruled 252 bytes, and `xtask` writes
+  version 2 slots from the composed image, which `cargo xtask update-boot` stages and boots.
 - **Done.** Part 6: the system manifest (ruled 2026-11-01 UTC; step 1). `crates/system_manifest`
   (provisional) is the format in code: a `version 1` line, a `progenitor <stem>` line naming the
   package that carries the progenitor, then `<stem> sha256:<hex>` per package, sorted, no blank
@@ -179,7 +185,7 @@ slot. Every new name here is provisional.
   (mismatch, missing or unlisted). `cargo xtask base-image` writes `system-manifest` (provisional
   file name) beside `initrd.img`, reads it back through the parser and refuses a composition whose
   progenitor package is not listed.
-- **Outstanding.** Part 4: the slot becomes a version 2 header naming members, the kernel, the
+- **Done.** Part 4 (parts 4a to 4c): the slot holds a version 2 header naming members, the kernel, the
   composed archive and the system manifest (ruled 2026-10-31 UTC; the version 1 header stays
   readable). The chooser loads the kernel and archive itself. Milestone 1338 (basalt publishes an
   installable system) publishes the kernel package, which is interim. Milestones 695 (the kernel takes two digests
@@ -201,7 +207,7 @@ slot. Every new name here is provisional.
   provisional (restrictive first). Step 3, the loader's two digests, is milestone
   607's item 6 and not this block's.
 
-- **Outstanding.** Ruled 2026-11-01 (UTC), part 4's header. Version 2 is 252 bytes in a 4096-byte block, the rest
+- **Recorded.** Ruled 2026-11-01 (UTC), part 4's header. Version 2 is 252 bytes in a 4096-byte block, the rest
   zero. The fields are magic 8, version 4, reserved zero 4 and three 56-byte entries (tag 8, offset 8,
   length 8, SHA-256 digest 32). Then come the progenitor's SHA-256 digest 32 and the base digest 32
   (the digest of the archive's `program_measurements` table). A CRC-32 of bytes 0 to 248 sits at bytes 248 to 252. The

@@ -1,7 +1,7 @@
 ---
 status: NOT-STARTED
 raised: 2026-10-13
-milestone_dependencies: 40, 810, 809
+milestone_dependencies: 40, 810, 809, 909
 decision_dependencies: 197, 297, 208, 229
 machine_requirements: none
 specific_machine: none
@@ -96,6 +96,8 @@ The `ripgrep` 14.1.1 crate, whose SHA-256 matches the recipe's `sha256`:
    README, in its section on adding a recipe, and `notes/packages.md` state it beside the
    recipe shape. An architect amends the rule in §297 itself, and the building lane
    asks an architect, quoting the ruling above.
+9. The composed image's store comes from its packages' bundles, and `DOC_BUNDLES` retires. Milestone
+   909 (basalt composes the bootable image from its packages) built the composer that reads them.
 
 ## How a man page reaches a markdown store
 
@@ -152,8 +154,8 @@ amended by the lane that starts it.
 
 swish, the process tools, `kilo` and every other first-party program reach a system as packages
 under §297. Their bundles move into those packages the same way, and `DOC_BUNDLES` retires.
-Milestone 909 (basalt composes the bootable image from its packages) owns that move. The composed
-image's store is then the merge of its packages' bundles. Which notes become bundles is 684's.
+This milestone owns that move. The composed image's store is then the merge of its packages'
+bundles. Which notes become bundles is 684's.
 
 ## Done when
 
@@ -200,8 +202,6 @@ table, the installer's `place_program` path, and basalt's package build.
 
 ## Follow-on
 
-- **Milestone 909.** Composing the image's documentation store from its packages' bundles, and
-  retiring `DOC_BUNDLES`. Its dependency field gains 918 when this lands.
 - **Milestone 684.** Which of nife's notes ship on the device.
 - **Milestone 279.** The search service reads the same `doc/bundles` this milestone maintains.
 

@@ -225,7 +225,7 @@ A job waits from `created_at` to `started_at`; one cancelled before it started n
 - The workflow-scope gap (lane tokens cannot arm a pull request that changes a workflow) left no
   measurable mark: every ready-to-armed gap was under 7 seconds.
 - The cause of the `invalid_merge_commit` removals, and how long the host restart kept lanes from
-  pushing; the maintainers keep unit-specific details of the restart off-tree.
+  pushing.
 - GitHub keeps no history of a pull request's mergeable state, so the PR-hours above mix time in
   conflict while armed with time waiting for checks.
 - Samples above 60 running jobs (93 at 15:30, 91 at 19:00) may count jobs that ended within the

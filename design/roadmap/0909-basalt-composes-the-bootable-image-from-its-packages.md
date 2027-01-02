@@ -1,6 +1,8 @@
 ---
-status: PARTIAL
+status: BUILT
 raised: 2026-10-12
+built: 2026-12-30
+delivered_by: nifeos/basalt#48, nifeos/basalt#50, nifeos/basalt#173, nifeos/basalt#178, nifeos/basalt#179, nifeos/basalt#183, nifeos/basalt#184, nifeos/basalt#187, nifeos/basalt#387, nifeos/nife#2894, nifeos/nife#2902, nifeos/nife#2918, nifeos/nife#2981, nifeos/nife#3038, nifeos/nife#4342, nifeos/nife#4371, nifeos/nife#4388, nifeos/nife#4389, nifeos/nife#4392, nifeos/nife#4398, nifeos/nife#5335, nifeos/nife#5446
 milestone_dependencies: 755, 607, 611, 810, 911, 919, 990
 decision_dependencies: 297, 235, 241, 250
 machine_requirements: none
@@ -19,7 +21,11 @@ system needs before `jig` runs reach it this way. They are the kernel, the proge
 
 ## Where it stands
 
-Partial, and the pair of verbs is the part that ships.
+Built. Basalt's `packages.yml` gate boots an image it composed from its own packages on
+aarch64, riscv64 and x86_64, and `script/swish-check --composed` passes on it. Run 52663251843 at
+nifeos/basalt@60c8913, with nife at nifeos/nife@d13f81d1c, passed both composed boots and both
+`swish-check` jobs, and run 52724697824 at nifeos/basalt@b6e6990, with nife at nifeos/nife@77715fff2,
+passed too.
 
 nife composes an image from packages. `packages/base-image.toml` (provisional; minted
 2026-10-28 UTC) names the programs an image carries and one version for the base, because a
@@ -215,6 +221,7 @@ than replaced.
   manifests in notes, the progenitor endows archive programs from the note, and the compiled table
   retires a few programs at a time. Home: milestone 992 (the base programs carry their manifests in
   notes), which follows milestone 697 (the trust root leaves the kernel binary).
+- **`design/decisions/0297-software-reaches-nife-as-a-package-jig-installs-from-basalt.md`'s BUGS line is now false.** It reads "Until milestone 909 lands, every image is still built in this tree from binaries it compiled." A lane may not edit a decision; the architect may update it.
 
 ## Index row
 

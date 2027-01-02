@@ -146,8 +146,7 @@ BSDs.
   ten proofs do.
 - A board run on a VisionFive 2. The walk brings the TRNG up, and the entropy crate reads 32
   bytes from it, starting with its reset held; the Ethernet port and the SD card follow
-  if the run allows. The maintainers keep the board's unit details off this tree. The run records
-  the crate commit it ran.
+  if the run allows. The run records the crate commit it ran.
 
 ## Done when
 

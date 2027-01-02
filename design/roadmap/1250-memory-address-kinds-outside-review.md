@@ -22,12 +22,12 @@ this block, in the form its siblings take: the title of milestone 1111 (`usb`: w
 maintainer would fix before its first release), and a `## Finding status` list that
 `script/review-status` reads.
 
-The review waits for milestone 200 (a virtual address and a physical address stop being the same
-type). That milestone wrote the crate and has yet to build the types into every consumer; its
-Follow-on section says where the list of what is left is. The signatures that take a type crate
-decide its worth: 200's BUGS section says a newtype that every consumer unwraps at once is worse
-than nothing. So the review reads the crate as built and its consumers as converted, and not the
-crate alone.
+The review waited for milestone 200 (a virtual address and a physical address stop being the same
+type), which reads BUILT. That milestone wrote the crate and built the types into its consumers,
+and its Follow-on section points to the issue for the signatures that still take a `u64`. The
+signatures that take a type crate decide its worth: 200's BUGS section says a newtype that every
+consumer unwraps at once is worse than nothing. So the review reads the crate as built and its
+consumers as converted, and not the crate alone.
 
 Reuse: step 11a of [the crate move](../../notes/crate-move.md) (the outside review), whose scope and
 safeguards this block takes whole. The review also uses the template `partsfoundry/crate-workflows`
@@ -159,8 +159,8 @@ appendix waits for that release review.
 
 - The prior-art list is a starting point, and it names some entries from memory. A reviewer who
   cites it without reading the source repeats whatever it gets wrong.
-- The review cannot run before milestone 200, so condition 1 stays open at least as long as 200
-  does, and 200's sequencing constraint on `kernel/src` sets that length.
+- The review could not run before milestone 200, so condition 1 stayed open at least as long as 200
+  did, and 200's sequencing constraint on `kernel/src` set that length.
 
 ## First publish
 
@@ -171,8 +171,8 @@ milestone 200, the block that builds the crate.
 ## Index row
 
 `memory_address_kinds` is the one crate on journey 5 with no outside review milestone, so condition
-1 of its first publish had no path to met. This block is the review's brief, run once milestone 200
-builds the types into `moho_abi` and the driver crates. The review judges the three address types
-against the best in their space, with OpenBSD's `paddr_t` and `vaddr_t` and NetBSD's `bus_dma(9)`
-`bus_addr_t` as the models and Linux and the Rust address crates as cross-checks. Its findings then
-become this block, and names, layout and the trait surface go to the architect.
+1 of its first publish had no path to met. This block is the review's brief. Milestone 200 has built
+the types into `moho_abi` and the driver crates, so the review can run. The review judges the three
+address types against the best in their space, with OpenBSD's `paddr_t` and `vaddr_t` and NetBSD's
+`bus_dma(9)` `bus_addr_t` as the models and Linux and the Rust address crates as cross-checks. Its
+findings then become this block, and names, layout and the trait surface go to the architect.

@@ -10,10 +10,11 @@ needs_person: no
 # 922. The demos are packaged in basalt
 
 **PARTIAL, 2026-10-24 (UTC).** basalt builds and publishes `demos`, and `jig` fetches it and
-accepts its digest on all three architectures. The installer then refuses it, because every image
-still carries `least_authority_demo`. Left: running an installed demo, which waits on milestone 909
-alone. The shell opens a program by a path whose last component is `least_authority_demo`'s 20
-bytes (milestone 946 (a granted file name can be longer than sixteen bytes)), so the name no longer stands in the way ("BUGS" below).
+accepts its digest on all three architectures. A release image composed from the base packages
+does not carry `least_authority_demo`, while the composed test image does, so the installer refuses
+it there. Left: running an installed demo. The shell opens a program by a path whose last
+component is `least_authority_demo`'s 20 bytes (milestone 946 (a granted file name can be longer
+than sixteen bytes)), so the name no longer stands in the way ("BUGS" below).
 
 *(Minted 2026-10-14 (UTC) by lane `milestone/922-demos-are-packaged-in-basalt`, under §297
 (software reaches a nife system as a package `jig` installs from basalt's index, the kernel
@@ -59,10 +60,10 @@ installed with `jig`)'s pins and publishing.
 
 ## BUGS
 
-- Every image still packs `least_authority_demo`, because every image packs every `components`
-  `[[bin]]`, so the installer refuses `demos`. An `optional` package leaves the shipped image when
-  milestone 909 (basalt composes the bootable image from its packages) composes the image from
-  base packages.
+- The composed test image still packs `least_authority_demo`, because `base-packages --test` adds
+  `demos`, so the shell's check still expects the installer's refusal. A release image composed
+  from the base packages does not carry it (milestone 909 (basalt composes the bootable image from
+  its packages), BUILT).
 - Item 2's run line, `packages/demos/0.1.0/least_authority_demo 9`, is not typed, because nothing
   installs the package for it to run. The name is not what stops it: `script/swish-check` runs the
   same bytes as `installed/least_authority_demo` (milestone 946), and the shell opens them by that
@@ -72,14 +73,17 @@ installed with `jig`)'s pins and publishing.
 
 ## Follow-on
 
-- **Milestone 909.** Milestone 909 takes the demos out of the shipped image, since only base
-  packages compose it, and the installer then takes `demos`.
+- **Milestone 909.** BUILT: a release image composed from the base packages leaves the demos out,
+  so the installer takes `demos`; the composed test image still carries `least_authority_demo` for
+  the shell's check.
 - **Milestone 946.** A granted file name longer than 16 bytes:
   `design/roadmap/0946-a-granted-file-name-longer-than-sixteen-bytes.md`. It lets a path at the
   prompt end in `least_authority_demo` (ruled 2026-10-20 UTC, kept the name).
-- **Outstanding.** Item 2's second half and the exit: `jig install demos` succeeding and the
-  installed program squaring an integer, checked 2026-10-24 (UTC) against `script/swish-check`'s
-  `after_reboot.rs`, which still expects the installer's refusal. It waits on milestone 909.
+- **Outstanding.** Item 2's second half and the exit: `jig install demos` succeeding in a release
+  image and the installed program squaring an integer. Checked 2026-10-24 (UTC) against
+  `script/swish-check`'s `after_reboot.rs`, which still expects the installer's refusal in the
+  composed test image. Milestone 909 (basalt composes the bootable image from its packages), BUILT,
+  no longer blocks it.
 
 ## Index row
 

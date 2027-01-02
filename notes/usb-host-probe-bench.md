@@ -8,9 +8,9 @@ descends USB 2 hubs, runs the crate's find functions and class exchanges, and pr
 lines. Then it prints `usb-probe: end` and the boot goes on without a USB keyboard. `xhci-probe:`
 lines come with it, and say which root ports are USB 2 and which USB 3.
 
-Before a storage device's first class request, `GET_MAX_LUN`, it waits one second after
-`SET_CONFIGURATION` and prints `mass_storage waited 1000 ms`. Linux's `usb_storage` waits as long
-(`delay_use`), and
+Before a storage device's first class request, `GET_MAX_LUN`, it waits one second by default after
+`SET_CONFIGURATION`, and prints `mass_storage waited <n> us` after the inquiry returns rather than
+at the wait. Linux's `usb_storage` waits as long (`delay_use`), and
 [universal_serial_bus_host#80](https://github.com/partsfoundry/universal_serial_bus_host/issues/80)
 needs a run with that wait on a drive that times out on the request sent at once.
 
@@ -20,8 +20,7 @@ only power, reset, disable and the change clears: no port test, suspend or indic
 USB keyboard driver's grant with 60 KiB of extra stack instead of 12 KiB.
 
 **It logs what you type.** Each boot keyboard and boot mouse has about ten seconds in which every
-report goes into the transcript. Type nothing private. Read the transcript for serial numbers before
-you publish it.
+report goes into the transcript. Type nothing private.
 
 It has not run on xenon or any other hardware. QEMU has no hub that is also a keyboard, mouse or
 storage device, so two paths are untested. The probe stops such a hub's own endpoints before a
@@ -81,7 +80,7 @@ microphone and CDC ACM device behind the hub. Photograph the arrangement.
 |---|---|
 | keyboard | `set_protocol Ok`, `bytes ... boot-report`, `BootReport ok`, `changes` |
 | mouse | `set_protocol Ok`, `MouseReport ok` with both signs of motion and each button |
-| each storage device | `mass_storage waited 1000 ms`, `get_max_lun` (a stall is code 6 and means one unit), `inquiry ended Passed` |
+| each storage device | `get_max_lun` (a stall is code 6 and means one unit), `inquiry ended Passed`, `mass_storage waited <n> us` |
 | microphone | `bytes ... report-descriptor`, `items ok`, `main_items` |
 | CDC ACM | `set_line_coding Ok`, `line-coding unchanged true` |
 | hub | `bytes ... hub`, `HubDescriptor ok`, a `hub-port` line for each port |
@@ -119,8 +118,7 @@ hub port digits after the first.
 
 The firmware names its boot entries with the sticks' serial numbers, so a serial capture begun at
 power-on holds them although the probe prints none. `lsusb -v` and `dmesg` hold them too. A device
-may also repeat its serial number in its product string or INQUIRY data. Read each
-transcript through for a repeated serial number and strip every one before you commit or publish
-anything, then file the transcripts in nife's `bench/xenon-<date>/`, the probe's and
-Linux's side by side. A dump line names its device, kind, offset and length, so a script can cut fixtures
-from the log by name; that and the publish gate are the milestone's, after the session.
+may also repeat its serial number in its product string or INQUIRY data. File the transcripts in
+nife's `bench/xenon-<date>/`, the probe's and Linux's side by side. A dump line names its device,
+kind, offset and length, so a script can cut fixtures from the log by name; that and the publish
+gate are the milestone's, after the session.
