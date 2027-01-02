@@ -113,7 +113,7 @@ Every class keeps what CI already runs. Each class adds to the one below it.
 | S | the dependency's own diff summary: lines changed, `unsafe` tokens added and removed, new `build.rs` or proc-macro, from the two published `.crate` tarballs |
 | N | a fuzz replay of the full corpus for every target whose graph holds the package, not the 60-second run |
 | V | `script/verify` for every crate whose graph holds it (CI already runs it all), and `cargo mutants` over those crates' files, which the in-diff gate cannot do |
-| K | an agent reads the whole diff and writes a delta review in the pull request; the icount table and the boot file size against `main`; §46 (thin primitives or whole subsystems)'s kernel bar rechecked for the new version, items 2 and 4 by name |
+| K | for a third-party crate, an agent reads the whole diff and writes a delta review in the pull request; the icount table and the boot file size against `main`; §46 (thin primitives or whole subsystems)'s kernel bar rechecked for the new version, items 2 and 4 by name |
 
 A new package in class K is a take, not a bump. §46 already asks an architect to rule on each one,
 so the comment adds `needs-architect` whatever the merge rule below says.
@@ -132,8 +132,8 @@ pull request, and a major bump carries `needs-architect`.
 Since 2026-12-13 (UTC), a Dependabot bump also waits for a dependency review, in every class, and
 one that the review flags goes to the architect (part 3 of
 [partsfoundry/crate-workflows#205](https://github.com/partsfoundry/crate-workflows/issues/205)).
-nife does not call the arm workflow that lets our own code skip it, so this covers our own bumps
-too.
+An update of our own code skips that review, through the arm workflow. In class K it takes no delta
+review either. [The practice](../../notes/dependency-updates.md#who-merges-a-bump) states the rule.
 
 One registry crate runs in the kernel with full privilege. Since 2026-07-22 the kernel's
 registry crates have moved four times. `spin` moved twice through Dependabot (one of them a 0.x

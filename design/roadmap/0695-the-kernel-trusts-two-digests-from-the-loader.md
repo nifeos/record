@@ -101,12 +101,11 @@ milestone names its consumer. It is not BUILT until a record cites its first use
   before reading it; a refusal stops the boot with a named reason on the UART. Host tests cover every
   refusal, a wrong digest included. The kernel still checks the table too, against both the words
   and `TRUST_ROOT`, until 697's part 2 removes `TRUST_ROOT`.
-- **Outstanding.** Part 4's fourth writer, 976's version 2 slot. Milestone 976's part 4c owns it,
-  and 976's block holds the header and the work. Ruled 2026-11-01 (UTC): the header grows from 188
-  to 252 bytes, with the progenitor digest and the base digest after the three member entries and
-  the CRC-32 last. The updater writes the two digests and the chooser copies them into the two
-  words. Checked against draft PR #3032, which records the ruling; `crates/boot_slot` does not hold
-  the fields yet.
+- **Done.** Part 4's fourth writer, 976's version 2 slot (nifeos/nife#5556). The header is 252
+  bytes, with the progenitor digest and the base digest after the three member entries and the
+  CRC-32 last (ruled 2026-11-01 UTC). `crates/boot_slot` holds and writes the two digests, the
+  chooser copies them into the two words, and `xtask` writes version 2 slots from the composed
+  image.
 - **Outstanding.** A bench boot of the board scripts and the TH1520 FIT, which waits on the bench;
   notes/visionfive2/network-boot.md's `BUGS` records it. The scripts use only `setenv`, which the
   proven vocabulary already holds. They carry the card's words, so a network boot of a rebuilt

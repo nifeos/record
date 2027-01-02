@@ -98,7 +98,7 @@ here unpacks into shared directories (§208).
 
 ## Follow-on
 
-- **Milestone 909.** Milestone 909 (basalt composes the bootable image from its packages) builds
+- **Done.** Milestone 909 (basalt composes the bootable image from its packages) built
   `core-tools`, `process-tools` and the rest of the base as packages. It depends on this milestone,
   and its block names the edge.
 

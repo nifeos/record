@@ -8,8 +8,7 @@ boot file on a disk Oracle Cloud Infrastructure (OCI) will import and boots it o
 to [`notes/rented-metal/aarch64.md`](aarch64.md), whose last section says why the experiment is
 worth an evening.
 
-Everything here is generic. Account-specific facts (tenancy, home region, compartment, bucket,
-OCIDs, keys) are kept off-tree by the maintainers.
+Everything here is generic.
 
 **Not yet run.** The OCI steps are a reading of Oracle's documentation and of two other systems'
 published recipes, all read on 2026-10-21 (UTC) and listed under Sources. The disk itself is

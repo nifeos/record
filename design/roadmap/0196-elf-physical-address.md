@@ -48,16 +48,18 @@ simply not exposing it, which makes this a gap rather than a design change.
 **And the typed version is deliberately not done here.** Making the virtual/physical confusion
 unrepresentable is milestone 200 (a virtual address and a physical address stop being the same
 type), which is tree-wide and ratified its own names. Typing `elf::Segment`'s two fields alone would
-claim a distinction the rest of the tree does not make, and a newtype whose value every consumer
-immediately unwraps is not a mechanism. So this milestone adds the field with the hazard in its doc
-comment, and milestone 200 makes the mistake unsayable everywhere at once.
+have claimed a distinction the rest of the tree did not then make, and a newtype whose value every
+consumer immediately unwraps is not a mechanism. So this milestone adds the field with the hazard
+in its doc comment. Milestone 200 (a virtual address and a physical address stop being the same
+type) reads BUILT and leaves the two `elf::Segment` fields a `u64`.
 
 ## BUGS
 
 - The field is redundant in every case but one, and that is the hazard rather than a comfort.
   `paddr == vaddr` for every user program in this tree, so a consumer that reaches for the wrong one
   behaves correctly in testing and wrongly on the one path that matters, which is the kernel image.
-  The doc comment has to carry that until milestone 200 lands, and a doc comment is rung three.
+  The doc comment has to carry that, and a doc comment is rung three; milestone 200 reads BUILT and
+  leaves them `u64`.
 
 - The addresses in the paragraph above were backwards and stale, and the lane found it by
   building the image rather than by reading anything. `.ap_trampoline` is `p_vaddr` `0x8000` against
@@ -80,10 +82,10 @@ comment, and milestone 200 makes the mistake unsayable everywhere at once.
 ## Follow-on
 
 - **Milestone 200.** Making the virtual/physical confusion unrepresentable, deliberately not done
-  here. Typing `elf::Segment`'s two fields alone would claim a distinction the rest of the tree does
-  not make, and a newtype every consumer immediately unwraps is not a mechanism. So this milestone
-  adds the field with the hazard in its doc comment, which is rung three, and 200 makes the mistake
-  unsayable everywhere at once. The hazard is real: `paddr == vaddr` for every user program in this
+  here. Typing `elf::Segment`'s two fields alone would have claimed a distinction the rest of the
+  tree did not then make, and a newtype every consumer immediately unwraps is not a mechanism. So
+  this milestone adds the field with the hazard in its doc comment, which is rung three. 200 reads
+  BUILT and leaves the two fields a `u64`. The hazard is real: `paddr == vaddr` for every user program in this
   tree, so a consumer reaching for the wrong one behaves correctly in testing and wrongly on the one
   path that matters.
 - **Milestone 208.** The linker-script change this block identified as the actual blocker and

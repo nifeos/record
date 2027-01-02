@@ -1,5 +1,5 @@
 ---
-status: PROPOSED
+status: PARTIAL
 raised: 2026-10-29
 ---
 # 4. Install a system composed from packages, and update it from packages
@@ -17,7 +17,7 @@ path.
 |---|---|---|---|
 | 1 | 911 | | item 5's standing delegation form, which waits on milestone 910 (a package declares a service) |
 | 2 | 909 | | the kernel package, with the UEFI loader in it on x86_64; milestone 990 (the base image's first installed-programs table) item 3; milestone 992 (the base programs carry their manifests in notes) |
-| 3 | 976 | | part 4c, the chooser and the version 2 header; part 5, the device updater, after milestones 1006 (what an OS update writes into a boot slot) and 1032 (the system manifest check refuses a stem held twice) |
+| 3 | 976 | | part 5, the device updater, after milestones 1006 (what an OS update writes into a boot slot) and 1032 (the system manifest check refuses a stem held twice) |
 | 4 | 756 | | `ledger_page_contract` leaving, and a home outside `program_table` for the ledger page's slot, the split of `components` (milestone 691 (packages move out of this repository, one per pull request)), the S2 archive (milestone 1306 (a third party builds a program from the SDK archive, with no clone of nife)), and the three repositories |
 | 5 | 1338 | | the base packages, the kernel and loader packages, the system manifest and an install stick from the composed image; x86_64 first |
 
@@ -34,10 +34,12 @@ finding against the same approval bound: `crates/system_initializer/src/activati
 **Step 2, milestone 909 (basalt composes the bootable image from its packages).**
 Built: basalt builds the base packages from the pinned nife commit, composes each architecture's
 image from them and boots it on aarch64, riscv64 and x86_64 in the `composed` job of its
-`packages.yml` (nifeos/basalt at `d84e449`), then types `script/swish-check --composed` at its
-prompt. Left: the kernel, and on x86_64 the UEFI loader around it, are not packages; `base-image`
-builds them from the `kernel` and `boot` packages' crates, which is this milestone's next step
-(`xtask/src/base_image.rs`, milestone 909's `BUGS`). Milestone 990 (the base image's first
+`packages.yml`, then types `script/swish-check --composed` at its prompt. The kernel, and on
+x86_64 the UEFI boot file, come from the `kernel` package that nifeos/nife#5446 packs:
+`cargo xtask base-packages` packs them and `base-image --from` takes them from that package,
+checked against `--catalog`. Basalt's `packages.yml` run 52663251843 at nifeos/basalt@60c8913,
+with nife at nifeos/nife@d13f81d1c, passed both composed boots and both `swish-check` jobs, and
+run 52724697824 at nifeos/basalt@b6e6990, with nife at nifeos/nife@77715fff2, passed too. Milestone 990 (the base image's first
 installed-programs table), PARTIAL, has item 3's read-time check left: `crates/system_initializer/src/image_request.rs`
 does not compare an owner-shaped base row with `program_measurements`. Milestone 992 (the base
 programs carry their manifests in notes), NOT-STARTED, gives the base programs their own notes
@@ -49,11 +51,8 @@ reader as the approval check, and under §339 (a vouched manifest is granted wit
 holdings) the installed-programs table carries no `grant` lines.
 
 **Step 3, milestone 976 (an OS update is a set of packages that lands through a slot).**
-Built: parts 1, 2, 3, 4a, 4b and 6, and part 7's host-callable check, which nothing calls yet. Left:
-part 4c, where the x86_64 chooser still reads the version 1 slot header
-(`uefi_loader/src/chooser.rs` calls `SlotHeader::decode`), the version 2 header in
-`crates/boot_slot/src/lib.rs` is 188 bytes rather than the ruled 252, and `xtask` writes version 1;
-and part 5, the device updater, where no updater program exists and `base_update` in
+Built: parts 1, 2, 3, 4a, 4b, 4c and 6, and part 7's host-callable check, which nothing calls
+yet. Left: part 5, the device updater, where no updater program exists and `base_update` in
 `crates/approval_file` has no caller. It needs milestone 1006 (what an OS update writes into a boot
 slot), NOT-STARTED, for replacing the chooser on an installed disk before the first version 2 slot,
 and milestone 1032 (the system manifest check refuses a stem held twice), NOT-STARTED, before the
@@ -111,8 +110,9 @@ copy of the boot file (`uefi_loader/src/arch/aarch64/mod.rs` and
 handoff on aarch64 and riscv64. Milestone 908 (the kernel is a package: `jig` installs it, the
 next boot runs it, and a failed boot rolls back), NOT-STARTED, covers kernel packages on all three
 architectures and lists milestone 568 among its dependencies. Milestone 908 and milestone 976
-overlap: 908's item 1, the kernel package, is the interim kernel package of 976 part 4 and
-milestone 909's next step; and both describe installing a kernel into a slot: 908's item 2 hands
+overlap: 908's item 1, the kernel package, is the interim kernel package of 976 part 4, which
+milestone 909 (basalt composes the bootable image from its packages) built; and both describe
+installing a kernel into a slot: 908's item 2 hands
 the bytes to the progenitor from `jig install` to write the inactive slot, while 976's part 5
 writes the version 2 slot through the device updater, on milestone 525 (A bad upgrade cannot
 brick the machine: two boot slots, tries and priority)'s slots and milestone 554 (A good upgrade
